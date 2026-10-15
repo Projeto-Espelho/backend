@@ -6,7 +6,7 @@ from app.repositories.user_repository import create_user, get_user_by_email
 from app.schemas.user import UserCreate
 
 
-def resgister(db: Session, data: UserCreate) -> User:
+def register_user(db: Session, data: UserCreate) -> User:
     email = str(data.email).lower()
     existing_user = get_user_by_email(db, email)
 
