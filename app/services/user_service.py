@@ -1,9 +1,9 @@
 from sqlalchemy.orm import Session
 
-from app.core.security import hash_password
+from app.core.security import hash_password, verify_password
 from app.models.user import User
 from app.repositories.user_repository import create_user, get_user_by_email
-from app.schemas.user import UserCreate
+from app.schemas.user import UserCreate, UserLogin
 
 
 def register_user(db: Session, data: UserCreate) -> User:
@@ -21,3 +21,18 @@ def register_user(db: Session, data: UserCreate) -> User:
     )
     
     return create_user(db, user)
+
+
+def authenticate_user(db: Session, data: UserLogin) -> User:
+    
+    email = str(data.email).lower()
+    
+    user = get_user_by_email(db, email)
+    
+    if user is None:
+        raise ValueError("Invalid email or password")
+    
+    if not verify_password(data.password, user.password_hash):
+        raise ValueError("Invalid email or password")
+    
+    return user
