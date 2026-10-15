@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
-from app.schemas.user import UserCreate, UserResponse
-from app.services.user_service import register_user
+from app.schemas.user import UserCreate, UserLogin, UserResponse
+from app.services.user_service import register_user, authenticate_user
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
@@ -23,6 +23,14 @@ def register(data: UserCreate, db: Session = Depends(get_db)):
         ) from error
 
 
-@router.post("/login")
-def login():
-    return {"message": "Login de usuário"}
+@router.post("/login", response_model=UserResponse)
+def login(data: UserLogin, db: Session = Depends(get_db)):
+
+    try:
+        return authenticate_user(db, data)
+    
+    except ValueError as error:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(error),
+        ) from error
