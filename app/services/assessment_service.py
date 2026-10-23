@@ -5,7 +5,9 @@ from sqlalchemy.orm import Session
 from app.models.assessment import (
     AssessmentInstrument,
     AssessmentVersion,
+    Question,
 )
+
 from app.repositories.assessment_repository import (
     create_assessment_instrument,
     create_assessment_version,
@@ -14,10 +16,15 @@ from app.repositories.assessment_repository import (
     get_assessment_version_by_id,
     get_assessment_version_by_number,
     get_assessment_versions_by_instrument,
+    create_question,
+    get_question_by_code,
+    get_question_by_id,
+    get_questions_by_version,
 )
 from app.schemas.assessment import (
     AssessmentInstrumentCreate,
     AssessmentVersionCreate,
+    QuestionCreate,
 )
 
 
@@ -135,3 +142,86 @@ def find_assessment_version_by_id(
         raise ValueError("Assessment version not found")
 
     return version
+
+
+def create_new_question(
+    db: Session,
+    data: QuestionCreate,
+) -> Question:
+
+    version = get_assessment_version_by_id(
+        db,
+        data.assessment_version_id,
+    )
+
+    if version is None:
+        raise ValueError("Assessment version not found")
+
+    code = data.code.strip().upper()
+    text = data.text.strip()
+
+    if not code:
+        raise ValueError("Question code cannot be empty")
+
+    if not text:
+        raise ValueError("Question text cannot be empty")
+
+    if data.sort_order < 1:
+        raise ValueError("Question sort order must be greater than zero")
+
+    existing_question = get_question_by_code(
+        db,
+        data.assessment_version_id,
+        code,
+    )
+
+    if existing_question is not None:
+        raise ValueError("Question code already registered for this assessment version")
+
+    question = Question(
+        assessment_version_id=data.assessment_version_id,
+        code=code,
+        text=text,
+        sort_order=data.sort_order,
+        is_required=data.is_required,
+    )
+
+    return create_question(
+        db,
+        question,
+    )
+
+
+def list_questions_by_version(
+    db: Session,
+    assessment_version_id: UUID,
+) -> list[Question]:
+
+    version = get_assessment_version_by_id(
+        db,
+        assessment_version_id,
+    )
+
+    if version is None:
+        raise ValueError("Assessment version not found")
+
+    return get_questions_by_version(
+        db,
+        assessment_version_id,
+    )
+
+
+def find_question_by_id(
+    db: Session,
+    question_id: UUID,
+) -> Question:
+
+    question = get_question_by_id(
+        db,
+        question_id,
+    )
+
+    if question is None:
+        raise ValueError("Question not found")
+
+    return question

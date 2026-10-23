@@ -39,3 +39,25 @@ class AssessmentVersionResponse(BaseModel):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class QuestionCreate(BaseModel):
+    assessment_version_id: UUID
+    code: str
+    text: str
+    sort_order: int
+    is_required: bool = True
+
+
+class QuestionResponse(BaseModel):
+    id: UUID
+    assessment_version_id: UUID
+    code: str
+    text: str
+    sort_order: int
+    is_required: bool
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

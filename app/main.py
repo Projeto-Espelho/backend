@@ -10,6 +10,10 @@ from app.api.routes.assessment_versions import (
     router as assessment_versions_router,
 )
 
+from app.api.routes.questions import (
+    router as questions_router,
+)
+
 app = FastAPI(
     title="SoftSkills Lab API",
     description="API responsável pelo backend da plataforma SoftSkills Lab",
@@ -21,6 +25,7 @@ app.include_router(users_router)
 app.include_router(competencies_router)
 app.include_router(assessment_instruments_router)
 app.include_router(assessment_versions_router)
+app.include_router(questions_router)
 
 
 @app.get("/")
