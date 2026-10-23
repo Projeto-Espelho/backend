@@ -18,3 +18,24 @@ class AssessmentInstrumentResponse(BaseModel):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class AssessmentVersionCreate(BaseModel):
+    instrument_id: UUID
+    version: int
+    title: str | None = None
+    description: str | None = None
+
+
+class AssessmentVersionResponse(BaseModel):
+    id: UUID
+    instrument_id: UUID
+    version: int
+    title: str | None
+    description: str | None
+    status: str
+    published_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
