@@ -1,5 +1,8 @@
 from fastapi import FastAPI
-from app.api.routes import users, auth
+
+from app.api.routes.auth import router as auth_router
+from app.api.routes.competencies import router as competencies_router
+from app.api.routes.users import router as users_router
 
 app = FastAPI(
   title="SoftSkills Lab API",
@@ -7,8 +10,9 @@ app = FastAPI(
   version="0.1.0",
 )
 
-app.include_router(auth.router)
-app.include_router(users.router)
+app.include_router(auth_router)
+app.include_router(users_router)
+app.include_router(competencies_router)
 
 @app.get("/")
 def root():
