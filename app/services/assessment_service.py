@@ -2,6 +2,8 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
+from app.core.errors import AssessmentError
+
 from app.models.assessment import (
     AssessmentInstrument,
     AssessmentVersion,
@@ -156,6 +158,9 @@ def create_new_question(
 
     if version is None:
         raise ValueError("Assessment version not found")
+
+    if version.status != "draft":
+        raise AssessmentError("Only draft assessment versions can be edited", 409)
 
     code = data.code.strip().upper()
     text = data.text.strip()

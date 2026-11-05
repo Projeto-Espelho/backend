@@ -2,6 +2,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from app.core.errors import AssessmentError
 
 from app.db.session import get_db
 from app.schemas.assessment import (
@@ -35,6 +36,8 @@ def create_question_route(
             data,
         )
 
+    except AssessmentError:
+        raise
     except ValueError as error:
         message = str(error)
 

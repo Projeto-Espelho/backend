@@ -1,331 +1,113 @@
-# SoftSkills Lab Backend
+# SoftSkills Lab — Backend
 
-Backend do **SoftSkills Lab**, aplicação voltada ao diagnóstico e ao desenvolvimento de soft skills por meio de avaliações, atividades e recomendações.
+FastAPI + SQLAlchemy 2.x + Psycopg 3 + PostgreSQL 17 + Alembic. A organização continua `route → service → repository → model → banco`, com schemas Pydantic e autenticação JWT.
 
-## Objetivo
+O fluxo implementado é cadastro/login → questionário autenticado → sessão → respostas → cálculo → resultado persistido. A API não usa prefixo `/api/v1`.
 
-A API deve oferecer suporte ao seguinte fluxo:
+## Executar
 
-```text
-Usuário
-   ↓
-Avaliação
-   ↓
-Respostas
-   ↓
-Resultado / Perfil
-   ↓
-Recomendação de atividades
-   ↓
-Execução
-   ↓
-Progresso
-```
-
-O backend é independente da tecnologia escolhida para o frontend ou aplicação mobile.
-
-## Stack
-
-- Python
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- Psycopg
-- Alembic
-- Pydantic
-- Pytest
-- Docker
-- Docker Compose
-
-A implementação deve começar simples e evoluir conforme as necessidades reais do projeto.
-
-## Arquitetura
-
-```text
-Cliente
-   ↓
-FastAPI Routes
-   ↓
-Services
-   ↓
-Repositories
-   ↓
-SQLAlchemy Models
-   ↓
-PostgreSQL
-```
-
-Os contratos HTTP são definidos com Pydantic em `schemas/`.
-
-Documentação complementar:
-
-- `docs/ARCHITECTURE.md`
-- `docs/BACKEND_SPEC.md`
-- `docs/DECISIONS.md`
-
-## Estrutura
-
-```text
-backend/
-├── AGENTS.md
-├── README.md
-├── requirements.txt
-├── compose.yaml
-├── alembic.ini
-├── alembic/
-│   └── versions/
-├── app/
-│   ├── main.py
-│   ├── api/
-│   │   └── routes/
-│   ├── schemas/
-│   ├── services/
-│   ├── repositories/
-│   ├── models/
-│   ├── db/
-│   │   ├── base.py
-│   │   └── session.py
-│   └── core/
-├── tests/
-└── docs/
-    ├── ARCHITECTURE.md
-    ├── BACKEND_SPEC.md
-    └── DECISIONS.md
-```
-
-Nem todas as pastas precisam conter implementação desde o primeiro momento. Elas serão utilizadas conforme o projeto evoluir.
-
-## Ambiente — Ubuntu
-
-### 1. Criar e ativar o ambiente virtual
+A partir de `backend/`:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-### 2. Instalar as dependências
-
-```bash
 pip install -r requirements.txt
+cp .env.example .env # somente se ainda não houver .env; preserve a configuração existente
 ```
 
-### 3. Configurar as variáveis de ambiente
-
-Crie um arquivo `.env` na raiz do backend com base no `.env.example`.
-
-Exemplo:
-
-```env
-POSTGRES_USER=softskills
-POSTGRES_PASSWORD=softskills
-POSTGRES_DB=softskills
-POSTGRES_PORT=5432
-```
-
-O arquivo `.env` contém configurações locais e não deve ser versionado.
-
-O repositório deve conter apenas um `.env.example` sem informações sensíveis.
-
-### 4. Subir o PostgreSQL
-
-O PostgreSQL é executado localmente através do Docker Compose.
+Configure `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, `JWT_SECRET_KEY` (segredo aleatório), `JWT_ALGORITHM` e `ACCESS_TOKEN_EXPIRE_MINUTES`. O host do PostgreSQL segue `localhost`, como na implementação original. `CORS_ORIGINS` aceita origens separadas por vírgula e tem padrão `http://localhost:5173`. Não use o segredo de exemplo fora do desenvolvimento e não versione `.env`.
 
 ```bash
 docker compose up -d
-```
-
-Caso o Docker exija privilégios de administrador:
-
-```bash
-sudo docker compose up -d
-```
-
-Para verificar se o banco está rodando:
-
-```bash
-docker compose ps
-```
-
-ou, se necessário:
-
-```bash
-sudo docker compose ps
-```
-
-### 5. Executar a API
-
-```bash
+alembic upgrade head
+python -m app.seed
 uvicorn app.main:app --reload
 ```
 
-A API ficará disponível em:
+API: `http://localhost:8000`; documentação interativa: `http://localhost:8000/docs`.
 
-```text
-http://localhost:8000
+## Seed
+
+`python -m app.seed` usa `app/seed_data/assessment_v1.json`, uma cópia exata dos textos, competências, alternativas e valores do frontend original. Cria 3 competências, 1 instrumento, versão 1 publicada, 6 perguntas obrigatórias, 24 opções e 6 associações de peso 1, sem inversão.
+
+O comando é transacional e idempotente: reutiliza registros compatíveis e preserva seus IDs. Conflitos com dados existentes causam rollback, sem sobrescrever uma avaliação publicada. O script não publica versões aposentadas nem altera o conteúdo de versões publicadas. Não há inserts em migrations.
+
+## Endpoints do fluxo
+
+Todas as rotas `/assessments` exigem `Authorization: Bearer TOKEN`.
+
+| Método | Caminho | Uso |
+|---|---|---|
+| POST | `/auth/register` | Cadastro existente |
+| POST | `/auth/login` | Login JSON `{email, password}` |
+| GET | `/users/me` | Usuário autenticado |
+| GET | `/assessments/active` | Versão publicada e perguntas/opções ordenadas, sem valores internos |
+| POST | `/assessments/start` | Cria sessão para o usuário do JWT; sem body |
+| GET | `/assessments/{session_id}` | Retoma a versão e as respostas da sessão |
+| POST | `/assessments/{session_id}/responses` | Valida e grava/atualiza respostas |
+| POST | `/assessments/{session_id}/complete` | Calcula, persiste e conclui |
+| GET | `/assessments/{session_id}/result` | Consulta o resultado persistido |
+
+Respostas são enviadas como:
+
+```json
+{
+  "responses": [
+    {"question_id": "UUID da pergunta", "option_id": "UUID da opção"}
+  ]
+}
 ```
 
-Documentação Swagger:
+Campos extras (incluindo `score`) são rejeitados. O lote deve conter pelo menos uma resposta; para uma pergunta opcional sem escolha não é necessário enviar um lote vazio. O envio parcial mantém as outras respostas. Duplicatas no mesmo lote são rejeitadas. O endpoint valida todos os itens antes de gravar. Sessões encerradas não aceitam novas respostas/finalizações (`409`); para recuperar uma conclusão já salva, use `GET .../result`. Sessão inexistente ou de outro usuário retorna `404`.
+
+O resultado inclui `id`, `assessment_id` (ID da sessão), `completed_at`, `scoring_version`, `focus_competency_id` e `scores` com `competency_id`, `code`, `name`, `raw_score`, `normalized_score`, `level` e `level_number`.
+
+## Catálogo
+
+Rotas adicionadas, todas autenticadas:
+
+- `POST /question-options`
+- `GET /question-options/question/{question_id}`
+- `GET /question-options/{option_id}`
+- `POST /question-competencies`
+- `GET /question-competencies/question/{question_id}`
+
+Criação de opção: `{question_id, label, value, sort_order}`. `label` é aparado e não pode ficar vazio; limite de 150 caracteres; `value` é inteiro; `sort_order > 0`. Respostas HTTP não expõem `value`, inclusive na consulta do catálogo.
+
+Associação: `{question_id, competency_id, weight: 1, reverse_scored: false}`. Peso positivo, até quatro casas decimais, conforme a precisão do banco. Questão e competência devem existir; duplicatas retornam `409`.
+
+Questões, opções e associações só podem ser acrescentadas em versões `draft`, para que uma avaliação publicada não mude enquanto alguém responde. As demais rotas de catálogo preexistentes foram mantidas. Não foi criado um sistema de administração/roles nem um endpoint de publicação: o instrumento inicial é publicado pelo seed.
+
+## Cálculo v1
+
+Para cada pergunta, o backend lê `QuestionOption.value`, mínimo e máximo das opções e os vínculos `QuestionCompetency`. O valor efetivo de uma questão invertida é `mínimo + máximo − valor`. Cada competência acumula os valores efetivos, mínimos e máximos ponderados pelo peso do vínculo.
 
 ```text
-http://localhost:8000/docs
+raw_score = soma(valor_efetivo × peso)
+normalized_score = arredondar(100 × (raw_score − soma(mínimo × peso))
+                                  / (soma(máximo × peso) − soma(mínimo × peso)))
 ```
 
-## Banco de dados
+O arredondamento é para inteiro, com metades para cima, reproduzindo o `Math.round` do protótipo para percentuais não negativos. Com a escala 0..3 e peso 1, `5/6` resulta em **83%**, e não 83,33%. Os níveis são Inicial (0–24), Em desenvolvimento (25–49), Intermediário (50–74), Avançado (75–100). Não há cálculo de pontuação, nível ou foco no frontend.
 
-O projeto utiliza PostgreSQL executado localmente com Docker.
+Uma pergunta opcional não respondida contribui o mínimo efetivo (0% da sua faixa), inclusive se invertida. Questões sem opções/competências ou com escala constante são configurações inválidas. O seed não tem questões opcionais nem invertidas. A ordem inicial e o desempate do foco preservam o protótipo: criatividade, resolução e pensamento crítico. Novos códigos ficam depois, em ordem alfabética. Foco significa apenas menor pontuação, sem gerar recomendações.
 
-A comunicação entre o backend e o banco segue o fluxo:
+A versão ativa é a versão `published` de instrumento ativo com publicação mais recente (desempate: número de versão e UUID). Sessões já iniciadas permanecem ligadas à sua versão original. Se futuramente houver múltiplos instrumentos simultâneos, será necessário definir a seleção de instrumento no produto.
 
-```text
-FastAPI
-   ↓
-SQLAlchemy
-   ↓
-Psycopg
-   ↓
-PostgreSQL
-   ↓
-Docker
-```
+A gravação de respostas e a conclusão bloqueiam a linha da sessão (`SELECT FOR UPDATE` em PostgreSQL). Resultado, três pontuações do seed, status e data de conclusão são gravados na mesma transação; falhas causam rollback.
 
-O SQLAlchemy é responsável pela camada de acesso ao banco e o Psycopg atua como driver de comunicação com o PostgreSQL.
-
-A configuração atual já possui:
-
-- `engine` do SQLAlchemy;
-- fábrica de sessões `SessionLocal`;
-- dependência `get_db()`;
-- `Base` para os futuros models;
-- conexão com PostgreSQL testada com sucesso.
-
-As informações de conexão são obtidas das variáveis presentes no arquivo `.env`.
-
-## Migrations
-
-O projeto utiliza **Alembic** para controlar e versionar alterações na estrutura do banco de dados.
-
-O Alembic já está configurado para utilizar:
-
-```text
-SQLAlchemy Models
-       ↓
-Base.metadata
-       ↓
-Alembic
-       ↓
-PostgreSQL
-```
-
-As primeiras migrations serão criadas quando os models da aplicação forem definidos a partir da modelagem do banco de dados.
-
-As migrations ficarão armazenadas em:
-
-```text
-alembic/versions/
-```
-
-Para verificar a revisão atual do banco:
+## Testar
 
 ```bash
-alembic current
+pip install -r requirements-dev.txt
+python -m pytest -q
+TEST_POSTGRES=1 python -m pytest -q
 ```
 
-Futuramente, novas migrations poderão ser geradas com:
+A execução padrão usa SQLite em memória com foreign keys. A segunda usa a conexão do `.env`, cria um schema PostgreSQL temporário exclusivo por teste, aplica as migrations reais e remove apenas esse schema ao terminar. O usuário do banco deve poder criar schemas. A concorrência de finalizações só é testada no PostgreSQL.
 
-```bash
-alembic revision --autogenerate -m "descricao da alteracao"
-```
+Cobertura: login/cadastro, JWT ausente/inválido/expirado, proprietário da sessão, outra versão, opção de outra pergunta, lotes inválidos atômicos, atualização de resposta, respostas obrigatórias, persistência, rollback, pesos/inversão, arredondamento/níveis, seed idempotente, CORS, catálogo e conclusão concorrente.
 
-E aplicadas com:
+## Limites de escopo
 
-```bash
-alembic upgrade head
-```
-
-## Rotas
-
-A organização atual não utiliza prefixo global `/api/v1`.
-
-### Implementada
-
-```text
-GET /health
-```
-
-### Planejadas
-
-```text
-POST /auth/register
-POST /auth/login
-```
-
-Cada grupo de rotas possui seu próprio `APIRouter` e é registrado diretamente no `main.py`.
-
-## Configuração
-
-As configurações locais ficam no arquivo `.env`.
-
-Atualmente são utilizadas:
-
-```env
-POSTGRES_USER=
-POSTGRES_PASSWORD=
-POSTGRES_DB=
-POSTGRES_PORT=5432
-```
-
-O `compose.yaml` utiliza essas variáveis para configurar o PostgreSQL.
-
-O backend utiliza as mesmas variáveis para criar a conexão com o banco através do SQLAlchemy.
-
-O arquivo `.env` real nunca deve ser versionado.
-
-## Convenções principais
-
-- `routes`: endpoints HTTP;
-- `schemas`: validação de entrada e saída;
-- `services`: regras de negócio;
-- `repositories`: acesso aos dados;
-- `models`: representação das entidades persistidas;
-- `db`: infraestrutura de conexão com o banco;
-- `core`: configurações e recursos compartilhados.
-
-## Estado atual
-
-A infraestrutura inicial do backend está preparada.
-
-Concluído:
-
-- estrutura inicial do FastAPI;
-- PostgreSQL configurado com Docker Compose;
-- variáveis de ambiente configuradas com `.env`;
-- persistência do PostgreSQL através de volume Docker;
-- SQLAlchemy configurado;
-- Psycopg configurado;
-- conexão entre backend e PostgreSQL testada;
-- `engine` e sessões do banco configurados;
-- `Base` do SQLAlchemy criada;
-- Alembic instalado e configurado.
-
-Próximas etapas:
-
-```text
-Modelagem do banco / DER
-        ↓
-Models SQLAlchemy
-        ↓
-Primeiras migrations
-        ↓
-Repositories e Services
-        ↓
-Cadastro e autenticação
-        ↓
-Avaliações
-        ↓
-Resultados
-        ↓
-Recomendações
-        ↓
-Progresso
-```
+Não há nova migration nem alteração dos models. Recomendações, atividades e progresso continuam fora deste fluxo. Consulte [IMPLEMENTACAO.md](IMPLEMENTACAO.md) para o inventário de arquivos e a validação da integração React.

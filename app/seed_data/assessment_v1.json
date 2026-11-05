@@ -1,0 +1,183 @@
+{
+  "competencies": [
+    {
+      "code": "criatividade",
+      "name": "Criatividade, Originalidade e Iniciativa",
+      "description": "Gere ideias novas, tome iniciativas e transforme oportunidades em ações."
+    },
+    {
+      "code": "resolucao",
+      "name": "Resolução de Problemas Complexos",
+      "description": "Analise desafios e encontre soluções eficazes e sustentáveis."
+    },
+    {
+      "code": "critico",
+      "name": "Pensamento Crítico e Inovação",
+      "description": "Questione, analise informações e proponha melhorias com base em evidências."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "competency": "resolucao",
+      "text": "Você recebeu uma tarefa que nunca realizou e tem pouco tempo para concluí-la. O que você faz primeiro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pergunto para alguém da equipe como fazer.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Analiso rapidamente o que precisa ser feito e faço um plano de ação.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Adio a tarefa até ter mais informações.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Começo a fazer sem planejar.",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "competency": "criatividade",
+      "text": "Sua equipe está travada em um problema recorrente. Qual é sua reação mais comum?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Proponho testar uma abordagem diferente da habitual.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Espero alguém sugerir algo para então opinar.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Sigo o processo padrão, mesmo sabendo das limitações.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Busco referências de como outros resolveram casos parecidos.",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "competency": "critico",
+      "text": "Você recebe um dado que contradiz o que sua equipe acredita. Como age?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verifico a origem do dado antes de tirar conclusões.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Aceito o dado como correto e repasso à equipe.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Ignoro, porque a equipe tem mais experiência.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Comento informalmente para ver a reação dos outros.",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "competency": "resolucao",
+      "text": "Um projeto atrasou por um motivo que ninguém identificou. O que você faz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mapeio as etapas para encontrar onde o fluxo travou.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Aumento o esforço nas entregas para compensar.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Espero a próxima reunião para discutir o assunto.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pergunto aos colegas o que cada um percebeu.",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "competency": "criatividade",
+      "text": "Você identifica uma oportunidade de melhoria que ninguém pediu. Como procede?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estruturo a ideia e apresento para quem decide.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Comento com um colega para ver se faz sentido.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Anoto a ideia e deixo para um momento mais oportuno.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Deixo passar, não é minha responsabilidade.",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "competency": "critico",
+      "text": "Ao avaliar duas soluções possíveis, o que mais pesa na sua decisão?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Os resultados que cada uma já produziu em situações similares.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "A opinião da pessoa mais experiente do time.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "A que parece mais rápida de executar.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "A que já estamos acostumados a usar.",
+          "score": 0
+        }
+      ]
+    }
+  ]
+}
