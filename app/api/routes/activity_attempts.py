@@ -6,7 +6,8 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import get_current_user
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.progress import ActivityAttemptResponse, ActivityHistoryResponse, ActivityProgressUpdate
+from app.schemas.progress import ActivityAttemptResponse, ActivityHistoryResponse, ActivityProgressUpdate, StepSubmissionResponse
+from app.schemas.activity_content import StepSubmission
 from app.services import progress_service as service
 
 router = APIRouter(prefix="/activity-attempts", tags=["Activity Attempts"])
@@ -46,3 +47,11 @@ def abandon_activity(
     attempt_id: UUID, db: Session = Depends(get_db), current_user: User = Depends(get_current_user),
 ) -> ActivityAttemptResponse:
     return service.abandon_activity(db, attempt_id, current_user.id)
+
+
+@router.post("/{attempt_id}/steps/{step_id}", response_model=StepSubmissionResponse)
+def submit_step(
+    attempt_id: UUID, step_id: str, data: StepSubmission,
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user),
+) -> StepSubmissionResponse:
+    return service.submit_step(db, attempt_id, current_user.id, step_id, data)

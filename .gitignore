@@ -3,4 +3,7 @@ __pycache__/
 .env
 .vscode/
 AGENTS.md
-docs/
+docs/*
+!docs/implementation/
+docs/implementation/*
+!docs/implementation/SoftSkills_Lab_V2_Implementacao.md

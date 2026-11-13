@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.activity_content import ExecutionState
 from app.schemas.activity import ActivityCompetencySummary, ActivityResponse
 
 
@@ -18,6 +19,7 @@ class ActivityAttemptResponse(BaseModel):
     activity_id: UUID
     recommendation_item_id: UUID | None
     competency: ActivityCompetencySummary | None
+    execution_state: ExecutionState = Field(default_factory=ExecutionState)
     status: Literal["not_started", "in_progress", "completed", "abandoned"]
     progress_percent: int
     started_at: datetime | None
@@ -45,3 +47,9 @@ class ActivityHistoryResponse(BaseModel):
     abandoned: list[ActivityAttemptResponse]
     summary: ProgressSummary
     competencies: list[CompetencyProgressResponse]
+
+
+class StepSubmissionResponse(BaseModel):
+    attempt: ActivityAttemptResponse
+    step_id: str
+    feedback: list[str]

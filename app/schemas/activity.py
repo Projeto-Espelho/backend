@@ -3,6 +3,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 
+from app.schemas.activity_content import ActivityContent
+
 
 class ActivityCompetencySummary(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -21,6 +23,10 @@ class ActivityResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
+    code: str | None = None
+    version: int | None = None
+    level: int | None = None
+    content: ActivityContent | None = None
     title: str
     description: str
     instructions: str | None

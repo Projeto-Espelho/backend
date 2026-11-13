@@ -26,13 +26,18 @@ def score_level(percent: Decimal) -> tuple[str, int]:
 def calculate_scores(
     questions: list[Question], options: list[QuestionOption],
     links: list[QuestionCompetency], responses: list[AssessmentResponse],
+    *, scoring_version: str = SCORING_VERSION,
 ) -> list[AssessmentResultScore]:
     """Weighted min/max normalization; reverse(value) = min + max - value.
 
-    With the seed's 0..3 scale and unit weights this matches Math.round(earned / 6 * 100).
+    V1 retains integer Math.round behavior. V2 uses hundredths: raw / 9 * 100
+    with the validated official questionnaire (three 0..3 items per competency).
     An unanswered optional question contributes its minimum effective score (0%).
     Raw scores retain the weighted effective values, before min/max normalization.
     """
+    if scoring_version not in ("v1", "v2"):
+        raise AssessmentError("Unsupported scoring version", 409)
+    precision = Decimal("0.01") if scoring_version == "v2" else Decimal("1")
     by_question = defaultdict(list)
     for option in options:
         by_question[option.question_id].append(option)
@@ -71,7 +76,7 @@ def calculate_scores(
     scores = []
     for competency_id, (raw, minimum, maximum) in totals.items():
         percent = ((raw - minimum) / (maximum - minimum) * 100).quantize(
-            Decimal("1"), rounding=ROUND_HALF_UP,
+            precision, rounding=ROUND_HALF_UP,
         )
         if abs(raw) >= Decimal("1000000"):
             raise AssessmentError("Weighted score exceeds database precision", 409)

@@ -42,3 +42,7 @@ def get_competency_by_code(
     statement = select(Competency).where(Competency.code == code)
 
     return db.scalar(statement)
+
+
+def get_competencies_by_ids(db: Session, competency_ids: list[UUID]) -> list[Competency]:
+    return list(db.scalars(select(Competency).where(Competency.id.in_(competency_ids))).all())

@@ -6,10 +6,13 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    JSON,
     String,
     Uuid,
     func,
+    text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -20,9 +23,18 @@ class ActivityAttempt(Base):
 
     __table_args__ = (
         CheckConstraint(
+            "status IN ('not_started', 'in_progress', 'completed', 'abandoned')",
+            name="ck_activity_attempt_status",
+        ),
+        CheckConstraint(
             "progress_percent >= 0 AND progress_percent <= 100",
             name="ck_activity_attempt_progress_range",
         ),
+    )
+
+    execution_state: Mapped[dict] = mapped_column(
+        JSON().with_variant(JSONB(), "postgresql"), nullable=False,
+        default=dict, server_default=text("'{}'"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(

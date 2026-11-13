@@ -66,3 +66,9 @@ def get_owned_item(
         RecommendationItem.id == item_id, AssessmentSession.user_id == user_id,
         AssessmentSession.status == "completed",
     ))
+
+
+def get_item_algorithm_version(db: Session, item: RecommendationItem) -> str:
+    return db.scalars(select(RecommendationRun.algorithm_version).where(
+        RecommendationRun.id == item.recommendation_run_id,
+    )).one()

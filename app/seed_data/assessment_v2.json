@@ -1,0 +1,827 @@
+{
+  "source": "docs/specifications/SoftSkills_Lab_V2_Especificacao_Funcional.pdf, sections 2, 6 and 7",
+  "version": 2,
+  "competencies": [
+    {
+      "code": "criatividade",
+      "name": "Criatividade, Originalidade e Iniciativa"
+    },
+    {
+      "code": "resolucao",
+      "name": "Resolução de Problemas Complexos"
+    },
+    {
+      "code": "critico",
+      "name": "Pensamento Crítico e Inovação"
+    },
+    {
+      "code": "gestao_tempo",
+      "name": "Gestão de Tempo"
+    },
+    {
+      "code": "gestao_estresse",
+      "name": "Gestão de Estresse"
+    },
+    {
+      "code": "lideranca",
+      "name": "Liderança"
+    },
+    {
+      "code": "comunicacao",
+      "name": "Comunicação"
+    },
+    {
+      "code": "motivacao",
+      "name": "Motivação"
+    },
+    {
+      "code": "assertividade",
+      "name": "Assertividade"
+    }
+  ],
+  "questions": [
+    {
+      "code": "CRI_01",
+      "aspect": "Geração de alternativas",
+      "competency": "criatividade",
+      "text": "Situação: Seu grupo precisa apresentar um trabalho, mas o formato utilizado nas apresentações anteriores não funcionou bem.",
+      "options": [
+        {
+          "label": "Repetiria o formato anterior para não correr riscos.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Mudaria apenas alguns detalhes do formato anterior.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Pensaria em diferentes formatos e escolheria o que parecesse mais adequado.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Criaria diferentes alternativas, avaliaria seus pontos fortes e testaria rapidamente a mais promissora.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 1
+    },
+    {
+      "code": "RES_01",
+      "aspect": "Identificação da causa",
+      "competency": "resolucao",
+      "text": "Situação: Um problema começa a ocorrer repetidamente em um projeto.",
+      "options": [
+        {
+          "label": "Tentaria várias coisas até alguma funcionar.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Corrigiria apenas o efeito mais visível.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Investigaria possíveis causas antes de escolher uma solução.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Formularia hipóteses, coletaria informações e testaria sistematicamente a causa raiz.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 2
+    },
+    {
+      "code": "CRIT_01",
+      "aspect": "Evidências",
+      "competency": "critico",
+      "text": "Situação: Você recebe uma afirmação importante para uma decisão, mas ela não apresenta fonte.",
+      "options": [
+        {
+          "label": "Aceitaria a informação.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Decidiria com base em quem falou.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Procuraria a fonte antes de aceitar a afirmação.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Procuraria evidências, avaliaria a confiabilidade da fonte e compararia com informações independentes.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 3
+    },
+    {
+      "code": "TEM_01",
+      "aspect": "Priorização",
+      "competency": "gestao_tempo",
+      "text": "Situação: Você possui várias tarefas e tempo limitado.",
+      "options": [
+        {
+          "label": "Começaria pela tarefa mais fácil.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Faria somente aquilo com prazo mais próximo.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Consideraria urgência e importância para definir prioridades.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Consideraria urgência, importância, duração e dependências antes de montar a ordem de execução.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 4
+    },
+    {
+      "code": "EST_01",
+      "aspect": "Reconhecimento",
+      "competency": "gestao_estresse",
+      "text": "Situação: Você tem várias entregas próximas e começa a sentir ansiedade.",
+      "options": [
+        {
+          "label": "Tentaria ignorar a situação.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Ficaria pensando continuamente em tudo que pode dar errado.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Tentaria identificar o que está causando o estresse.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Identificaria os estressores, minhas reações e quais partes da situação posso realmente controlar.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 5
+    },
+    {
+      "code": "LID_01",
+      "aspect": "Coordenação",
+      "competency": "lideranca",
+      "text": "Situação: Em um trabalho, uma pessoa domina todas as decisões e outra quase não participa.",
+      "options": [
+        {
+          "label": "Assumiria o trabalho para garantir a entrega.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Deixaria o grupo resolver sozinho.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Tentaria distribuir melhor as responsabilidades.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Criaria espaço para todos participarem, esclareceria responsabilidades e acompanharia os acordos.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 6
+    },
+    {
+      "code": "COM_01",
+      "aspect": "Clareza",
+      "competency": "comunicacao",
+      "text": "Situação: Você precisa pedir esclarecimentos ao professor.",
+      "options": [
+        {
+          "label": "Enviaria apenas \"não entendi, pode explicar?\".",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Explicaria longamente o problema sem formular um pedido claro.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Indicaria a dúvida e pediria um esclarecimento específico.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Explicaria brevemente o contexto, o que já tentei, a dúvida específica e o tipo de ajuda de que preciso.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 7
+    },
+    {
+      "code": "MOT_01",
+      "aspect": "Metas",
+      "competency": "motivacao",
+      "text": "Situação: Você decide que quer melhorar em uma disciplina.",
+      "options": [
+        {
+          "label": "Pensaria apenas \"preciso estudar mais\".",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Tentaria estudar mais durante a semana.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Definiria uma meta específica.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Definiria uma meta específica, mensurável, realista e uma forma de acompanhar seu cumprimento.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 8
+    },
+    {
+      "code": "ASS_01",
+      "aspect": "Limites",
+      "competency": "assertividade",
+      "text": "Situação: Um colega pede para copiar seu trabalho.",
+      "options": [
+        {
+          "label": "Permitiria para evitar conflito.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Responderia de forma agressiva.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Diria que não permito copiar.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Negaria de forma clara e respeitosa, oferecendo ajuda para compreender o conteúdo.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 9
+    },
+    {
+      "code": "CRI_02",
+      "aspect": "Adaptação",
+      "competency": "criatividade",
+      "text": "Situação: No meio de um projeto, uma exigência importante muda.",
+      "options": [
+        {
+          "label": "Tentaria continuar exatamente com o plano original.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Esperaria alguém dizer exatamente como proceder.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Adaptaria o plano às novas condições.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Reavaliaria o problema, exploraria alternativas e ajustaria a solução aproveitando a mudança como oportunidade.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 10
+    },
+    {
+      "code": "RES_02",
+      "aspect": "Comparação de soluções",
+      "competency": "resolucao",
+      "text": "Situação: Você encontrou várias possíveis soluções para um mesmo problema.",
+      "options": [
+        {
+          "label": "Escolheria a primeira que apareceu.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Escolheria a mais fácil de executar.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Compararia as alternativas utilizando critérios importantes.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Compararia benefícios, riscos, esforço e consequências antes de decidir, mantendo uma alternativa de contingência.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 11
+    },
+    {
+      "code": "CRIT_02",
+      "aspect": "Pressupostos",
+      "competency": "critico",
+      "text": "Situação: Todo o grupo concorda rapidamente com uma solução.",
+      "options": [
+        {
+          "label": "Concordaria também.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Perguntaria por que escolheram aquela solução.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Tentaria identificar quais pressupostos estão por trás da decisão.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Questionaria os pressupostos, procuraria contraexemplos e compararia alternativas antes da decisão final.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 12
+    },
+    {
+      "code": "TEM_02",
+      "aspect": "Planejamento",
+      "competency": "gestao_tempo",
+      "text": "Situação: Você recebe várias atividades para realizar durante uma semana.",
+      "options": [
+        {
+          "label": "Começaria quando tivesse vontade ou disponibilidade.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Planejaria principalmente próximo aos prazos.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Distribuiria as tarefas ao longo da semana.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Distribuiria tarefas, reservaria intervalos e manteria margem para imprevistos.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 13
+    },
+    {
+      "code": "EST_02",
+      "aspect": "Estratégia de enfrentamento",
+      "competency": "gestao_estresse",
+      "text": "Situação: Você precisa apresentar um trabalho amanhã e ainda existem tarefas pendentes.",
+      "options": [
+        {
+          "label": "Evitaria pensar no problema.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Trabalharia sem pausas até terminar.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Dividiria o trabalho restante em partes menores e definiria prioridades.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Faria uma pausa curta para recuperar a concentração e depois organizaria um plano realista para concluir o essencial.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 14
+    },
+    {
+      "code": "LID_02",
+      "aspect": "Delegação",
+      "competency": "lideranca",
+      "text": "Situação: Um integrante não consegue concluir sua parte.",
+      "options": [
+        {
+          "label": "Faria a parte dele sozinho.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Cobraria a pessoa e manteria a divisão original.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Conversaria e redistribuiria as tarefas.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Entenderia a situação, negociaria uma redistribuição realista e acompanharia o novo plano.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 15
+    },
+    {
+      "code": "COM_02",
+      "aspect": "Escuta ativa",
+      "competency": "comunicacao",
+      "text": "Situação: Durante uma reunião você não tem certeza do que ficou sob sua responsabilidade.",
+      "options": [
+        {
+          "label": "Presumiria que entendi.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Perguntaria depois a outra pessoa.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Pediria esclarecimento na reunião.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Resumiria com minhas próprias palavras o que entendi e pediria confirmação.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 16
+    },
+    {
+      "code": "MOT_02",
+      "aspect": "Persistência",
+      "competency": "motivacao",
+      "text": "Situação: Você recebe um resultado abaixo do esperado depois de semanas de esforço.",
+      "options": [
+        {
+          "label": "Diminuiria muito meu esforço.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Tentaria compensar estudando muito mais.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Definiria uma pequena meta para recuperar o ritmo.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Analisaria o progresso, ajustaria o plano e retomaria por uma tarefa pequena e viável.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 17
+    },
+    {
+      "code": "ASS_02",
+      "aspect": "Discordância",
+      "competency": "assertividade",
+      "text": "Situação: O grupo decide deixar praticamente todo o trabalho para o último dia.",
+      "options": [
+        {
+          "label": "Ficaria em silêncio.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Diria que a ideia é irresponsável.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Explicaria que discordo.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Explicaria minha preocupação, apresentaria os motivos, sugeriria uma alternativa e ouviria a opinião do grupo.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 18
+    },
+    {
+      "code": "CRI_03",
+      "aspect": "Iniciativa",
+      "competency": "criatividade",
+      "text": "Situação: Você percebe um problema recorrente no projeto, mas ninguém pediu para você resolvê-lo.",
+      "options": [
+        {
+          "label": "Não faria nada porque não é minha responsabilidade.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Comentaria o problema com alguém e aguardaria.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Proporia uma possível solução.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Investigaria o problema, proporia alternativas e tomaria iniciativa para testar uma solução viável.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 19
+    },
+    {
+      "code": "RES_03",
+      "aspect": "Adaptação da solução",
+      "competency": "resolucao",
+      "text": "Situação: Uma solução que parecia funcionar deixa de resolver o problema depois de uma mudança inesperada.",
+      "options": [
+        {
+          "label": "Continuaria aplicando a mesma solução.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Abandonaria tudo e começaria do zero.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Revisaria a solução considerando a mudança.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Identificaria o que mudou, ajustaria a estratégia e acompanharia os resultados para verificar se a nova solução funciona.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 20
+    },
+    {
+      "code": "CRIT_03",
+      "aspect": "Informações conflitantes",
+      "competency": "critico",
+      "text": "Situação: Duas fontes apresentam informações diferentes sobre um mesmo problema.",
+      "options": [
+        {
+          "label": "Usaria a informação que confirma o que eu já pensava.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Escolheria uma das duas sem investigar muito.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Compararia a qualidade e o contexto das duas fontes.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Avaliaria evidências, limitações e incertezas de cada fonte antes de chegar a uma conclusão.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 21
+    },
+    {
+      "code": "TEM_03",
+      "aspect": "Replanejamento",
+      "competency": "gestao_tempo",
+      "text": "Situação: Surge uma atividade urgente durante um planejamento já cheio.",
+      "options": [
+        {
+          "label": "Apenas adicionaria a nova tarefa às demais.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Abandonaria o planejamento anterior.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Reorganizaria as prioridades.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Reavaliaria prioridades, reorganizaria horários e comunicaria alterações às pessoas afetadas.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 22
+    },
+    {
+      "code": "EST_03",
+      "aspect": "Frustração",
+      "competency": "gestao_estresse",
+      "text": "Situação: Depois de estudar bastante, você recebe uma nota muito abaixo do esperado.",
+      "options": [
+        {
+          "label": "Concluiria que não vale a pena continuar tentando.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Continuaria estudando exatamente da mesma maneira.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Revisaria meus erros e procuraria ajuda.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Reconheceria a frustração, analisaria os erros e ajustaria conscientemente minha estratégia de estudo.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 23
+    },
+    {
+      "code": "LID_03",
+      "aspect": "Conflito",
+      "competency": "lideranca",
+      "text": "Situação: Dois integrantes defendem soluções diferentes.",
+      "options": [
+        {
+          "label": "Escolheria sozinho a solução que prefiro.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Colocaria imediatamente em votação.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Escutaria os argumentos dos dois lados.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Escutaria os lados, estabeleceria critérios e conduziria o grupo a uma decisão fundamentada.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 24
+    },
+    {
+      "code": "COM_03",
+      "aspect": "Adaptação ao interlocutor",
+      "competency": "comunicacao",
+      "text": "Situação: Sua parte do trabalho vai atrasar.",
+      "options": [
+        {
+          "label": "Evitaria avisar até o prazo.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Diria apenas que vai atrasar.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Explicaria a situação e proporia uma nova previsão.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Adaptaria a mensagem ao interlocutor, explicaria o impacto e proporia uma solução adequada ao contexto.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 25
+    },
+    {
+      "code": "MOT_03",
+      "aspect": "Autorregulação",
+      "competency": "motivacao",
+      "text": "Situação: Outras demandas começam a competir com seu objetivo.",
+      "options": [
+        {
+          "label": "Esperaria voltar a sentir motivação.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Tentaria manter tudo como estava, mesmo ficando sobrecarregado.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Reorganizaria minhas prioridades.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Ajustaria metas, reconheceria avanços e reorganizaria a rotina para manter um ritmo sustentável.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 26
+    },
+    {
+      "code": "ASS_03",
+      "aspect": "Figura de autoridade",
+      "competency": "assertividade",
+      "text": "Situação: Você acredita que um critério foi aplicado incorretamente em sua nota.",
+      "options": [
+        {
+          "label": "Não falaria nada.",
+          "value": 0,
+          "sort_order": 1
+        },
+        {
+          "label": "Reclamaria publicamente.",
+          "value": 1,
+          "sort_order": 2
+        },
+        {
+          "label": "Pediria uma explicação ao professor.",
+          "value": 2,
+          "sort_order": 3
+        },
+        {
+          "label": "Apresentaria respeitosamente minha dúvida e as evidências, solicitando esclarecimento sobre o critério utilizado.",
+          "value": 3,
+          "sort_order": 4
+        }
+      ],
+      "sort_order": 27
+    }
+  ]
+}

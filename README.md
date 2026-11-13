@@ -21,7 +21,9 @@ Configure `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, 
 docker compose up -d
 alembic upgrade head
 python -m app.seed
-python -m app.seed_activities
+python -m app.seed_activities # bootstrap V1, somente antes de enriquecer o catálogo com V2
+python -m app.seed_assessment_v2
+python -m app.seed_activities_v2
 uvicorn app.main:app --reload
 ```
 
@@ -134,3 +136,24 @@ O conteúdo atual contém “5 Porquês” ativo para resolução, “Mapa de Ca
 Consulte [RECOMENDACOES_E_PROGRESSO.md](RECOMENDACOES_E_PROGRESSO.md) para o relatório completo, contratos, regras de idempotência, transições, exemplos e pendências. Não foram criados ou ampliados testes nesta entrega; a suíte descrita acima pertence ao fluxo de avaliação anterior.
 
 [IMPLEMENTACAO.md](IMPLEMENTACAO.md) preserva o relatório histórico da primeira etapa de avaliação e integração React.
+
+
+## V2: avaliação e execução estruturada
+
+A fonte funcional oficial é [SoftSkills_Lab_V2_Especificacao_Funcional.pdf](docs/specifications/SoftSkills_Lab_V2_Especificacao_Funcional.pdf). O relatório técnico, os contratos JSON e a relação das 36 atividades estão em [SoftSkills_Lab_V2_Implementacao.md](docs/implementation/SoftSkills_Lab_V2_Implementacao.md). As seções V1 acima descrevem o comportamento histórico.
+
+Para atualizar uma instalação V1 existente, execute na raiz do backend, com o ambiente virtual ativado:
+
+```bash
+alembic upgrade head
+python -m app.seed_assessment_v2
+python -m app.seed_activities_v2
+alembic check
+uvicorn app.main:app --reload
+```
+
+A V2 publicada passa a atender novas sessões: 9 competências, 27 questões e 108 alternativas. Sessões V1 abertas continuam com suas perguntas e arredondamento inteiro. V2 usa `raw_score / 9 * 100`, com duas casas decimais. A versão do scoring e do recomendador é determinada pelo backend.
+
+O catálogo contém 36 registros, com 1 ativo (5 Porquês) e 35 inativos por falta de conteúdo pedagógico completo. O recomendador V2 exige a mesma competência e nível, exclui score 100 e retorna até três itens; pode retornar nenhum. As três atividades legadas mantêm seus IDs. Depois do enriquecimento V2, reexecute os seeds V2; o seed de atividades V1 continua congelado e rejeita os tipos interativos agora preenchidos dos dois registros antes incompletos.
+
+`POST /activity-attempts/{attempt_id}/steps/{step_id}` aceita respostas tipadas e calcula o progresso. `PATCH .../progress` permanece disponível para tentativas legadas e rejeita redução de percentual; em tentativas estruturadas, retorna 409. A listagem de histórico inclui estado de execução e metadados; a consulta individual inclui também o conteúdo para retomada. Atividades não modificam scores da avaliação. Nenhum teste foi criado, alterado ou executado nesta entrega.

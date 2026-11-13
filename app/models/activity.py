@@ -4,22 +4,42 @@ from decimal import Decimal
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Integer,
+    JSON,
     Numeric,
     String,
     Text,
+    UniqueConstraint,
     Uuid,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.dialects.postgresql import JSONB
 
 from app.db.base import Base
 
 
 class Activity(Base):
     __tablename__ = "activities"
+
+    __table_args__ = (
+        UniqueConstraint("code", "version", name="uq_activity_code_version"),
+        CheckConstraint("level BETWEEN 1 AND 4", name="ck_activity_level"),
+        CheckConstraint("version > 0", name="ck_activity_version"),
+        CheckConstraint(
+            "(code IS NULL AND version IS NULL AND level IS NULL) OR "
+            "(code IS NOT NULL AND version IS NOT NULL AND level IS NOT NULL)",
+            name="ck_activity_versioned_metadata",
+        ),
+    )
+
+    code: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    level: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    content: Mapped[dict | None] = mapped_column(JSON().with_variant(JSONB(), "postgresql"), nullable=True)
 
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid,
