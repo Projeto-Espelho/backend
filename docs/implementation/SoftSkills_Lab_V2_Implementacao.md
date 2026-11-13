@@ -2,7 +2,7 @@
 
 ## Escopo e fonte
 
-Implementação exclusiva do backend, a partir das 18 páginas de [SoftSkills_Lab_V2_Especificacao_Funcional.pdf](../specifications/SoftSkills_Lab_V2_Especificacao_Funcional.pdf), lidas integralmente. O PDF não foi alterado. IMPLEMENTACAO.md e RECOMENDACOES_E_PROGRESSO.md permanecem como relatórios históricos V1.
+Implementação exclusiva do backend, a partir das 18 páginas de [SoftSkills_Lab_V2_Especificac   ao_Funcional.pdf](../specifications/SoftSkills_Lab_V2_Especificacao_Funcional.pdf), lidas integralmente. O PDF não foi alterado. IMPLEMENTACAO.md e RECOMENDACOES_E_PROGRESSO.md permanecem como relatórios históricos V1.
 
 A V2 adiciona seis competências às três existentes, publica AssessmentVersion 2 no mesmo instrumento e fornece infraestrutura de recomendação e execução por etapas. O catálogo tem 36 atividades versionadas: **1 ativa e 35 inativas**. Isso não representa cobertura pedagógica completa: nenhuma competência tem hoje atividades ativas nos quatro níveis. Não foram inventados cenários, alternativas, feedbacks ou reflexões para preencher lacunas.
 
