@@ -1,5 +1,5 @@
 {
-  "source": "docs/specifications/SoftSkills_Lab_V2_Especificacao_Funcional.pdf, sections 8–11; five-whys steps reused unchanged from activities_v1.json",
+  "source": "docs/specifications/SoftSkills_Lab_V2_Especificacao_Funcional.pdf, sections 8–11; five-whys steps reused unchanged from the existing project instructions (5 Porquês)",
   "activities": [
     {
       "code": "criatividade_tres_caminhos",

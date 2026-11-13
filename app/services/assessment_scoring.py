@@ -1,87 +1,59 @@
-from collections import defaultdict
+"""The single official scoring rule: three 0..3 responses per competency."""
+from collections import Counter, defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from uuid import UUID
 
+from app.core.development import SUPPORTED_COMPETENCY_CODES
 from app.core.errors import AssessmentError
-from app.models.assessment import (
-    Question, QuestionOption, QuestionCompetency, AssessmentResponse, AssessmentResultScore,
-)
+from app.models.assessment import Question, QuestionOption, QuestionCompetency, AssessmentResponse, AssessmentResultScore
+from app.services.assessment_definition import QUESTION_CODES
 
 SCORING_VERSION = "v1"
-LEVELS = (
-    (75, "Avançado", 4), (50, "Intermediário", 3),
-    (25, "Em desenvolvimento", 2), (0, "Inicial", 1),
-)
-# Preserve the prototype's display order and tie-breaking for the initial instrument.
-COMPETENCY_ORDER = {"criatividade": 0, "resolucao": 1, "critico": 2}
+LEVELS = ((75, "Avançado", 4), (50, "Intermediário", 3), (25, "Em desenvolvimento", 2), (0, "Inicial", 1))
+COMPETENCY_ORDER = {code: index for index, code in enumerate(SUPPORTED_COMPETENCY_CODES)}
 
 
 def score_level(percent: Decimal) -> tuple[str, int]:
+    if not percent.is_finite() or not 0 <= percent <= 100:
+        raise ValueError("Normalized score must be finite and between 0 and 100")
     for minimum, label, number in LEVELS:
         if percent >= minimum:
             return label, number
-    raise ValueError("Normalized score cannot be negative")
+    raise ValueError("Invalid normalized score")
 
 
 def calculate_scores(
     questions: list[Question], options: list[QuestionOption],
     links: list[QuestionCompetency], responses: list[AssessmentResponse],
-    *, scoring_version: str = SCORING_VERSION,
 ) -> list[AssessmentResultScore]:
-    """Weighted min/max normalization; reverse(value) = min + max - value.
-
-    V1 retains integer Math.round behavior. V2 uses hundredths: raw / 9 * 100
-    with the validated official questionnaire (three 0..3 items per competency).
-    An unanswered optional question contributes its minimum effective score (0%).
-    Raw scores retain the weighted effective values, before min/max normalization.
-    """
-    if scoring_version not in ("v1", "v2"):
-        raise AssessmentError("Unsupported scoring version", 409)
-    precision = Decimal("0.01") if scoring_version == "v2" else Decimal("1")
-    by_question = defaultdict(list)
+    question_ids = {q.id for q in questions}
+    if len(questions) != 27 or len(question_ids) != 27 or {q.code for q in questions} != set(QUESTION_CODES):
+        raise AssessmentError("Official assessment requires exactly 27 questions", 409)
+    if len(responses) != 27 or {r.question_id for r in responses} != question_ids:
+        raise AssessmentError("All 27 required questions must be answered")
+    if len(links) != 27 or {link.question_id for link in links} != question_ids:
+        raise AssessmentError("Official assessment requires one association per question", 409)
+    counts = Counter(link.competency_id for link in links)
+    if len(counts) != 9 or any(count != 3 for count in counts.values()):
+        raise AssessmentError("Official assessment requires three questions per competency", 409)
+    choices = defaultdict(list)
     for option in options:
-        by_question[option.question_id].append(option)
-    associations = defaultdict(list)
-    for link in links:
-        associations[link.question_id].append(link)
-    answers = {response.question_id: response.option_id for response in responses}
-    totals: dict[UUID, list[Decimal]] = {}
-    if not questions:
-        raise AssessmentError("Assessment has no active questions", 409)
+        choices[option.question_id].append(option)
+    associations = {link.question_id: link for link in links}
+    answers = {r.question_id: r.option_id for r in responses}
+    totals: dict[UUID, Decimal] = defaultdict(Decimal)
     for question in questions:
-        choices = by_question[question.id]
-        if not choices or not associations[question.id]:
-            raise AssessmentError("Assessment question has no options or competencies", 409)
-        minimum = min(option.value for option in choices)
-        maximum = max(option.value for option in choices)
-        if minimum == maximum:
-            raise AssessmentError("Assessment question requires a non-constant scoring scale", 409)
-        chosen_id = answers.get(question.id)
-        chosen = next((option for option in choices if option.id == chosen_id), None)
-        if chosen_id is not None and chosen is None:
+        link = associations[question.id]
+        if (not question.is_active or not question.is_required or link.weight != 1 or link.reverse_scored
+                or sorted(o.value for o in choices[question.id]) != [0, 1, 2, 3]):
+            raise AssessmentError("Invalid official question scale or association", 409)
+        chosen = next((o for o in choices[question.id] if o.id == answers[question.id]), None)
+        if chosen is None:
             raise AssessmentError("Stored option does not belong to question", 409)
-        if question.is_required and chosen is None:
-            raise AssessmentError("All required questions must be answered")
-        for link in associations[question.id]:
-            weight = Decimal(link.weight)
-            if not weight.is_finite() or weight <= 0:
-                raise AssessmentError("Assessment competency weight must be positive", 409)
-            effective = minimum if chosen is None else chosen.value
-            if chosen is not None and link.reverse_scored:
-                effective = minimum + maximum - effective
-            bucket = totals.setdefault(link.competency_id, [Decimal(0), Decimal(0), Decimal(0)])
-            bucket[0] += effective * weight
-            bucket[1] += minimum * weight
-            bucket[2] += maximum * weight
+        totals[link.competency_id] += Decimal(chosen.value)
     scores = []
-    for competency_id, (raw, minimum, maximum) in totals.items():
-        percent = ((raw - minimum) / (maximum - minimum) * 100).quantize(
-            precision, rounding=ROUND_HALF_UP,
-        )
-        if abs(raw) >= Decimal("1000000"):
-            raise AssessmentError("Weighted score exceeds database precision", 409)
-        scores.append(AssessmentResultScore(
-            competency_id=competency_id, raw_score=raw, normalized_score=percent,
-            level=score_level(percent)[0],
-        ))
+    for competency_id, raw in totals.items():
+        percent = (raw / 9 * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        scores.append(AssessmentResultScore(competency_id=competency_id, raw_score=raw,
+                                           normalized_score=percent, level=score_level(percent)[0]))
     return scores

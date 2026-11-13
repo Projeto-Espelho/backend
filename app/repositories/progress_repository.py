@@ -3,7 +3,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.development import ACTIVE_ATTEMPT_STATUSES, V2_COMPETENCY_CODES
+from app.core.development import ACTIVE_ATTEMPT_STATUSES, SUPPORTED_COMPETENCY_CODES
 from app.models.activity import Activity
 from app.models.competency import Competency
 from app.models.progress import ActivityAttempt
@@ -59,7 +59,7 @@ def get_history(
     ).outerjoin(RecommendationItem, RecommendationItem.id == ActivityAttempt.recommendation_item_id).outerjoin(
         Competency,
         (Competency.id == RecommendationItem.competency_id)
-        & Competency.code.in_(V2_COMPETENCY_CODES),
+        & Competency.code.in_(SUPPORTED_COMPETENCY_CODES),
     ).where(ActivityAttempt.user_id == user_id).order_by(
         ActivityAttempt.created_at.desc(), ActivityAttempt.id,
     )
@@ -70,5 +70,5 @@ def get_history(
 
 def get_supported_competencies(db: Session) -> list[Competency]:
     return list(db.scalars(select(Competency).where(
-        Competency.code.in_(V2_COMPETENCY_CODES),
+        Competency.code.in_(SUPPORTED_COMPETENCY_CODES),
     ).order_by(Competency.code)).all())

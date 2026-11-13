@@ -6,4 +6,4 @@ AGENTS.md
 docs/*
 !docs/implementation/
 docs/implementation/*
-!docs/implementation/SoftSkills_Lab_V2_Implementacao.md
+!docs/implementation/SoftSkills_Lab_Implementacao.md

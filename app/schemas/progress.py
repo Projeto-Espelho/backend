@@ -19,7 +19,7 @@ class ActivityAttemptResponse(BaseModel):
     activity_id: UUID
     recommendation_item_id: UUID | None
     competency: ActivityCompetencySummary | None
-    execution_state: ExecutionState = Field(default_factory=ExecutionState)
+    execution_state: ExecutionState
     status: Literal["not_started", "in_progress", "completed", "abandoned"]
     progress_percent: int
     started_at: datetime | None

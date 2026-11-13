@@ -125,10 +125,10 @@ class StepSubmission(ContentModel):
 
 class ExecutionState(ContentModel):
     schema_version: Literal[1] = 1
-    mode: Literal["legacy", "structured"] = "legacy"
-    activity_code: str | None = None
-    activity_version: int | None = None
-    content_hash: str | None = None
+    mode: Literal["structured"] = "structured"
+    activity_code: str = Field(min_length=1, max_length=160)
+    activity_version: int = Field(ge=1)
+    content_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
     completed_steps: list[Identifier] = Field(default_factory=list, max_length=100)
     answers: dict[Identifier, StepAnswer] = Field(default_factory=dict, max_length=100)
     reflections: dict[Identifier, Text] = Field(default_factory=dict, max_length=100)

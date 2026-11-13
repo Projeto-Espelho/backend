@@ -1,3 +1,4 @@
+"""Nine competencies, fixed tie order, exact competency/level and no level fallback."""
 from decimal import Decimal, ROUND_HALF_UP
 from uuid import UUID
 
@@ -7,6 +8,8 @@ from app.models.activity import Activity, ActivityCompetency
 from app.models.assessment import AssessmentResultScore
 from app.models.competency import Competency
 from app.models.recommendation import RecommendationItem
+from app.services.activity_execution import is_ready
+from app.services.assessment_scoring import score_level
 
 ALGORITHM_VERSION = "v1"
 MAX_RECOMMENDATIONS = 3
@@ -33,43 +36,35 @@ def select_recommendations(
     candidates: list[tuple[Activity, ActivityCompetency]],
     completed_activity_ids: set[UUID],
 ) -> list[RecommendationItem]:
-    """At most one activity per supported competency; missing coverage is skipped.
-
-    Competency need takes precedence over cross-competency activity weights.
-    Prefer unfinished candidates; completed ones are a fallback only. A selected
-    activity is never reused within this run, even if it covers multiple skills.
-    """
-    scoped_scores = [(score, competency) for score, competency in scores
-                     if competency.code in SUPPORTED_COMPETENCY_CODES and competency.is_active]
-    if not scoped_scores:
-        raise DevelopmentError("Result has no supported active competency scores", 409)
-    for score, _ in scoped_scores:
-        recommendation_score(score.normalized_score, Decimal("1"))
-    scoped_scores.sort(key=lambda row: (
-        row[0].normalized_score, SUPPORTED_COMPETENCY_CODES.index(row[1].code), str(row[1].id),
-    ))
+    if (len(scores) != 9 or {competency.code for _, competency in scores} != set(SUPPORTED_COMPETENCY_CODES)
+            or len({score.competency_id for score, _ in scores}) != 9
+            or any(score.competency_id != competency.id for score, competency in scores)):
+        raise DevelopmentError("Official recommendation requires exactly one score for each of its nine competencies", 409)
+    for score, _ in scores:
+        recommendation_score(score.normalized_score, Decimal(1))
+    ordered = sorted(scores, key=lambda row: (row[0].normalized_score, SUPPORTED_COMPETENCY_CODES.index(row[1].code)))
     items: list[RecommendationItem] = []
     selected: set[UUID] = set()
-    for score, competency in scoped_scores:
+    for score, competency in ordered:
+        if score.normalized_score == 100 or not competency.is_active:
+            continue
+        label, level = score_level(score.normalized_score)
         available = [(activity, link) for activity, link in candidates
-                     if link.competency_id == competency.id and activity.is_active
-                     and activity.id not in selected]
-        unfinished = [(activity, link) for activity, link in available
-                      if activity.id not in completed_activity_ids]
-        ranked = [(recommendation_score(score.normalized_score, link.weight), activity, link)
+                     if link.competency_id == competency.id and activity.level == level
+                     and activity.is_active and activity.id not in selected and is_ready(activity)]
+        unfinished = [(activity, link) for activity, link in available if activity.id not in completed_activity_ids]
+        ranked = [(recommendation_score(score.normalized_score, link.weight), activity)
                   for activity, link in (unfinished or available)]
         if not ranked:
             continue
-        ranked.sort(key=lambda row: (-row[0], -row[2].weight, row[1].title.casefold(), str(row[1].id)))
-        value, activity, _ = ranked[0]
-        percent = format(score.normalized_score.normalize(), "f")
-        reason = (f"{competency.name} foi priorizada por apresentar score normalizado de {percent}%.")
+        ranked.sort(key=lambda row: (-row[0], row[1].code, -row[1].version, str(row[1].id)))
+        value, activity = ranked[0]
+        reason = (f"{competency.name}: score {format(score.normalized_score.normalize(), 'f')}%, "
+                  f"nível {level} ({label}); atividade da mesma competência e nível.")
         if activity.id in completed_activity_ids:
-            reason += " Repetição sugerida porque não há alternativa inédita disponível nesta seleção."
-        items.append(RecommendationItem(
-            activity_id=activity.id, competency_id=competency.id,
-            priority=len(items) + 1, recommendation_score=value, reason=reason,
-        ))
+            reason += " Repetição sugerida porque não há atividade inédita disponível neste nível."
+        items.append(RecommendationItem(activity_id=activity.id, competency_id=competency.id,
+                                        priority=len(items) + 1, recommendation_score=value, reason=reason))
         selected.add(activity.id)
         if len(items) == MAX_RECOMMENDATIONS:
             break

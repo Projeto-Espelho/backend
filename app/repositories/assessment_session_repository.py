@@ -10,12 +10,14 @@ from app.models.assessment import (
     AssessmentResult, AssessmentResultScore,
 )
 from app.models.competency import Competency
+from app.core.development import OFFICIAL_ASSESSMENT_VERSION
 
 
 def get_active_version(db: Session) -> AssessmentVersion | None:
     return db.scalar(select(AssessmentVersion).join(AssessmentInstrument).where(
         AssessmentInstrument.is_active.is_(True),
         AssessmentVersion.status == "published",
+        AssessmentVersion.version == OFFICIAL_ASSESSMENT_VERSION,
     ).order_by(
         AssessmentVersion.published_at.desc().nulls_last(),
         AssessmentVersion.version.desc(), AssessmentVersion.id,
