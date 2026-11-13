@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Integer,
@@ -16,6 +17,13 @@ from app.db.base import Base
 
 class ActivityAttempt(Base):
     __tablename__ = "activity_attempts"
+
+    __table_args__ = (
+        CheckConstraint(
+            "progress_percent >= 0 AND progress_percent <= 100",
+            name="ck_activity_attempt_progress_range",
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid,

@@ -2,7 +2,7 @@
 
 FastAPI + SQLAlchemy 2.x + Psycopg 3 + PostgreSQL 17 + Alembic. A organização continua `route → service → repository → model → banco`, com schemas Pydantic e autenticação JWT.
 
-O fluxo implementado é cadastro/login → questionário autenticado → sessão → respostas → cálculo → resultado persistido. A API não usa prefixo `/api/v1`.
+O fluxo implementado é cadastro/login → questionário autenticado → sessão → respostas → cálculo → resultado persistido → recomendação → atividade → progresso. A API não usa prefixo `/api/v1`.
 
 ## Executar
 
@@ -21,6 +21,7 @@ Configure `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, 
 docker compose up -d
 alembic upgrade head
 python -m app.seed
+python -m app.seed_activities
 uvicorn app.main:app --reload
 ```
 
@@ -108,6 +109,28 @@ A execução padrão usa SQLite em memória com foreign keys. A segunda usa a co
 
 Cobertura: login/cadastro, JWT ausente/inválido/expirado, proprietário da sessão, outra versão, opção de outra pergunta, lotes inválidos atômicos, atualização de resposta, respostas obrigatórias, persistência, rollback, pesos/inversão, arredondamento/níveis, seed idempotente, CORS, catálogo e conclusão concorrente.
 
-## Limites de escopo
+## Recomendações, atividades e progresso
 
-Não há nova migration nem alteração dos models. Recomendações, atividades e progresso continuam fora deste fluxo. Consulte [IMPLEMENTACAO.md](IMPLEMENTACAO.md) para o inventário de arquivos e a validação da integração React.
+O módulo backend usa as três competências existentes (`criatividade`, `resolucao`, `critico`) e exige JWT em todos os endpoints. O recomendador V1 usa os scores persistidos, prioriza os menores percentuais e seleciona no máximo uma atividade por competência, até três itens.
+
+```text
+need_score = 100 - normalized_score
+recommendation_score = need_score × ActivityCompetency.weight
+```
+
+Rotas principais:
+
+- `GET /activities` e `GET /activities/{activity_id}`.
+- `POST` e `GET /assessment-results/{result_id}/recommendations`.
+- `POST /recommendation-items/{item_id}/start`.
+- `GET /activity-attempts` e `GET /activity-attempts/{attempt_id}`.
+- `PATCH /activity-attempts/{attempt_id}/progress` com `{"progress_percent": 50}`.
+- `POST /activity-attempts/{attempt_id}/complete` e `/abandon`.
+
+A revisão `4c8e2a901b76` acrescenta unicidade de resultado/versão de algoritmo e intervalo de progresso entre 0 e 100. Aplique `alembic upgrade head` antes de usar o módulo. O seed `python -m app.seed_activities` reutiliza as competências existentes; é idempotente e não sobrescreve conteúdo conflitante.
+
+O conteúdo atual contém “5 Porquês” ativo para resolução, “Mapa de Causas” e “Três Soluções” inativos aguardando instruções, e nenhuma atividade definida para pensamento crítico. Por isso o seed atual produz cobertura parcial, e não três recomendações. O frontend atual usa outras competências em seus mocks; não foi alterado ou integrado nesta etapa.
+
+Consulte [RECOMENDACOES_E_PROGRESSO.md](RECOMENDACOES_E_PROGRESSO.md) para o relatório completo, contratos, regras de idempotência, transições, exemplos e pendências. Não foram criados ou ampliados testes nesta entrega; a suíte descrita acima pertence ao fluxo de avaliação anterior.
+
+[IMPLEMENTACAO.md](IMPLEMENTACAO.md) preserva o relatório histórico da primeira etapa de avaliação e integração React.

@@ -21,6 +21,14 @@ from app.db.base import Base
 class RecommendationRun(Base):
     __tablename__ = "recommendation_runs"
 
+    __table_args__ = (
+        UniqueConstraint(
+            "assessment_result_id",
+            "algorithm_version",
+            name="uq_recommendation_result_algorithm",
+        ),
+    )
+
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid,
         primary_key=True,

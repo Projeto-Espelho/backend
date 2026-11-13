@@ -3,7 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import CORS_ORIGINS
-from app.core.errors import AssessmentError
+from app.core.errors import AssessmentError, DevelopmentError
+from app.api.routes.activities import router as activities_router
+from app.api.routes.recommendations import router as recommendations_router
+from app.api.routes.activity_attempts import router as activity_attempts_router
 from app.api.routes.assessments import router as assessments_router
 from app.api.routes.question_options import router as question_options_router
 from app.api.routes.question_competencies import router as question_competencies_router
@@ -37,18 +40,22 @@ app.include_router(questions_router)
 app.include_router(question_options_router)
 app.include_router(question_competencies_router)
 app.include_router(assessments_router)
+app.include_router(activities_router)
+app.include_router(recommendations_router)
+app.include_router(activity_attempts_router)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
 
 @app.exception_handler(AssessmentError)
-async def assessment_error_handler(request: Request, error: AssessmentError) -> JSONResponse:
+@app.exception_handler(DevelopmentError)
+async def assessment_error_handler(request: Request, error: AssessmentError | DevelopmentError) -> JSONResponse:
     return JSONResponse(status_code=error.status_code, content={"detail": str(error)})
 
 
