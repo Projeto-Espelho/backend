@@ -19,8 +19,8 @@
       "name": "Estabilidade Emocional"
     },
     {
-      "code": "intelecto_imaginacao",
-      "name": "Intelecto ou Imaginação"
+      "code": "imaginacao",
+      "name": "Imaginação"
     }
   ],
   "questions": [
@@ -587,7 +587,7 @@
     {
       "code": "INT_01",
       "aspect": "Chave positiva (+)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Tenho um vocabulário rico.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -601,7 +601,7 @@
     {
       "code": "INT_02",
       "aspect": "Chave positiva (+)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Tenho uma imaginação fértil.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -615,7 +615,7 @@
     {
       "code": "INT_03",
       "aspect": "Chave positiva (+)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Tenho ótimas ideias.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -629,7 +629,7 @@
     {
       "code": "INT_04",
       "aspect": "Chave positiva (+)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Aprendo as coisas rapidamente.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -643,7 +643,7 @@
     {
       "code": "INT_05",
       "aspect": "Chave positiva (+)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Uso palavras difíceis.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -657,7 +657,7 @@
     {
       "code": "INT_06",
       "aspect": "Chave positiva (+)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Dedico tempo a refletir sobre as coisas.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -671,7 +671,7 @@
     {
       "code": "INT_07",
       "aspect": "Chave positiva (+)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Sou cheio(a) de ideias.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -685,7 +685,7 @@
     {
       "code": "INT_08",
       "aspect": "Chave negativa (-)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Tenho dificuldade em compreender ideias abstratas.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -699,7 +699,7 @@
     {
       "code": "INT_09",
       "aspect": "Chave negativa (-)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Não tenho interesse em ideias abstratas.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -713,7 +713,7 @@
     {
       "code": "INT_10",
       "aspect": "Chave negativa (-)",
-      "competency": "intelecto_imaginacao",
+      "competency": "imaginacao",
       "text": "Não tenho muita imaginação.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
