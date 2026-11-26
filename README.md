@@ -10,16 +10,17 @@ Na pasta `backend/`, utilize o ambiente virtual e configure as variáveis de Pos
 
 ```bash
 source .venv/bin/activate
-export POSTGRES_DB=softskills_ipip_dev
+export POSTGRES_DB=softskills_ipip_complete_dev
 alembic upgrade head
 python -m app.seed
+python -m app.seed  # confere idempotência
 alembic check
 uvicorn app.main:app --reload
 ```
 
-O banco **softskills_ipip_dev** foi criado limpo em **localhost:5432**, em 26/11/2026. Toda a cadeia de migrations e dois seeds foram executados. `.env` não foi alterado; a variável acima seleciona o banco no terminal atual. Nenhum banco remoto, Railway ou produção foi acessado. Não foi necessário executar DROP nem importar dados dos protótipos.
+O banco **softskills_ipip_complete_dev** foi criado limpo em **localhost:5432**, em 26/11/2026. Toda a cadeia de migrations e dois seeds foram executados. `.env` não foi alterado; a variável acima seleciona o banco no terminal atual. Nenhum banco remoto, Railway ou produção foi acessado. Não foi necessário executar DROP nem importar dados dos protótipos.
 
-O seed completo cria/confere a avaliação e o catálogo existente em uma transação. Em banco limpo:
+O seed completo cria/confere a avaliação e o catálogo oficial em uma transação. Em banco limpo:
 
 | Estrutura | Contagem |
 |---|---:|
@@ -27,10 +28,12 @@ O seed completo cria/confere a avaliação e o catálogo existente em uma transa
 | Perguntas / alternativas | 50 / 250 |
 | PersonalityTraits / QuestionTraits | 5 / 50 |
 | QuestionCompetencies | 0 |
-| Competências | 10: seis oficiais e quatro exclusivas do catálogo |
-| Atividades | 36: uma ativa e 35 inativas |
+| Competências | 6, compartilhadas pela avaliação e pelo catálogo |
+| Atividades / ActivityCompetencies | 24 / 24 |
+| Atividades ativas / prontas | 24 / 24 |
+| Cobertura | 4 atividades por competência; 6 por nível |
 
-A base fica sem usuários, sessões, respostas, resultados, recomendações ou tentativas de teste. Repetir o seed não duplica nem modifica uma definição idêntica. Divergências são recusadas, sem conversão ou remoção automática de dados. `python -m app.seed_assessment` publica apenas a avaliação; `python -m app.seed_activities` importa/confere o catálogo quando suas competências já existem.
+A base fica sem usuários, sessões, respostas, resultados, recomendações ou tentativas de teste. Repetir o seed não duplica nem modifica uma definição idêntica. Divergências são recusadas, sem conversão ou remoção automática de dados. `python -m app.seed_assessment` publica apenas a avaliação; `python -m app.seed_activities` importa/confere o catálogo quando as seis competências já existem. O seed exige exatamente uma atividade por competência/nível, version=1, active/ready e peso 1. Falta, duplicidade ou conteúdo inválido no JSON causam falha; dados persistidos conflitantes são recusados sem sobrescrita ou exclusão.
 
 ## Arquitetura e cálculo
 
@@ -90,16 +93,35 @@ As rotas de avaliação, resultados e prática exigem JWT. O questionário não 
 
 `trait_scores` contém trait_id/code/name/raw_score/normalized_score/centered_score. `scores` contém competency_id/code/name/raw_score/normalized_score/level/level_number. A conclusão e os scores são gravados na mesma transação, com rollback completo em caso de falha.
 
-O recomendador ordena por normalized_score crescente e desempata por comprometimento, gestao_tempo, gestao_estresse, comunicacao, motivacao e assertividade. Seleciona até três atividades ativas/prontas da mesma competência e exatamente do mesmo nível. Score 100 é elegível, com recommendation_score zero. Sem cobertura, passa à próxima competência; não há fallback entre níveis. A pontuação permanece `(100 - normalized_score) * weight`.
+O recomendador ordena por normalized_score crescente e desempata por comprometimento, gestao_tempo, gestao_estresse, comunicacao, motivacao e assertividade. Seleciona até três atividades ativas/prontas da mesma competência e exatamente do mesmo nível. Com o catálogo oficial íntegro, um resultado válido recebe três itens, inclusive se todos os scores forem 100 (Comprometimento, Gestão de Tempo e Gestão de Estresse, nível 4). Score 100 é elegível, com recommendation_score zero. Sem cobertura, passa à próxima competência; não há fallback entre níveis. A pontuação permanece `(100 - normalized_score) * weight`.
 
-Runs são imutáveis por `(assessment_result_id, algorithm_version)`. POST repetido recupera a run, inclusive vazia. Prefere atividades inéditas quando disponíveis; prática não altera scores da avaliação.
+Runs são imutáveis por `(assessment_result_id, algorithm_version)`. POST repetido recupera a run, inclusive vazia. Prefere atividades inéditas quando disponíveis; com uma atividade por competência/nível, a repetição é permitida em uma nova avaliação no mesmo nível. Uma nova prática após conclusão cria outra tentativa. A prática não altera os scores de competências ou traits da avaliação.
 
-**Pendência do catálogo:** a única atividade ativa é `resolucao_desafio_5_porques`, fora das seis competências oficiais. O retorno atual `items=[]` é esperado. Nenhuma atividade de Comprometimento foi criada, nenhum draft ativado e nenhum conteúdo pedagógico alterado.
+## Catálogo e execução
+
+O catálogo oficial contém exclusivamente Comprometimento, Gestão de Tempo, Gestão de Estresse, Comunicação, Motivação e Assertividade, nessa ordem. Cada competência tem uma atividade nos níveis 1–4. As 24 usam version=1, is_active=true, content.status=ready e weight=1.0. A [tabela completa](docs/implementation/SoftSkills_Lab_Implementacao.md#9-catálogo-completo) inclui códigos, títulos, níveis, tipos e duração.
+
+| Tipo principal | Atividades |
+|---|---:|
+| guided_exercise | 4 |
+| planning | 4 |
+| multiple_choice | 4 |
+| classification | 3 |
+| ordering | 3 |
+| branching_scenario | 6 |
+
+ActivityContent mantém schema_version=1, introduction, steps, final_reflection e completion_mode=required_steps. Níveis 1–3 têm três etapas obrigatórias; nível 4 tem seis definições, das quais quatro são percorridas em cada ramo. As dependências `requires` referenciam etapas anteriores e opções válidas; todos os caminhos têm fechamento.
+
+ActivityAttempt preserva execution_state, content_hash, completed_steps, answers e reflections. O backend calcula o progresso e conclui automaticamente após as etapas obrigatórias alcançáveis: 0→33→67→100 nas sequências de três etapas e 0→17→50→75→100 nos cenários ramificados. Não é possível definir o percentual manualmente. GET /activity-attempts retorna not_started, in_progress, completed, abandoned, resumo e atividades distintas concluídas por competência.
+
+Respostas seguem o tipo da etapa: text, option_id, option_ids, assignments ou allocations. Feedback é predefinido; texto livre não recebe julgamento semântico. Classificação/ordenação/planejamento recebem referências para comparação; o backend valida itens, opções e formato, sem corrigir semanticamente o plano ou impor capacidade aos slots. As atividades de Gestão de Estresse tratam de organização cotidiana de pressão. Não incluem diagnóstico ou tratamento.
 
 ## Validações e pendências
 
-Passaram compileall, import, upgrade até b7e2f9016a43, dois seeds com igualdade de dados/IDs/timestamps, alembic check, startup real do Uvicorn, /health e OpenAPI. A API autenticada foi validada com casos neutro/extremos, completion, recomendação, recusa de seed divergente e rollback forçado. Dados temporários foram descartados ao final.
+Em 26/11/2026 passaram migrations até b7e2f9016a43, dois seeds com dados/IDs/timestamps idênticos, alembic check, import/compilação, startup real do Uvicorn, /health e OpenAPI (37 caminhos).
 
-Os oito testes existentes de fronteiras dos níveis passaram. Os demais ainda contêm expectativas de protótipos descontinuados e não foram executados nem alterados. Nenhum teste novo foi criado.
+A validação manual com scripts em /tmp usou PostgreSQL local, registro/login e JWT reais: 50 respostas → cinco traits/seis skills → três recomendações → start → etapas → 100%/completed → histórico. Foram concluídas as 24 atividades, cobrindo os seis tipos e os 18 caminhos dos cenários ramificados. Somando a primeira execução end-to-end, foram 37 tentativas concluídas. Passaram os quatro perfis de recomendação (variado, todos 50, todos 100 e 10/20/30), repetição, hash consistente e recusa de conteúdo divergente, ausência de fallback e preservação das duas tabelas de scores. O banco voltou exatamente ao snapshot sem dados manuais por rollback.
 
-Frontend e catálogo de atividades ficam para tarefas posteriores. A interface deverá usar 50 perguntas, cinco trait_scores, seis scores e tratar recomendações vazias como válidas. `IMPLEMENTACAO.md` e `RECOMENDACOES_E_PROGRESSO.md` são registros históricos, não contratos atuais. Sem merge, commit ou push nesta tarefa.
+Nenhum teste foi criado ou alterado; a suíte automatizada existente não foi executada nesta tarefa. Assessment JSON, scoring, níveis, recomendador, models, migrations e .env foram preservados por comparação SHA-256. O frontend não foi alterado.
+
+Não há pendência para o fluxo de backend solicitado. Integração da interface, validação pedagógica com usuários e atualização da suíte histórica ficam fora deste escopo. `IMPLEMENTACAO.md` e `RECOMENDACOES_E_PROGRESSO.md` são registros históricos, não contratos atuais. Sem merge, commit ou push.
