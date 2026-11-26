@@ -1,4 +1,4 @@
-"""Idempotent, transactional publication of the official assessment version 1."""
+"""Publish IPIP Version 2 atomically; never consolidate or rewrite Version 1."""
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -7,156 +7,179 @@ from uuid import NAMESPACE_URL, uuid5
 from sqlalchemy import select, delete, func, text
 from sqlalchemy.orm import Session
 
-from app.core.development import SUPPORTED_COMPETENCY_CODES, OFFICIAL_ASSESSMENT_VERSION
+from app.core.development import ASSESSMENT_V2_COMPETENCY_CODES, ASSESSMENT_V2_TRAIT_CODES, OFFICIAL_ASSESSMENT_VERSION
+from app.db.session import SessionLocal
 from app.models.assessment import AssessmentInstrument, AssessmentVersion, Question, QuestionOption, QuestionCompetency, AssessmentSession, AssessmentResponse
-from app.models.competency import Competency
+from app.models.personality import PersonalityTrait, QuestionTrait
 from app.repositories.assessment_session_repository import get_questionnaire
-from app.seed_common import ensure_values
-from app.services.assessment_definition import validate_questionnaire, QUESTION_CODES
+from app.seed_common import ensure_values, seed_competencies
+from app.services.assessment_definition import validate_questionnaire
+from app.services.assessment_definition_v2 import QUESTION_CODES, QUESTION_PREFIXES
 
 SEED_PATH = Path(__file__).with_name("seed_data") / "assessment.json"
-
-
 INSTRUMENT_NAME = "Avaliação de Soft Skills"
 INSTRUMENT_ID = uuid5(NAMESPACE_URL, "softskills-lab/assessment/initial")
+OPTION_LABELS = (
+    "Discordo totalmente", "Discordo parcialmente", "Nem concordo nem discordo",
+    "Concordo parcialmente", "Concordo totalmente",
+)
+
+
+def load_definition() -> dict:
+    data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+    if (data["version"] != OFFICIAL_ASSESSMENT_VERSION
+            or [e["code"] for e in data["traits"]] != list(ASSESSMENT_V2_TRAIT_CODES)
+            or [e["code"] for e in data["competencies"]] != list(ASSESSMENT_V2_COMPETENCY_CODES)
+            or [e["code"] for e in data["questions"]] != list(QUESTION_CODES)
+            or [e["sort_order"] for e in data["questions"]] != list(range(1, 51))):
+        raise ValueError("V2 seed must contain the official 5 traits, 6 skills and 50 ordered IPIP questions")
+    for entry in data["questions"]:
+        negative = entry["aspect"] == "Chave negativa (-)"
+        if (entry["aspect"] not in ("Chave positiva (+)", "Chave negativa (-)")
+                or entry["reverse_keyed"] is not negative
+                or entry["trait"] != QUESTION_PREFIXES[entry["code"].split("_")[0]]
+                or [o["label"] for o in entry["options"]] != list(OPTION_LABELS)
+                or [o["sort_order"] for o in entry["options"]] != [1, 2, 3, 4, 5]
+                or [o["value"] for o in entry["options"]] != ([5, 4, 3, 2, 1] if negative else [1, 2, 3, 4, 5])):
+            raise ValueError(f"Invalid IPIP seed keying, trait or options: {entry['code']}")
+    return data
 
 
 def existing_instrument(db: Session) -> AssessmentInstrument:
-    # Also serialize first publication when the instrument row does not exist yet.
-    db.execute(text("SELECT pg_advisory_xact_lock(82410327)"))
+    # Serialize even the first publication, before an instrument row exists.
+    if db.bind.dialect.name == "postgresql":
+        db.execute(text("SELECT pg_advisory_xact_lock(82410327)"))
     matches = list(db.scalars(select(AssessmentInstrument).where(
         (AssessmentInstrument.id == INSTRUMENT_ID) | (AssessmentInstrument.name == INSTRUMENT_NAME),
     ).with_for_update()))
     if len(matches) > 1:
         raise ValueError("Ambiguous official instrument; review existing data")
     if matches:
-        instrument = matches[0]
-        ensure_values(instrument, {"name": INSTRUMENT_NAME, "is_active": True})
-        return instrument
+        ensure_values(matches[0], {"name": INSTRUMENT_NAME, "is_active": True})
+        return matches[0]
     instrument = AssessmentInstrument(id=INSTRUMENT_ID, name=INSTRUMENT_NAME, is_active=True)
     db.add(instrument)
     db.flush()
     return instrument
 
 
-def prepare_version(db: Session, instrument: AssessmentInstrument, *, consolidate_unused: bool) -> AssessmentVersion:
-    versions = list(db.scalars(select(AssessmentVersion).where(
-        AssessmentVersion.instrument_id == instrument.id,
-    ).order_by(AssessmentVersion.version).with_for_update()))
-    version = next((v for v in versions if v.version == OFFICIAL_ASSESSMENT_VERSION), None)
-    codes = {v.id: set(db.scalars(select(Question.code).where(Question.assessment_version_id == v.id))) for v in versions}
-    prototype_codes = {f"Q{number}" for number in range(1, 7)}
-    prototype = version is not None and codes[version.id] == prototype_codes
-    extras = [v for v in versions if v.version != OFFICIAL_ASSESSMENT_VERSION]
-    if prototype or extras:
-        # Never reinterpret user data, even when the caller believes it to be development data.
-        ids = [v.id for v in versions]
-        questions = select(Question.id).where(Question.assessment_version_id.in_(ids))
-        sessions = db.scalar(select(func.count()).select_from(AssessmentSession).where(AssessmentSession.assessment_version_id.in_(ids)))
-        responses = db.scalar(select(func.count()).select_from(AssessmentResponse).where(AssessmentResponse.question_id.in_(questions)))
-        if sessions or responses:
-            raise ValueError(f"Official consolidation blocked: {sessions} session(s), {responses} response(s) depend on existing assessment data. "
-                             "Nothing was deleted. Use a clean development database or review/reset development data explicitly; see README.")
-        if not consolidate_unused:
-            raise ValueError("Unused development assessment found. Review the database, then explicitly run python -m app.seed --consolidate-unused; nothing was deleted.")
-        if any(v.version != 2 or codes[v.id] != set(QUESTION_CODES) for v in extras):
-            raise ValueError("Unknown assessment version/content; automatic consolidation refused")
-        targets = extras + ([version] if prototype else [])
-        if any(v.status not in ("draft", "published") for v in targets):
-            raise ValueError("Retired content is not converted by the official seed")
-        question_ids = select(Question.id).where(Question.assessment_version_id.in_([v.id for v in targets]))
-        db.execute(delete(QuestionCompetency).where(QuestionCompetency.question_id.in_(question_ids)))
-        db.execute(delete(QuestionOption).where(QuestionOption.question_id.in_(question_ids)))
-        db.execute(delete(Question).where(Question.assessment_version_id.in_([v.id for v in targets])))
-        for extra in extras:
-            db.delete(extra)
-        if prototype:
-            version.status = "draft"
-            version.published_at = None
-        db.flush()
-    if version is None:
-        version = AssessmentVersion(id=uuid5(instrument.id, "assessment-1"), instrument_id=instrument.id,
-                                    version=OFFICIAL_ASSESSMENT_VERSION, title=INSTRUMENT_NAME, status="draft")
-        db.add(version)
-        db.flush()
-    return version
-
-
-def seed_competencies(db: Session, entries: list[dict]) -> dict[str, Competency]:
-    if [entry["code"] for entry in entries] != list(SUPPORTED_COMPETENCY_CODES):
-        raise ValueError("Official assessment seed must contain the nine official competencies in order")
-    result = {}
-    for entry in entries:
-        competency = db.scalar(select(Competency).where(Competency.code == entry["code"]))
-        if competency is None:
-            competency = Competency(id=uuid5(NAMESPACE_URL, f"softskills-lab/competency/{entry['code']}"), **entry)
-            db.add(competency)
+def seed_traits(db: Session, entries: list[dict]) -> dict[str, PersonalityTrait]:
+    traits = {}
+    for order, entry in enumerate(entries, 1):
+        values = entry | {"sort_order": order, "is_active": True}
+        if entry["code"] == "imaginacao":
+            values["description"] = "Fator IPIP Intellect/Imagination; proxy operacional de O (Abertura à experiência) na matriz do projeto."
+        trait = db.scalar(select(PersonalityTrait).where(PersonalityTrait.code == entry["code"]))
+        if trait is None:
+            trait = PersonalityTrait(id=uuid5(NAMESPACE_URL, f"softskills-lab/trait/{entry['code']}"), **values)
+            db.add(trait)
             db.flush()
-        ensure_values(competency, entry | {"is_active": True})
-        result[entry["code"]] = competency
-    return result
+        else:
+            ensure_values(trait, values)
+        traits[entry["code"]] = trait
+    return traits
 
 
-def seed_question(
-    db: Session, version: AssessmentVersion, entry: dict, competency: Competency,
-) -> None:
-    fields = {key: entry[key] for key in ("code", "text", "sort_order")}
-    fields |= {"is_required": True, "is_active": True}
-    question = db.scalar(select(Question).where(
-        Question.assessment_version_id == version.id, Question.code == entry["code"],
+def definition_matches(db: Session, version: AssessmentVersion, entries: list[dict], traits: dict) -> bool:
+    questions, options, links = get_questionnaire(db, version.id)
+    if (len(questions) != 50 or len(options) != 250 or len(links) != 50
+            or version.title != INSTRUMENT_NAME or version.description is not None
+            or (version.status == "published" and version.published_at is None)):
+        return False
+    ids = [q.id for q in questions]
+    if db.scalar(select(func.count()).select_from(QuestionCompetency).where(QuestionCompetency.question_id.in_(ids))):
+        return False
+    by_question = {link.question_id: link for link in links}
+    for question, entry in zip(questions, entries):
+        if any(getattr(question, key) != entry[key] for key in ("code", "text", "sort_order")):
+            return False
+        if not question.is_required or not question.is_active:
+            return False
+        choices = sorted((o for o in options if o.question_id == question.id), key=lambda o: o.sort_order)
+        if [{key: getattr(o, key) for key in ("label", "value", "sort_order")} for o in choices] != entry["options"]:
+            return False
+        link = by_question.get(question.id)
+        if (link is None or link.trait_id != traits[entry["trait"]].id
+                or link.weight != 1 or link.reverse_keyed != entry["reverse_keyed"]):
+            return False
+    return True
+
+
+def require_unused_version(db: Session, version: AssessmentVersion) -> None:
+    question_ids = select(Question.id).where(Question.assessment_version_id == version.id)
+    option_ids = select(QuestionOption.id).where(QuestionOption.question_id.in_(question_ids))
+    sessions = db.scalar(select(func.count()).select_from(AssessmentSession).where(
+        AssessmentSession.assessment_version_id == version.id,
     ))
-    if question is None:
-        if version.status != "draft":
-            raise ValueError(f"Published official assessment is incomplete: {entry['code']}")
-        question = Question(id=uuid5(version.id, entry["code"]), assessment_version_id=version.id, **fields)
+    responses = db.scalar(select(func.count()).select_from(AssessmentResponse).where(
+        AssessmentResponse.question_id.in_(question_ids) | AssessmentResponse.option_id.in_(option_ids),
+    ))
+    if sessions or responses:
+        raise ValueError(
+            f"V2 definition is incompatible and has {sessions} session(s), {responses} response(s). "
+            "Nothing was deleted. Use a clean development database or review existing data. V1 is never converted."
+        )
+
+
+def rebuild_unused_definition(db: Session, version: AssessmentVersion, entries: list[dict], traits: dict) -> None:
+    require_unused_version(db, version)
+    ids = select(Question.id).where(Question.assessment_version_id == version.id)
+    for model in (QuestionTrait, QuestionCompetency, QuestionOption):
+        db.execute(delete(model).where(model.question_id.in_(ids)))
+    db.execute(delete(Question).where(Question.assessment_version_id == version.id))
+    db.flush()
+    for entry in entries:
+        question = Question(
+            id=uuid5(version.id, entry["code"]), assessment_version_id=version.id,
+            **{key: entry[key] for key in ("code", "text", "sort_order")}, is_required=True, is_active=True,
+        )
         db.add(question)
         db.flush()
-    ensure_values(question, fields)
-    options = list(db.scalars(select(QuestionOption).where(QuestionOption.question_id == question.id)))
-    if len({option.sort_order for option in options}) != len(options) or any(o.sort_order not in range(1, 5) for o in options):
-        raise ValueError(f"Conflicting options in official assessment: {entry['code']}")
-    if [option['value'] for option in entry['options']] != [0, 1, 2, 3]:
-        raise ValueError(f"Invalid official assessment seed option scale: {entry['code']}")
-    for expected in entry["options"]:
-        option = next((o for o in options if o.sort_order == expected["sort_order"]), None)
-        if option is None:
-            if version.status != "draft":
-                raise ValueError(f"Published official assessment is missing an option: {entry['code']}")
-            option = QuestionOption(id=uuid5(question.id, str(expected["sort_order"])), question_id=question.id, **expected)
-            db.add(option)
-        else:
-            ensure_values(option, expected)
-    links = list(db.scalars(select(QuestionCompetency).where(QuestionCompetency.question_id == question.id)))
-    expected_link = {"competency_id": competency.id, "weight": 1, "reverse_scored": False}
-    if not links and version.status == "draft":
-        db.add(QuestionCompetency(question_id=question.id, **expected_link))
-    elif len(links) == 1:
-        ensure_values(links[0], expected_link)
-    else:
-        raise ValueError(f"Conflicting/missing competency association: {entry['code']}")
+        for option in entry["options"]:
+            db.add(QuestionOption(id=uuid5(question.id, str(option["sort_order"])), question_id=question.id, **option))
+        db.add(QuestionTrait(question_id=question.id, trait_id=traits[entry["trait"]].id,
+                             weight=1, reverse_keyed=entry["reverse_keyed"]))
+    version.title = INSTRUMENT_NAME
+    version.description = None
+    version.status = "draft"
+    version.published_at = None
     db.flush()
 
 
-def seed_assessment(db: Session, *, consolidate_unused: bool = False) -> AssessmentVersion:
-    data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-    if data["version"] != OFFICIAL_ASSESSMENT_VERSION or [entry["code"] for entry in data["questions"]] != list(QUESTION_CODES):
-        raise ValueError("Official assessment question codes/order do not match the specification")
+def seed_assessment(db: Session) -> AssessmentVersion:
+    data = load_definition()
     instrument = existing_instrument(db)
-    version = prepare_version(db, instrument, consolidate_unused=consolidate_unused)
-    competencies = seed_competencies(db, data["competencies"])
-    ensure_values(version, {"title": INSTRUMENT_NAME, "description": None})
+    # Only V2 is selected for editing. No operation targets a historical version.
+    version = db.scalar(select(AssessmentVersion).where(
+        AssessmentVersion.instrument_id == instrument.id, AssessmentVersion.version == OFFICIAL_ASSESSMENT_VERSION,
+    ).with_for_update())
+    if version is None:
+        version = AssessmentVersion(id=uuid5(instrument.id, "assessment-2"), instrument_id=instrument.id,
+                                    version=2, title=INSTRUMENT_NAME, status="draft")
+        db.add(version)
+        db.flush()
     if version.status not in ("draft", "published"):
-        raise ValueError("Official assessment is retired; seed will not republish it")
-    existing_codes = set(db.scalars(select(Question.code).where(Question.assessment_version_id == version.id)))
-    if existing_codes - set(QUESTION_CODES):
-        raise ValueError("Official assessment contains unexpected questions; nothing was overwritten")
-    for entry in data["questions"]:
-        seed_question(db, version, entry, competencies[entry["competency"]])
-    validate_questionnaire(db, *get_questionnaire(db, version.id))
+        raise ValueError("V2 is retired; seed will not republish it")
+    traits = seed_traits(db, data["traits"])
+    seed_competencies(db, data["competencies"])
+    if not definition_matches(db, version, data["questions"], traits):
+        rebuild_unused_definition(db, version, data["questions"], traits)
+    validate_questionnaire(db, *get_questionnaire(db, version.id), version=version)
     if version.status == "draft":
         version.status = "published"
         version.published_at = datetime.now(timezone.utc)
-    elif version.published_at is None:
-        raise ValueError("Published official assessment is missing published_at; review the existing record")
     db.flush()
     return version
+
+
+def main() -> None:
+    try:
+        with SessionLocal.begin() as db:
+            seed_assessment(db)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    print("Assessment V2 published: 50 questions, 250 options, 5 traits, 50 trait links, 6 soft skills")
+
+
+if __name__ == "__main__":
+    main()

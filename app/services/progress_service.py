@@ -4,7 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from app.core.development import ACTIVE_ATTEMPT_STATUSES, SUPPORTED_COMPETENCY_CODES
+from app.core.development import ACTIVE_ATTEMPT_STATUSES, DEVELOPMENT_COMPETENCY_CODES
 from app.core.errors import DevelopmentError
 from app.models.progress import ActivityAttempt
 from app.schemas.activity_content import StepSubmission
@@ -17,7 +17,7 @@ from app.schemas.progress import (
     CompetencyProgressResponse, ProgressSummary, StepSubmissionResponse,
 )
 from app.services.activity_service import serialize_activities
-from app.services.recommendation_algorithm import ALGORITHM_VERSION
+from app.services.recommendation_algorithm import get_algorithm
 
 
 def serialize_history(
@@ -55,10 +55,9 @@ def start_activity(db: Session, item_id: UUID, user_id: UUID) -> ActivityAttempt
     competency = competency_repository.get_competency_by_id(db, item.competency_id)
     link = activity_repository.get_activity_competency(db, item.activity_id, item.competency_id)
     if (competency is None or not competency.is_active
-            or competency.code not in SUPPORTED_COMPETENCY_CODES or link is None):
+            or competency.code not in DEVELOPMENT_COMPETENCY_CODES or link is None):
         raise DevelopmentError("Recommended activity competency is no longer available", 409)
-    if recommendation_repository.get_item_algorithm_version(db, item) != ALGORITHM_VERSION:
-        raise DevelopmentError("Unsupported recommendation algorithm", 409)
+    get_algorithm(recommendation_repository.get_item_algorithm_version(db, item))
     repository.lock_user_for_start(db, user_id)
     attempt = repository.get_active_attempt(db, user_id, item.activity_id)
     now = datetime.now(timezone.utc)
@@ -146,7 +145,7 @@ def get_progress(db: Session, user_id: UUID) -> ActivityHistoryResponse:
         for association in attempt.activity.competencies:
             completed_by_competency.setdefault(association.competency.id, set()).add(attempt.activity_id)
     competencies = repository.get_supported_competencies(db)
-    competencies.sort(key=lambda competency: SUPPORTED_COMPETENCY_CODES.index(competency.code))
+    competencies.sort(key=lambda competency: DEVELOPMENT_COMPETENCY_CODES.index(competency.code))
     return ActivityHistoryResponse(
         not_started=not_started, in_progress=in_progress, completed=completed, abandoned=abandoned,
         summary=ProgressSummary(total_started=started_count, total_completed=len(completed),

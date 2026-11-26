@@ -65,6 +65,15 @@ class AssessmentScoreResponse(BaseModel):
     level_number: int
 
 
+class AssessmentTraitScoreResponse(BaseModel):
+    trait_id: UUID
+    code: str
+    name: str
+    raw_score: float
+    normalized_score: float
+    centered_score: float
+
+
 class AssessmentResultResponse(BaseModel):
     id: UUID
     assessment_id: UUID
@@ -72,6 +81,7 @@ class AssessmentResultResponse(BaseModel):
     scoring_version: str
     focus_competency_id: UUID
     scores: list[AssessmentScoreResponse]
+    trait_scores: list[AssessmentTraitScoreResponse] = Field(default_factory=list)
 
 
 class AssessmentSessionDetail(AssessmentSessionResponse):

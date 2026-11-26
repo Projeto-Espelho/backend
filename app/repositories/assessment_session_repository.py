@@ -10,6 +10,7 @@ from app.models.assessment import (
     AssessmentResult, AssessmentResultScore,
 )
 from app.models.competency import Competency
+from app.models.personality import PersonalityTrait, QuestionTrait, AssessmentTraitScore
 from app.core.development import OFFICIAL_ASSESSMENT_VERSION
 
 
@@ -25,17 +26,19 @@ def get_active_version(db: Session) -> AssessmentVersion | None:
 
 
 def get_questionnaire(db: Session, version_id: UUID) -> tuple[
-    list[Question], list[QuestionOption], list[QuestionCompetency],
+    list[Question], list[QuestionOption], list[QuestionCompetency] | list[QuestionTrait],
 ]:
     questions = list(db.scalars(select(Question).where(
-        Question.assessment_version_id == version_id, Question.is_active.is_(True),
+        Question.assessment_version_id == version_id,
     ).order_by(Question.sort_order, Question.code)).all())
     ids = [q.id for q in questions]
     options = list(db.scalars(select(QuestionOption).where(
         QuestionOption.question_id.in_(ids),
     ).order_by(QuestionOption.sort_order, QuestionOption.id)).all())
-    links = list(db.scalars(select(QuestionCompetency).where(
-        QuestionCompetency.question_id.in_(ids),
+    version = db.get(AssessmentVersion, version_id)
+    link_model = QuestionTrait if version is not None and version.version == 2 else QuestionCompetency
+    links = list(db.scalars(select(link_model).where(
+        link_model.question_id.in_(ids),
     )).all())
     return questions, options, links
 
@@ -93,22 +96,27 @@ def get_result_scores(db: Session, result_id: UUID) -> list[tuple[AssessmentResu
     ).order_by(Competency.name)).all())
 
 
+def get_trait_scores(db: Session, result_id: UUID) -> list[tuple[AssessmentTraitScore, PersonalityTrait]]:
+    return list(db.execute(select(AssessmentTraitScore, PersonalityTrait).join(PersonalityTrait).where(
+        AssessmentTraitScore.assessment_result_id == result_id,
+    ).order_by(PersonalityTrait.sort_order)).all())
+
+
 def complete_session(
     db: Session, session: AssessmentSession, scores: list[AssessmentResultScore],
-    scoring_version: str,
+    scoring_version: str, trait_scores: list[AssessmentTraitScore],
 ) -> AssessmentResult:
-    # Result, individual scores and completion are one atomic transaction.
+    # Caller commits after validating the serialized result; no partial completion.
     try:
         result = AssessmentResult(assessment_session_id=session.id, scoring_version=scoring_version)
         db.add(result)
         db.flush()
-        for score in scores:
+        for score in [*scores, *trait_scores]:
             score.assessment_result_id = result.id
             db.add(score)
         session.status = "completed"
         session.completed_at = datetime.now(timezone.utc)
-        db.commit()
-        db.refresh(result)
+        db.flush()
         return result
     except Exception:
         db.rollback()

@@ -8,7 +8,7 @@ from uuid import NAMESPACE_URL, uuid5
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.development import SUPPORTED_COMPETENCY_CODES
+from app.core.development import ACTIVITY_CATALOG_COMPETENCY_CODES
 from app.db.session import SessionLocal
 from app.models.activity import Activity, ActivityCompetency
 from app.models.competency import Competency
@@ -60,14 +60,14 @@ def seed_activity_links(
 
 def seed_activities(db: Session) -> list[Activity]:
     entries = json.loads(SEED_PATH.read_text(encoding="utf-8"))["activities"]
-    expected = Counter({(code, level): 1 for code in SUPPORTED_COMPETENCY_CODES for level in range(1, 5)})
+    expected = Counter({(code, level): 1 for code in ACTIVITY_CATALOG_COMPETENCY_CODES for level in range(1, 5)})
     if (Counter((entry["competency"], entry["level"]) for entry in entries) != expected
             or len({(entry["code"], entry["version"]) for entry in entries}) != 36):
         raise ValueError("Official catalog requires 36 unique activities, one per competency/level")
     competencies = {c.code: c for c in db.scalars(select(Competency).where(
-        Competency.code.in_(SUPPORTED_COMPETENCY_CODES),
+        Competency.code.in_(ACTIVITY_CATALOG_COMPETENCY_CODES),
     ).order_by(Competency.id).with_for_update())}
-    if set(competencies) != set(SUPPORTED_COMPETENCY_CODES) or any(not c.is_active for c in competencies.values()):
+    if set(competencies) != set(ACTIVITY_CATALOG_COMPETENCY_CODES) or any(not c.is_active for c in competencies.values()):
         raise ValueError("Run python -m app.seed first; nine active competencies are required")
     activities = []
     for entry in entries:

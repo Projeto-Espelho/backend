@@ -1,7 +1,7 @@
 {
   "source": "Atividade_Big_Five.pdf - Escalas IPIP do Big Five (Versão de 10 itens por fator)",
   "version": 2,
-  "competencies": [
+  "traits": [
     {
       "code": "extroversao",
       "name": "Extroversão"
@@ -23,11 +23,20 @@
       "name": "Imaginação"
     }
   ],
+  "competencies": [
+    { "code": "comprometimento", "name": "Comprometimento" },
+    { "code": "gestao_tempo", "name": "Gestão de Tempo" },
+    { "code": "gestao_estresse", "name": "Gestão de Estresse" },
+    { "code": "comunicacao", "name": "Comunicação" },
+    { "code": "motivacao", "name": "Motivação" },
+    { "code": "assertividade", "name": "Assertividade" }
+  ],
   "questions": [
     {
       "code": "EXT_01",
       "aspect": "Chave positiva (+)",
-      "competency": "extroversao",
+      "reverse_keyed": false,
+      "trait": "extroversao",
       "text": "Sou a alma da festa.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -41,7 +50,8 @@
     {
       "code": "EXT_02",
       "aspect": "Chave positiva (+)",
-      "competency": "extroversao",
+      "reverse_keyed": false,
+      "trait": "extroversao",
       "text": "Sinto-me à vontade perto de pessoas.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -55,7 +65,8 @@
     {
       "code": "EXT_03",
       "aspect": "Chave positiva (+)",
-      "competency": "extroversao",
+      "reverse_keyed": false,
+      "trait": "extroversao",
       "text": "Inicio conversas.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -69,7 +80,8 @@
     {
       "code": "EXT_04",
       "aspect": "Chave positiva (+)",
-      "competency": "extroversao",
+      "reverse_keyed": false,
+      "trait": "extroversao",
       "text": "Converso com muitas pessoas em festas.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -83,7 +95,8 @@
     {
       "code": "EXT_05",
       "aspect": "Chave positiva (+)",
-      "competency": "extroversao",
+      "reverse_keyed": false,
+      "trait": "extroversao",
       "text": "Não me importo de ser o centro das atenções.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -97,7 +110,8 @@
     {
       "code": "EXT_06",
       "aspect": "Chave negativa (-)",
-      "competency": "extroversao",
+      "reverse_keyed": true,
+      "trait": "extroversao",
       "text": "Não falo muito.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -111,7 +125,8 @@
     {
       "code": "EXT_07",
       "aspect": "Chave negativa (-)",
-      "competency": "extroversao",
+      "reverse_keyed": true,
+      "trait": "extroversao",
       "text": "Mantenho-me em segundo plano.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -125,7 +140,8 @@
     {
       "code": "EXT_08",
       "aspect": "Chave negativa (-)",
-      "competency": "extroversao",
+      "reverse_keyed": true,
+      "trait": "extroversao",
       "text": "Tenho pouco a dizer.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -139,7 +155,8 @@
     {
       "code": "EXT_09",
       "aspect": "Chave negativa (-)",
-      "competency": "extroversao",
+      "reverse_keyed": true,
+      "trait": "extroversao",
       "text": "Não gosto de chamar a atenção para mim.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -153,7 +170,8 @@
     {
       "code": "EXT_10",
       "aspect": "Chave negativa (-)",
-      "competency": "extroversao",
+      "reverse_keyed": true,
+      "trait": "extroversao",
       "text": "Sou quieto(a) perto de estranhos.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -167,7 +185,8 @@
     {
       "code": "AGR_01",
       "aspect": "Chave positiva (+)",
-      "competency": "agradabilidade",
+      "reverse_keyed": false,
+      "trait": "agradabilidade",
       "text": "Interesso-me pelas pessoas.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -181,7 +200,8 @@
     {
       "code": "AGR_02",
       "aspect": "Chave positiva (+)",
-      "competency": "agradabilidade",
+      "reverse_keyed": false,
+      "trait": "agradabilidade",
       "text": "Empatizo com os sentimentos alheios.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -195,7 +215,8 @@
     {
       "code": "AGR_03",
       "aspect": "Chave positiva (+)",
-      "competency": "agradabilidade",
+      "reverse_keyed": false,
+      "trait": "agradabilidade",
       "text": "Tenho um coração sensível.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -209,7 +230,8 @@
     {
       "code": "AGR_04",
       "aspect": "Chave positiva (+)",
-      "competency": "agradabilidade",
+      "reverse_keyed": false,
+      "trait": "agradabilidade",
       "text": "Dedico tempo aos outros.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -223,7 +245,8 @@
     {
       "code": "AGR_05",
       "aspect": "Chave positiva (+)",
-      "competency": "agradabilidade",
+      "reverse_keyed": false,
+      "trait": "agradabilidade",
       "text": "Sinto as emoções dos outros.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -237,7 +260,8 @@
     {
       "code": "AGR_06",
       "aspect": "Chave positiva (+)",
-      "competency": "agradabilidade",
+      "reverse_keyed": false,
+      "trait": "agradabilidade",
       "text": "Faço as pessoas se sentirem à vontade.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -251,7 +275,8 @@
     {
       "code": "AGR_07",
       "aspect": "Chave negativa (-)",
-      "competency": "agradabilidade",
+      "reverse_keyed": true,
+      "trait": "agradabilidade",
       "text": "Não me interesso realmente pelos outros.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -265,7 +290,8 @@
     {
       "code": "AGR_08",
       "aspect": "Chave negativa (-)",
-      "competency": "agradabilidade",
+      "reverse_keyed": true,
+      "trait": "agradabilidade",
       "text": "Insulto as pessoas.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -279,7 +305,8 @@
     {
       "code": "AGR_09",
       "aspect": "Chave negativa (-)",
-      "competency": "agradabilidade",
+      "reverse_keyed": true,
+      "trait": "agradabilidade",
       "text": "Não me interesso pelos problemas alheios.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -293,7 +320,8 @@
     {
       "code": "AGR_10",
       "aspect": "Chave negativa (-)",
-      "competency": "agradabilidade",
+      "reverse_keyed": true,
+      "trait": "agradabilidade",
       "text": "Sinto pouca preocupação pelos outros.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -307,7 +335,8 @@
     {
       "code": "CON_01",
       "aspect": "Chave positiva (+)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": false,
+      "trait": "conscienciosidade",
       "text": "Estou sempre preparado(a).",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -321,7 +350,8 @@
     {
       "code": "CON_02",
       "aspect": "Chave positiva (+)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": false,
+      "trait": "conscienciosidade",
       "text": "Presto atenção aos detalhes.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -335,7 +365,8 @@
     {
       "code": "CON_03",
       "aspect": "Chave positiva (+)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": false,
+      "trait": "conscienciosidade",
       "text": "Faço as tarefas imediatamente.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -349,7 +380,8 @@
     {
       "code": "CON_04",
       "aspect": "Chave positiva (+)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": false,
+      "trait": "conscienciosidade",
       "text": "Gosto de ordem.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -363,7 +395,8 @@
     {
       "code": "CON_05",
       "aspect": "Chave positiva (+)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": false,
+      "trait": "conscienciosidade",
       "text": "Sigo um cronograma.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -377,7 +410,8 @@
     {
       "code": "CON_06",
       "aspect": "Chave positiva (+)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": false,
+      "trait": "conscienciosidade",
       "text": "Sou exigente no meu trabalho.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -391,7 +425,8 @@
     {
       "code": "CON_07",
       "aspect": "Chave negativa (-)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": true,
+      "trait": "conscienciosidade",
       "text": "Deixo minhas coisas espalhadas.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -405,7 +440,8 @@
     {
       "code": "CON_08",
       "aspect": "Chave negativa (-)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": true,
+      "trait": "conscienciosidade",
       "text": "Faço bagunça.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -419,7 +455,8 @@
     {
       "code": "CON_09",
       "aspect": "Chave negativa (-)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": true,
+      "trait": "conscienciosidade",
       "text": "Frequentemente esqueço de guardar as coisas no lugar.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -433,7 +470,8 @@
     {
       "code": "CON_10",
       "aspect": "Chave negativa (-)",
-      "competency": "conscienciosidade",
+      "reverse_keyed": true,
+      "trait": "conscienciosidade",
       "text": "Esquivo-me das minhas obrigações.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -447,7 +485,8 @@
     {
       "code": "EST_01",
       "aspect": "Chave positiva (+)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": false,
+      "trait": "estabilidade_emocional",
       "text": "Na maior parte do tempo, sinto-me relaxado(a).",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -461,7 +500,8 @@
     {
       "code": "EST_02",
       "aspect": "Chave positiva (+)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": false,
+      "trait": "estabilidade_emocional",
       "text": "Raramente me sinto triste.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -475,7 +515,8 @@
     {
       "code": "EST_03",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Estresso-me facilmente.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -489,7 +530,8 @@
     {
       "code": "EST_04",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Preocupo-me com as coisas.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -503,7 +545,8 @@
     {
       "code": "EST_05",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Perturbo-me facilmente.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -517,7 +560,8 @@
     {
       "code": "EST_06",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Chateio-me facilmente.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -531,7 +575,8 @@
     {
       "code": "EST_07",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Mudo muito de humor.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -545,7 +590,8 @@
     {
       "code": "EST_08",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Tenho oscilações de humor frequentes.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -559,7 +605,8 @@
     {
       "code": "EST_09",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Irrito-me facilmente.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -573,7 +620,8 @@
     {
       "code": "EST_10",
       "aspect": "Chave negativa (-)",
-      "competency": "estabilidade_emocional",
+      "reverse_keyed": true,
+      "trait": "estabilidade_emocional",
       "text": "Frequentemente me sinto triste.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -587,7 +635,8 @@
     {
       "code": "INT_01",
       "aspect": "Chave positiva (+)",
-      "competency": "imaginacao",
+      "reverse_keyed": false,
+      "trait": "imaginacao",
       "text": "Tenho um vocabulário rico.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -601,7 +650,8 @@
     {
       "code": "INT_02",
       "aspect": "Chave positiva (+)",
-      "competency": "imaginacao",
+      "reverse_keyed": false,
+      "trait": "imaginacao",
       "text": "Tenho uma imaginação fértil.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -615,7 +665,8 @@
     {
       "code": "INT_03",
       "aspect": "Chave positiva (+)",
-      "competency": "imaginacao",
+      "reverse_keyed": false,
+      "trait": "imaginacao",
       "text": "Tenho ótimas ideias.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -629,7 +680,8 @@
     {
       "code": "INT_04",
       "aspect": "Chave positiva (+)",
-      "competency": "imaginacao",
+      "reverse_keyed": false,
+      "trait": "imaginacao",
       "text": "Aprendo as coisas rapidamente.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -643,7 +695,8 @@
     {
       "code": "INT_05",
       "aspect": "Chave positiva (+)",
-      "competency": "imaginacao",
+      "reverse_keyed": false,
+      "trait": "imaginacao",
       "text": "Uso palavras difíceis.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -657,7 +710,8 @@
     {
       "code": "INT_06",
       "aspect": "Chave positiva (+)",
-      "competency": "imaginacao",
+      "reverse_keyed": false,
+      "trait": "imaginacao",
       "text": "Dedico tempo a refletir sobre as coisas.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -671,7 +725,8 @@
     {
       "code": "INT_07",
       "aspect": "Chave positiva (+)",
-      "competency": "imaginacao",
+      "reverse_keyed": false,
+      "trait": "imaginacao",
       "text": "Sou cheio(a) de ideias.",
       "options": [
         { "label": "Discordo totalmente", "value": 1, "sort_order": 1 },
@@ -685,7 +740,8 @@
     {
       "code": "INT_08",
       "aspect": "Chave negativa (-)",
-      "competency": "imaginacao",
+      "reverse_keyed": true,
+      "trait": "imaginacao",
       "text": "Tenho dificuldade em compreender ideias abstratas.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -699,7 +755,8 @@
     {
       "code": "INT_09",
       "aspect": "Chave negativa (-)",
-      "competency": "imaginacao",
+      "reverse_keyed": true,
+      "trait": "imaginacao",
       "text": "Não tenho interesse em ideias abstratas.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },
@@ -713,7 +770,8 @@
     {
       "code": "INT_10",
       "aspect": "Chave negativa (-)",
-      "competency": "imaginacao",
+      "reverse_keyed": true,
+      "trait": "imaginacao",
       "text": "Não tenho muita imaginação.",
       "options": [
         { "label": "Discordo totalmente", "value": 5, "sort_order": 1 },

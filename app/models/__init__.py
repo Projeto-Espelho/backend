@@ -1,6 +1,7 @@
 from app.models.user import User
 
 from app.models.competency import Competency
+from app.models.personality import PersonalityTrait, QuestionTrait, AssessmentTraitScore
 
 from app.models.assessment import (
     AssessmentInstrument,
