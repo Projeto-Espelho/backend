@@ -14,7 +14,7 @@ def ensure_values(record: object, expected: dict) -> None:
 
 
 def seed_competencies(db: Session, entries: list[dict]) -> dict[str, Competency]:
-    """Ensure named soft skills exist without rewriting any historical rows."""
+    """Ensure named soft skills exist without overwriting conflicting rows."""
     result = {}
     for entry in entries:
         competency = db.scalar(select(Competency).where(Competency.code == entry["code"]).with_for_update())

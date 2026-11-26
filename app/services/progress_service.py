@@ -17,7 +17,7 @@ from app.schemas.progress import (
     CompetencyProgressResponse, ProgressSummary, StepSubmissionResponse,
 )
 from app.services.activity_service import serialize_activities
-from app.services.recommendation_algorithm import get_algorithm
+from app.services.recommendation_algorithm import ALGORITHM_VERSION
 
 
 def serialize_history(
@@ -57,7 +57,8 @@ def start_activity(db: Session, item_id: UUID, user_id: UUID) -> ActivityAttempt
     if (competency is None or not competency.is_active
             or competency.code not in DEVELOPMENT_COMPETENCY_CODES or link is None):
         raise DevelopmentError("Recommended activity competency is no longer available", 409)
-    get_algorithm(recommendation_repository.get_item_algorithm_version(db, item))
+    if recommendation_repository.get_item_algorithm_version(db, item) != ALGORITHM_VERSION:
+        raise DevelopmentError("Unsupported recommendation algorithm", 409)
     repository.lock_user_for_start(db, user_id)
     attempt = repository.get_active_attempt(db, user_id, item.activity_id)
     now = datetime.now(timezone.utc)

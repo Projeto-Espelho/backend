@@ -1,4 +1,4 @@
-"""Shared score levels for both instruments and recommendation algorithms."""
+"""Shared score levels for official IPIP scoring and recommendations."""
 from decimal import Decimal
 
 LEVELS = ((75, "Avançado", 4), (50, "Intermediário", 3), (25, "Em desenvolvimento", 2), (0, "Inicial", 1))

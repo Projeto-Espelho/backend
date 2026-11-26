@@ -81,7 +81,7 @@ class AssessmentResultResponse(BaseModel):
     scoring_version: str
     focus_competency_id: UUID
     scores: list[AssessmentScoreResponse]
-    trait_scores: list[AssessmentTraitScoreResponse] = Field(default_factory=list)
+    trait_scores: list[AssessmentTraitScoreResponse]
 
 
 class AssessmentSessionDetail(AssessmentSessionResponse):

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models.assessment import (
     AssessmentInstrument, AssessmentVersion, Question, QuestionOption,
-    QuestionCompetency, AssessmentSession, AssessmentResponse,
+    AssessmentSession, AssessmentResponse,
     AssessmentResult, AssessmentResultScore,
 )
 from app.models.competency import Competency
@@ -26,7 +26,7 @@ def get_active_version(db: Session) -> AssessmentVersion | None:
 
 
 def get_questionnaire(db: Session, version_id: UUID) -> tuple[
-    list[Question], list[QuestionOption], list[QuestionCompetency] | list[QuestionTrait],
+    list[Question], list[QuestionOption], list[QuestionTrait],
 ]:
     questions = list(db.scalars(select(Question).where(
         Question.assessment_version_id == version_id,
@@ -35,10 +35,8 @@ def get_questionnaire(db: Session, version_id: UUID) -> tuple[
     options = list(db.scalars(select(QuestionOption).where(
         QuestionOption.question_id.in_(ids),
     ).order_by(QuestionOption.sort_order, QuestionOption.id)).all())
-    version = db.get(AssessmentVersion, version_id)
-    link_model = QuestionTrait if version is not None and version.version == 2 else QuestionCompetency
-    links = list(db.scalars(select(link_model).where(
-        link_model.question_id.in_(ids),
+    links = list(db.scalars(select(QuestionTrait).where(
+        QuestionTrait.question_id.in_(ids),
     )).all())
     return questions, options, links
 

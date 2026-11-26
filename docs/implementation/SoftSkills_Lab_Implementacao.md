@@ -1,37 +1,62 @@
-# SoftSkills Lab — IPIP Big Five e soft skills V2
+# SoftSkills Lab — primeira versão oficial IPIP
 
-Relatório de implementação e validação em 26/11/2026, branch `feat/ipip-bigfive-softskills`. Escopo exclusivo do backend; sem commit ou push.
+Relatório de simplificação e validação em 26/11/2026, branch `feat/ipip-bigfive-softskills`. Trabalho exclusivo do backend; sem merge, commit ou push.
 
-## 1. Fontes e mudança metodológica
+## 1. Decisão e arquitetura antes/depois
 
-Foram lidos os models, schemas, services, repositories, routes, seeds e infraestrutura do backend, o JSON das 50 perguntas de Mickael, as migrations existentes e a documentação anterior. O PDF `especificação dos requisitos do protótipo_1_macro_entrega (1).pdf`, fornecido na raiz do backend durante a implementação, confirma os seis índices e a matriz da seção 3.1, equação (2), página numerada 8. O PDF funcional antigo em `docs/specifications` descreve 27 perguntas e não rege o novo instrumento.
+A implementação anterior mantinha dois caminhos: o protótipo de 27 perguntas/nove competências e o IPIP de 50 perguntas/cinco traços/seis índices. Por decisão do produto, os instrumentos anteriores são protótipos de desenvolvimento, sem necessidade de compatibilidade. Os dispatchers, scorers e validadores paralelos foram removidos.
 
-O relatório de requisitos menciona percentis normativos e comparação populacional. Nesta implementação prevalece a especificação operacional explícita da tarefa: limites teóricos fixos, centralização em [-1,1], sem percentis, médias de usuários ou aprendizado de máquina. Textos e ordem dos itens seguem integralmente o JSON de Mickael, inclusive onde a redação/ordem do PDF difere.
+O único contrato oficial agora é:
 
-Os cinco traços vêm do instrumento IPIP utilizado no protótipo. As seis soft skills são índices inferidos pela matriz do projeto; a relação é uma regra de inferência sujeita a validação empírica. Os índices não constituem diagnóstico psicológico. Essa informação foi registrada na documentação técnica, sem adicionar disclaimers ao contrato dos endpoints.
+```text
+Assessment Version 1
+50 respostas IPIP
+→ 5 PersonalityTraits / 5 AssessmentTraitScores
+→ normalização e centralização
+→ p = [O_proxy, C, E, A, N]ᵀ
+→ matriz do projeto
+→ 6 AssessmentResultScores
+→ até 3 recomendações
+scoring_version = "v1"
+algorithm_version = "v1"
+```
 
-## 2. Arquitetura anterior e nova
+A matemática já validada foi preservada, assim como os textos e o chaveamento dos itens. As tabelas de traits, os models e todas as migrations permaneceram intactos. A transição foi feita em um banco local novo, sem importar registros dos protótipos.
 
-| Contrato | V1 histórica | V2 oficial |
-|---|---|---|
-| Instrumento | 27 perguntas | 50 perguntas IPIP |
-| Alternativas | Quatro, valores 0..3 | Cinco, valores finais 1..5 |
-| Associação | QuestionCompetency | QuestionTrait |
-| Intermediários | Nenhum | Cinco AssessmentTraitScores |
-| Resultado final | Nove competências | Seis soft skills inferidas |
-| Scoring | v1, soma dos três itens por competência | v2, soma por traço e transformação matricial |
-| Recomendação | v1 | v2 |
-| Score 100 elegível | Não | Sim, nível 4 |
+A matriz continua sendo a da seção 3.1, equação (2), do PDF de requisitos da macroentrega disponível na raiz do backend. Os traços vêm do instrumento IPIP usado pelo projeto; as soft skills são índices inferidos pela matriz, sujeitos a validação empírica. Não constituem diagnóstico psicológico. A normalização usa limites teóricos, sem percentis normativos ou estatísticas dos usuários.
 
-O fluxo continua `route → service → repository → model → PostgreSQL`. A mudança separa o instrumento, o scoring, o recomendador e o catálogo de atividades. `OFFICIAL_ASSESSMENT_VERSION=2` governa novos starts. Sessões já existentes mantêm sua versão.
+## 2. Módulos e constantes finais
 
-`assessment_definition.py` despacha para validadores V1/V2; `assessment_scoring.py` despacha para scorers separados. `assessment_levels.py` centraliza os quatro níveis. `recommendation_algorithm.py` seleciona políticas V1/V2, enquanto `recommendation_matching.py` compartilha o matching exato de competência/nível, preferência por atividades inéditas e desempate de candidatos.
+O fluxo continua `route → service → repository → model → PostgreSQL`, com FastAPI/SQLAlchemy/Pydantic/JWT.
 
-As constantes agora são `ASSESSMENT_V1_COMPETENCY_CODES`, `ASSESSMENT_V2_TRAIT_CODES`, `ASSESSMENT_V2_COMPETENCY_CODES` e `ACTIVITY_CATALOG_COMPETENCY_CODES`. O escopo de execução/progresso `DEVELOPMENT_COMPETENCY_CODES` é a união das competências históricas e V2, permitindo cobertura futura de Comprometimento sem excluir as atividades antigas. O catálogo de seed continua exigindo suas nove competências e 36 atividades originais.
+- `assessment_definition.py` contém diretamente o validador IPIP, os códigos das 50 questões, a consulta dos cinco traits e a verificação da única versão oficial. Não escolhe outro validador.
+- `assessment_scoring.py` contém diretamente as funções matemáticas puras e calculate_scores. Recebe perguntas/opções/QuestionTraits/respostas/traits/competências e retorna seis scores e cinco trait scores. Não escolhe outro scorer.
+- `assessment_levels.py` mantém a regra única dos níveis.
+- `recommendation_algorithm.py` contém diretamente validação de seis scores, ordenação e matching por competência/nível. Os parâmetros de política histórica e a exclusão de score 100 foram removidos.
+- `recommendation_matching.py` foi absorvido pelo recomendador único; não há wrapper adicional.
+- `assessment_session_service.py` chama o scorer IPIP diretamente. Resultados sempre exigem cinco traits e seis competências.
+- `assessment_session_repository.py` carrega exclusivamente QuestionTrait para o questionário. A persistência atômica permanece.
+- `recommendation_service.py` usa diretamente ALGORITHM_VERSION e select_recommendations. Runs continuam imutáveis.
+- `progress_service.py` verifica apenas o algoritmo oficial v1, sem resolver implementações por versão.
 
-## 3. Migration e novas tabelas
+Constantes finais:
 
-Migration criada: `alembic/versions/b7e2f9016a43_ipip_personality_traits.py`, revisão `b7e2f9016a43`, descendente de `8e42b691c503`. Adiciona exclusivamente as três tabelas abaixo, respectivas FKs, constraints e índices. Nenhuma migration antiga foi editada; nenhuma tabela histórica foi alterada.
+| Constante | Valor/escopo |
+|---|---|
+| OFFICIAL_ASSESSMENT_VERSION | 1 |
+| SCORING_VERSION | v1 |
+| ALGORITHM_VERSION | v1 |
+| ASSESSMENT_TRAIT_CODES | extroversao, agradabilidade, conscienciosidade, estabilidade_emocional, imaginacao |
+| ASSESSMENT_COMPETENCY_CODES | comprometimento, gestao_tempo, gestao_estresse, comunicacao, motivacao, assertividade |
+| ACTIVITY_CATALOG_COMPETENCY_CODES | criatividade, resolucao, critico, gestao_tempo, gestao_estresse, lideranca, comunicacao, motivacao, assertividade |
+| DEVELOPMENT_COMPETENCY_CODES | União ordenada dos códigos do catálogo e da avaliação |
+| MAX_RECOMMENDATIONS | 3 |
+
+Essa separação permite manter o catálogo existente, sem tratar seus nove códigos como competências do scoring oficial. As versões persistidas continuam disponíveis como metadados do instrumento/scoring/recomendador, sem implementações paralelas de protótipos.
+
+## 3. Models, tabelas e migration preservados
+
+Migration preservada: `alembic/versions/b7e2f9016a43_ipip_personality_traits.py`, revisão `b7e2f9016a43`, descendente de `8e42b691c503`. Adiciona exclusivamente as três tabelas abaixo, respectivas FKs, constraints e índices. Nenhuma migration antiga foi editada; nenhuma tabela histórica foi alterada.
 
 ### PersonalityTrait — personality_traits
 
@@ -56,7 +81,7 @@ Ordem: Extroversão, Agradabilidade, Conscienciosidade, Estabilidade Emocional e
 | weight | Numeric(10,4), obrigatório; CHECK weight = 1 |
 | reverse_keyed | Boolean, obrigatório; somente metadado |
 
-A PK apenas em `question_id` impede mais de um traço por questão. A exigência de pelo menos um vínculo é validada na publicação e no scoring. `QuestionCompetency` continua disponível para V1.
+A PK apenas em `question_id` impede mais de um traço por questão. A exigência de pelo menos um vínculo é validada na publicação e no scoring. `QuestionCompetency` permanece no schema, sem utilização pelo fluxo oficial.
 
 ### AssessmentTraitScore — assessment_trait_scores
 
@@ -78,7 +103,7 @@ Estrutura final de `app/seed_data/assessment.json`:
 ```json
 {
   "source": "Atividade_Big_Five.pdf - Escalas IPIP do Big Five (Versão de 10 itens por fator)",
-  "version": 2,
+  "version": 1,
   "traits": [{"code": "extroversao", "name": "Extroversão"}],
   "competencies": [{"code": "comprometimento", "name": "Comprometimento"}],
   "questions": [{
@@ -93,7 +118,7 @@ Estrutura final de `app/seed_data/assessment.json`:
 }
 ```
 
-O exemplo abrevia arrays; o arquivo real tem cinco traits, seis competencies, 50 questions e 250 options. Foram comparados com o arquivo original todos os textos, códigos, aspectos, ordem das questões, labels, valores e ordem das alternativas: preservados.
+O exemplo abrevia arrays; o arquivo real tem cinco traits, seis competencies, 50 questions e 250 options. Nesta simplificação, a única alteração no JSON foi version: 2 → 1. Todo o restante foi comparado byte a byte com o arquivo anterior, incluindo reverse_keyed e os cinco traits/seis competencies.
 
 | Trait | Códigos | Ordem | Quantidade | Itens negativos |
 |---|---|---|---:|---:|
@@ -154,7 +179,7 @@ latent_score = linha de M · p
 normalized_soft_skill = ROUND_HALF_UP(clamp(50 + 50 * (latent_score / B), 0, 100), 2 casas)
 ```
 
-Todos os coeficientes são construídos de strings para Decimal. A normalização usa o latente antes do arredondamento para armazenamento. O latente persistido em `AssessmentResultScore.raw_score` tem quatro casas; percentuais são arredondados a duas casas. Numeric(10,4) dos scores históricos foi mantido; assim, o banco pode representar 50,00 como 50,0000, com o mesmo valor. A conversão para número JSON ocorre somente na serialização pública, sem float intermediário no cálculo.
+Todos os coeficientes são construídos de strings para Decimal. A normalização usa o latente antes do arredondamento para armazenamento. O latente persistido em `AssessmentResultScore.raw_score` tem quatro casas; percentuais são arredondados a duas casas. Numeric(10,4) dos scores foi mantido; assim, o banco pode representar 50,00 como 50,0000, com o mesmo valor. A conversão para número JSON ocorre somente na serialização pública, sem float intermediário no cálculo.
 
 Funções puras: `normalize_trait`, `center_trait`, `build_big_five_vector`, `matrix_transform`, `normalize_soft_skill` e `score_level`.
 
@@ -164,8 +189,6 @@ Funções puras: `normalize_trait`, `center_trait`, `build_big_five_vector`, `ma
 | 25 ≤ score < 50 | Em desenvolvimento | 2 |
 | 50 ≤ score < 75 | Intermediário | 3 |
 | 75 ≤ score ≤ 100 | Avançado | 4 |
-
-V1 mantém `raw_score = soma dos três itens`, percent = raw/9×100 com ROUND_HALF_UP, duas casas. Essa semântica não é aplicada aos latentes V2.
 
 ## 6. Exemplos numéricos verificados
 
@@ -179,138 +202,143 @@ V1 mantém `raw_score = soma dos três itens`, percent = raw/9×100 com ROUND_HA
 
 Também foram verificadas as 32 combinações dos extremos dos cinco fatores e a obtenção de ±B em cada linha da matriz. Responder todas as questões pelo valor final 1 ou 5 confirmou raw 10/50 em todos os traços, incluindo os itens negativos.
 
-## 7. Validação, conclusão e resposta da API
+## 7. API, completion e recomendador
 
-V2 exige 50 questões distintas com os códigos e ordem oficiais, todas obrigatórias e ativas, pertencentes à versão informada; 250 opções distintas; cinco opções por questão com valores e ordem 1..5; 50 associações, uma por questão, peso 1; cinco traits, dez questões por trait. Não exige QuestionCompetency. O scorer exige as seis competências finais.
+`GET /assessments/active` retorna version=1, 50 perguntas, cinco alternativas por pergunta. `POST /assessments/start` sempre inicia essa avaliação. O questionário expõe id/code/text/sort_order/is_required e opções id/text/sort_order; não expõe value, score, trait ou reverse_keyed.
 
-Respostas incompletas/excedentes/duplicadas, pergunta de outra versão, opção de outra pergunta, trait faltante/duplicado, distribuição incorreta, peso diferente de 1 e escala inválida são recusados. O resultado precisa conter a quantidade e os códigos corretos para sua versão.
+O validador exige as 50 questões obrigatórias/ativas na ordem oficial, 250 opções, uma associação QuestionTrait por pergunta, peso 1 e dez perguntas por trait. Respostas faltantes/duplicadas e opções de outra pergunta são recusadas. Não utiliza QuestionCompetency.
 
-Completion bloqueia a sessão, seleciona o scorer pela AssessmentVersion e grava, na mesma transação, AssessmentResult, cinco AssessmentTraitScores, seis AssessmentResultScores e o status/completed_at da sessão. A serialização é validada antes do commit. Qualquer falha causa rollback. V1 grava apenas os nove scores históricos.
+Completion bloqueia a sessão, executa calculate_scores e persiste AssessmentResult, cinco AssessmentTraitScores, seis AssessmentResultScores e status/completed_at na mesma transação. A resposta é validada antes do commit; qualquer falha causa rollback. Não há dispatch por AssessmentVersion.
 
-`GET /assessments/active` e `POST /assessments/start` usam V2. Retomada e conclusão de V1 usam seu próprio questionário/scorer. O questionário público continua com id/code/text/sort_order/is_required e options id/text/sort_order; não expõe score, value, trait ou reverse_keyed.
+O resultado retorna scoring_version=v1, exatamente cinco trait_scores e seis scores. trait_scores contém trait_id/code/name/raw_score/normalized_score/centered_score. scores mantém competency_id/code/name/raw_score/normalized_score/level/level_number. O campo trait_scores deixou de ter um default vazio de compatibilidade. O foco é o menor score, com desempate pela ordem oficial das seis competências; a seleção usa Decimal.
 
-O resultado acrescenta `trait_scores`, com trait_id/code/name/raw_score/normalized_score/centered_score. `scores` mantém competency_id/code/name/raw_score/normalized_score/level/level_number. V1 tem nove scores e trait_scores vazio; V2 tem seis scores e cinco traits. Leituras de resultados não dependem de revalidar/recalcular o questionário e não reescrevem o histórico.
+O recomendador exige exatamente seis scores e os códigos oficiais. Ordena normalized_score crescente, desempata pela ordem oficial, limita a três itens e exige competência exata, nível exato, atividade ativa e content ready. Sem cobertura, continua para a próxima competência; nunca muda de nível. Score 100 é elegível no nível 4, com recommendation_score=0. Pontuação: `(100 - normalized_score) * ActivityCompetency.weight`.
 
-O foco é selecionado com Decimal pelo menor score. Empates V2 seguem comprometimento, gestao_tempo, gestao_estresse, comunicacao, motivacao, assertividade. V1 mantém sua ordem original.
+Atividades inéditas continuam preferidas; repetição é permitida quando todas as compatíveis já foram concluídas. Runs são imutáveis por `(assessment_result_id, algorithm_version)`, agora sempre algorithm_version=v1. Repetir POST recupera a run existente, inclusive vazia; GET não recalcula.
 
-## 8. Recomendação e catálogo preservado
+## 8. Seed único e catálogo
 
-`scoring_version=v1 → algorithm_version=v1`; `scoring_version=v2 → algorithm_version=v2`. Resultados desconhecidos são recusados. O algoritmo V2 exige exatamente os seis códigos, ordena por score crescente e desempata pela ordem oficial; recomenda no máximo três atividades. Score 100 permanece elegível, nível 4, need_score=0 e recommendation_score=0.
+O seed agora cria apenas a Assessment Version 1. Publica a definição IPIP nova ou confere que a versão existente é idêntica e publicada. Usa UUID5, advisory lock transacional e lock da versão. Conflitos de definição, outras versões do instrumento ou status incompatível geram erro claro. Não há DELETE, reconstrução, conversão de protótipos ou remoção de dados no seed/runtime.
 
-Matching: mesma competência, mesmo nível, atividade ativa e conteúdo pronto. Sem cobertura, passa à próxima competência; nunca faz fallback entre níveis. Prefere atividades ainda não concluídas e permite repetição quando todas as compatíveis já foram concluídas. Pontuação: `(100 - normalized_score) * ActivityCompetency.weight`.
+O seed completo executa avaliação, garantia das competências do catálogo e seed de atividades numa transação. O catálogo continua independente da avaliação. Reexecução mantém IDs, valores e timestamps.
 
-Runs e itens continuam imutáveis por resultado/algoritmo. POST repetido recupera a run existente, inclusive vazia. GET não recalcula. Runs V1 não são convertidas para V2. O início da prática aceita ambos os algoritmos e mantém execução estruturada.
+`activities.json` e `seed_activities.py` permaneceram intactos. O banco limpo recebeu os mesmos 36 registros do catálogo existente, com uma atividade ativa e 35 drafts inativos. Nenhuma definição nova, conteúdo pedagógico ou atividade de Comprometimento foi criada. A atividade ativa `resolucao_desafio_5_porques` pertence a resolucao, fora das seis competências oficiais; portanto `items=[]` é o comportamento atual esperado.
 
-O arquivo activities.json permanece byte a byte igual. Não foram criadas definições de atividades, inventado conteúdo pedagógico, ativados drafts ou adicionada atividade para Comprometimento. O seed em banco limpo importou os 36 registros do catálogo já existente: uma atividade ativa (`resolucao_desafio_5_porques`) e 35 inativas. A atividade ativa é de `resolucao`, fora da V2; portanto a recomendação real V2 atualmente retorna zero itens. O algoritmo foi exercitado com 0, 1, 2 e 3 candidatos em memória, sem persistir ou ativar atividades.
+## 9. Banco local limpo e comandos
 
-A falta de recomendações é uma limitação conhecida do catálogo, não falha do scoring. A conclusão de atividades continua sem modificar scores ou níveis da avaliação.
+Antes da criação foram impressos/verificados:
 
-## 9. Seed e proteção do histórico
+```text
+Host: localhost
+Porta: 5432
+Banco configurado anteriormente: softskills
+Novo banco local: softskills_ipip_dev
+```
 
-O seed seleciona somente a V2 do instrumento oficial, sob advisory lock e lock de linha. V1 e demais versões não são alvos de atualização/remoção. IDs novos usam UUID5.
+A configuração do engine usa localhost e não contém URL remota. O script também recusaria um PGHOSTADDR externo ou opções inesperadas de conexão. Foi seguida a preferência por CREATE de um banco novo; nenhum DROP foi executado. Nenhum banco remoto, Railway ou produção foi acessado. `.env` permaneceu byte a byte igual.
 
-- V2 ausente: cria e publica após validação.
-- V2 idêntica: reutiliza todos os registros, IDs e timestamps.
-- V2 incompleta/incompatível sem uso: reconstrói exclusivamente suas questões/opções/vínculos; preserva a linha da versão.
-- V2 incompatível com sessões ou respostas: aborta com contagens e orientação de revisão/banco limpo. A checagem inclui respostas referenciando perguntas ou opções da V2.
-- V2 aposentada: recusa republicação.
-- Conflito de competências/traits globais: recusa sobrescrita silenciosa.
-
-O seed completo executa publicação V2, garantia das competências do catálogo e seed de atividades na mesma transação. A opção antiga de consolidação foi removida. As competências históricas criatividade/resolucao/critico/lideranca continuam no banco; os cinco traits são criados apenas em personality_traits.
-
-## 10. Banco e resultados das verificações
-
-Banco isolado preparado: **softskills_ipip_v2_dev_20261126_d2d804**. `.env` não foi modificado. Comandos executados com POSTGRES_DB apontando para esse banco:
+A operação executada foi `CREATE DATABASE "softskills_ipip_dev"` na conexão PostgreSQL local, seguida destes comandos com POSTGRES_DB temporário:
 
 ```bash
+export POSTGRES_DB=softskills_ipip_dev
 alembic upgrade head
 python -m app.seed
 python -m app.seed
 alembic check
 ```
 
-Upgrade aplicou toda a cadeia até b7e2f9016a43. Primeiro seed criou V2 publicada e catálogo existente. Segundo seed completou sem conflito/duplicação; uma repetição posterior comparou todas as linhas por hash e confirmou igualdade de IDs, valores e timestamps. `alembic check` retornou `No new upgrade operations detected.`
+Upgrade aplicou a cadeia existente até b7e2f9016a43. Primeiro seed criou a única versão 1 publicada, avaliação IPIP e catálogo. Segundo seed passou e a comparação de todas as linhas confirmou igualdade de dados, IDs e timestamps. `alembic check` retornou `No new upgrade operations detected.`
 
-Contagens finais, após rollback de todos os dados manuais:
+Não foram importados usuários, sessões, respostas, resultados, runs ou tentativas dos protótipos. Todos os dados temporários das validações foram criados dentro de uma transação externa e descartados por rollback, inclusive os registros cujos serviços executaram commit em savepoints.
 
-| Tabela/escopo | Contagem |
+Contagens finais:
+
+| Tabela/escopo | Quantidade |
 |---|---:|
 | assessment_instruments | 1 |
-| assessment_versions | 1, V2 published |
-| questions V2 | 50 |
-| question_options V2 | 250 |
+| assessment_versions | 1, version=1, published |
+| questions | 50 |
+| question_options | 250 |
 | personality_traits | 5 |
-| question_traits V2 | 50 |
-| question_competencies V2 | 0 |
-| competencies | 10, incluindo todas as seis V2 |
+| question_traits | 50 |
+| question_competencies | 0 |
+| competencies | 10, incluindo as seis oficiais |
 | activities / activity_competencies | 36 / 36 |
 | activities ativas / inativas | 1 / 35 |
-| users / sessions / responses | 0 / 0 / 0 |
-| results / result_scores / trait_scores | 0 / 0 / 0 |
+| users | 0 |
+| assessment_sessions / assessment_responses | 0 / 0 |
+| assessment_results | 0 |
+| assessment_trait_scores / assessment_result_scores | 0 / 0 |
 | recommendation_runs / recommendation_items | 0 / 0 |
+| activity_attempts | 0 |
 
-Cada completion V2 manual persistiu dentro da transação de validação um resultado, cinco trait scores e seis competency scores, depois descartados pelo rollback externo. O banco preparado fica sem usuários ou resultados fictícios. Não foi criada uma V1 artificial no seed de banco limpo.
+Os cinco traits possuem dez questões cada. O banco contém também quatro competências exclusivas do catálogo; nenhum trait foi cadastrado como Competency.
 
-Para validar coexistência, a definição V1 de 27 questões do banco `softskills_official_dev` foi lida e copiada somente para a transação temporária no banco isolado. Uma sessão dessa V1 foi retomada/concluída com scoring v1, nove scores e zero traits. Repetir o seed preservou a V1, suas runs e um RecommendationItem real do catálogo, conferidos novamente por GET/POST. A cópia temporária também foi descartada.
-
-Os bancos anteriores `softskills` e `softskills_official_dev` foram preservados, verificados por hashes de todas as tabelas antes/depois. O primeiro ainda possui protótipos de V1/6 questões e V2/27 questões; a arquitetura aqui implementada não os reinterpreta como V1/27 ou V2/IPIP. O protótipo de seis questões/três scores permanece fora do contrato oficial, como já estava no backend anterior. Nenhuma migration/seed foi aplicada sobre esses bancos nesta tarefa.
+## 10. Validações executadas
 
 | Verificação | Resultado |
 |---|---|
 | python -m compileall app | Passou |
 | Import da aplicação | Passou |
-| alembic upgrade head | Passou no banco isolado |
+| Imports dos módulos removidos | Nenhuma referência no código |
+| alembic upgrade head | Passou, até b7e2f9016a43 |
+| Primeiro seed | Passou |
+| Segundo seed | Passou; dados/IDs/timestamps idênticos |
 | alembic check | Limpo |
-| Primeiro e segundo seed | Passaram |
-| Idempotência por hash | IDs, dados e timestamps iguais |
-| FastAPI TestClient/lifespan | Passou |
-| Uvicorn real | Startup/shutdown completos; /health 200 |
-| OpenAPI | /openapi.json 200; 37 caminhos; trait_scores presente |
-| Completion V2 neutro/extremos | 5 traits, 6 skills, v2; intervalos corretos |
-| Falha forçada no INSERT de traits | Rollback completo, sessão in_progress |
-| V1 histórica | Retomada/conclusão/GET e algoritmo v1 preservados |
-| V2 incompatível sem uso | Reparada |
-| V2 incompatível com uso | Recusada sem apagar respostas |
-| Invariantes | Respostas, versão, opções, associações, pesos, traits e competências inválidos recusados |
-| Recomendador | Ordem oficial, 0–3 itens, score 100 elegível V2, sem fallback; V1 exclui 100 |
-| Testes existentes de níveis | 8 passaram; 14 testes de outros contratos não executados |
-| Perguntas/alternativas originais | Textos, labels, valores, ordem e chaveamento preservados |
-| Catálogo, testes e migrations antigas | Comparação byte a byte com HEAD, sem alterações |
+| FastAPI startup | TestClient/lifespan e Uvicorn real passaram |
+| GET /health | 200 |
+| GET /openapi.json | 200, 37 caminhos |
+| GET /assessments/active autenticado | 200, version=1, 50 questões, cinco opções; sem campos internos |
+| Completion neutro | scoring v1; cinco traits raw=30/normalized=50/centered=0; seis skills latent=0/normalized=50/Intermediário/3 |
+| Extremos ES | Raw 10/50 → Assertividade 0/100 |
+| Extremos Extroversão | Raw 10/30/50 → Motivação 0/50/100 |
+| 32 extremos dos fatores | Scores dentro de 0..100 e limites B preservados |
+| Falha forçada no INSERT dos traits | Rollback completo; sessão permanece in_progress |
+| Seed com definição divergente | Recusado, sem apagar ou sobrescrever dados |
+| RecommendationRun | algorithm_version=v1, items vazio com catálogo atual; GET/POST repetidos idênticos |
+| Recomendador em memória | Ordem oficial, score 100 elegível, score de recomendação zero, 0–3 itens e sem fallback de nível |
+| Limpeza dos dados manuais | Estado final idêntico ao snapshot do banco recém-semeado |
+| Testes existentes dos níveis | Oito passaram; 14 outros testes não executados |
 
-Os 29 grupos de verificações manuais passaram. Os scripts de verificação foram escritos em `/tmp`, fora do repositório. Nenhum arquivo de teste foi criado ou alterado. A suíte completa ainda contém expectativas do protótipo de seis perguntas; não foi adaptada artificialmente. Há avisos de depreciação das dependências atuais do TestClient, sem falha nas validações.
+A preservação matemática foi verificada comparando as árvores sintáticas de todas as funções do scorer anterior IPIP e do scorer consolidado, normalizando somente os nomes das constantes e uma mensagem de erro. MATRIX e BOUNDS também são idênticos. A implementação dos níveis só teve o docstring atualizado.
 
-## 11. Arquivos alterados e criados
+O JSON atual é byte a byte igual ao anterior após substituir exclusivamente a ocorrência de version 2 por version 1. Todos os models, migrations, testes, activities.json e .env foram comparados por hashes e preservados. O frontend permaneceu sem alterações.
+
+Os dez grupos de validações manuais passaram. Scripts temporários ficaram em `/tmp`; nenhum teste foi criado ou alterado. A autenticação da validação de API usou JWT e usuário temporário, sem importar usuários antigos. A suíte antiga contém expectativas de protótipos descontinuados; somente os testes ainda aplicáveis dos níveis foram executados. Avisos de depreciação do TestClient não impediram as verificações.
+
+## 11. Arquivos alterados, removidos e mantidos
 
 Alterados:
 
-- `README.md` e `docs/implementation/SoftSkills_Lab_Implementacao.md`: operação, arquitetura, matemática, validação e pendências.
-- `app/core/development.py`: versão oficial e escopos separados.
-- `app/models/__init__.py`: registro dos novos models.
-- `app/repositories/assessment_session_repository.py`: links por versão, leitura/persistência de traits e flush atômico controlado pelo serviço.
-- `app/repositories/activity_repository.py` e `app/repositories/progress_repository.py`: escopo de competências independente do instrumento.
-- `app/schemas/assessment_flow.py`: trait_scores no resultado.
-- `app/seed.py`, `app/seed_assessment.py`, `app/seed_common.py`: publicação V2 sem consolidação, proteção de dependências e bootstrap independente das competências do catálogo.
-- `app/seed_activities.py`: somente substituição da constante por ACTIVITY_CATALOG_COMPETENCY_CODES.
-- `app/seed_data/assessment.json`: traits, seis competências e metadados sem mudança dos itens.
-- `app/services/assessment_definition.py` e `app/services/assessment_scoring.py`: dispatch por versão.
-- `app/services/assessment_session_service.py`: histórico, completion atômico e serialização.
-- `app/services/recommendation_algorithm.py` e `app/services/recommendation_service.py`: dispatch pelo scoring_version e preservação das runs.
-- `app/services/progress_service.py`: aceitação de recomendações v1/v2 e escopo de competências.
+- `README.md` e `docs/implementation/SoftSkills_Lab_Implementacao.md`: documentam somente o contrato oficial IPIP e a transição local.
+- `app/core/development.py`: versão 1 e nomes de constantes sem sufixos de versão.
+- `app/services/assessment_definition.py`: recebe o validador IPIP e elimina o dispatch.
+- `app/services/assessment_scoring.py`: recebe integralmente a matemática IPIP, com SCORING_VERSION=v1.
+- `app/services/assessment_levels.py`: apenas descrição do escopo; regra preservada.
+- `app/services/recommendation_algorithm.py`: recebe o matching das seis competências, com ALGORITHM_VERSION=v1.
+- `app/services/assessment_session_service.py`: scorer direto, cinco traits/seis scores obrigatórios.
+- `app/services/recommendation_service.py`: algoritmo direto, sem dispatch.
+- `app/services/progress_service.py`: valida somente o algoritmo oficial.
+- `app/repositories/assessment_session_repository.py`: carrega somente QuestionTrait.
+- `app/schemas/assessment_flow.py`: trait_scores obrigatório, sem default vazio histórico.
+- `app/seed_assessment.py`: criação/conferência da única versão, sem reconstrução/conversão.
+- `app/seed.py` e `app/seed_common.py`: nomenclatura do instrumento único.
+- `app/seed_data/assessment.json`: somente version 2 → 1.
 
-Criados:
+Removidos, depois de consolidar todos os consumidores:
 
-- `alembic/versions/b7e2f9016a43_ipip_personality_traits.py`.
-- `app/models/personality.py`.
-- `app/services/assessment_definition_v1.py` e `assessment_definition_v2.py`.
-- `app/services/assessment_scoring_v1.py` e `assessment_scoring_v2.py`.
-- `app/services/assessment_levels.py`.
-- `app/services/recommendation_algorithm_v1.py` e `recommendation_algorithm_v2.py`.
-- `app/services/recommendation_matching.py`.
+- `app/services/assessment_definition_v1.py`.
+- `app/services/assessment_definition_v2.py`.
+- `app/services/assessment_scoring_v1.py`.
+- `app/services/assessment_scoring_v2.py`.
+- `app/services/recommendation_algorithm_v1.py`.
+- `app/services/recommendation_algorithm_v2.py`.
+- `app/services/recommendation_matching.py`, absorvido pelo algoritmo único.
 
-O PDF da macroentrega foi adicionado pelo usuário e permaneceu intacto. Frontend, dependências, configuração `.env`, testes existentes, catálogo pedagógico e migrations anteriores não foram alterados. Sem commit ou push.
+Mantidos integralmente: `app/models/personality.py`, demais models, a migration de traits b7e2f9016a43 e toda a cadeia Alembic, `app/seed_activities.py`, activities.json, testes existentes, dependências, configuração de banco/.env e frontend. QuestionCompetency continua definido no schema sem participar da avaliação. Nenhum arquivo de código novo foi necessário; não ficaram wrappers de compatibilidade.
 
-## 12. Pendências de integração
+## 12. Pendências
 
-O frontend deverá adaptar a quantidade de perguntas para 50 e cinco alternativas, distinguir trait_scores de scores, apresentar as seis competências V2 e preservar a apresentação dos resultados V1. Deve tratar recomendações vazias como estado válido e respeitar scoring_version para distinguir instrumentos; comparar V1 e V2 como se fossem a mesma medida não é apropriado.
+Integrar o frontend para 50 perguntas, cinco traits e seis soft skills, usando as versões oficiais 1/v1/v1 e tratando recomendações vazias. Completar a cobertura do catálogo somente em tarefa posterior, incluindo Comprometimento e revisão pedagógica dos drafts. Atualizar a suíte de testes dos protótipos em tarefa específica.
 
-O catálogo deverá receber cobertura V2 em tarefa posterior, incluindo Comprometimento e revisão pedagógica das atividades inativas. Nenhum conteúdo novo foi antecipado. A ampliação/revisão dos testes automatizados fica para tarefa própria. Para execução local imediata, selecionar o banco isolado preparado, conforme README; os protótipos do banco antigo precisam de decisão separada, sem conversão automática.
+Para usar a base preparada, selecionar `POSTGRES_DB=softskills_ipip_dev` no terminal que inicia o backend; o .env não foi alterado. Os bancos antigos não foram importados para a nova base nem são necessários para seu funcionamento. Sem merge, commit ou push.

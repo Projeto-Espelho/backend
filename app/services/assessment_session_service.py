@@ -1,9 +1,11 @@
 from uuid import UUID
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AssessmentError
-from app.core.development import ASSESSMENT_V2_TRAIT_CODES
+from app.core.development import ASSESSMENT_TRAIT_CODES, ASSESSMENT_COMPETENCY_CODES
+from app.models.competency import Competency
 from app.models.assessment import AssessmentSession, AssessmentVersion
 from app.repositories import assessment_repository as catalog
 from app.repositories import assessment_session_repository as repository
@@ -13,9 +15,9 @@ from app.schemas.assessment_flow import (
     AssessmentResultResponse, AssessmentScoreResponse, AssessmentSessionDetail,
     AssessmentSessionResponse, AssessmentTraitScoreResponse,
 )
-from app.services.assessment_scoring import competency_codes, calculate_version_scores
+from app.services.assessment_scoring import SCORING_VERSION, calculate_scores
 from app.services.assessment_levels import score_level
-from app.services.assessment_definition import require_official_version, require_supported_version, validate_questionnaire
+from app.services.assessment_definition import require_official_version, get_traits, validate_questionnaire
 
 
 def active_version(db: Session) -> AssessmentVersion:
@@ -29,8 +31,8 @@ def active_version(db: Session) -> AssessmentVersion:
 def questionnaire(db: Session, version: AssessmentVersion) -> ActiveAssessmentResponse:
     instrument = catalog.get_assessment_instrument_by_id(db, version.instrument_id)
     questions, options, links = repository.get_questionnaire(db, version.id)
-    require_supported_version(version)
-    validate_questionnaire(db, questions, options, links, version=version)
+    require_official_version(version)
+    validate_questionnaire(questions, options, links, get_traits(db), version_id=version.id)
     return ActiveAssessmentResponse(
         id=version.id, instrument_id=instrument.id,
         title=version.title or instrument.name, version=version.version,
@@ -64,9 +66,9 @@ def owned_session(
     if editing and session.status != "in_progress":
         raise AssessmentError("Assessment session is not in progress", 409)
     version = catalog.get_assessment_version_by_id(db, session.assessment_version_id)
-    require_supported_version(version)
+    require_official_version(version)
     if editing:
-        validate_questionnaire(db, *repository.get_questionnaire(db, version.id), version=version)
+        validate_questionnaire(*repository.get_questionnaire(db, version.id), get_traits(db), version_id=version.id)
     return session
 
 
@@ -110,14 +112,13 @@ def get_assessment_result(db: Session, session_id: UUID, user_id: UUID) -> Asses
     result = repository.get_result(db, session_id)
     if session.status != "completed" or result is None:
         raise AssessmentError("Assessment result not found", 404)
-    codes = competency_codes(result.scoring_version)
-    version = catalog.get_assessment_version_by_id(db, session.assessment_version_id)
-    if result.scoring_version != f"v{version.version}":
-        raise AssessmentError("Result scoring version does not match its assessment", 409)
+    codes = ASSESSMENT_COMPETENCY_CODES
+    if result.scoring_version != SCORING_VERSION:
+        raise AssessmentError("Unsupported result scoring version", 409)
     rows = repository.get_result_scores(db, result.id)
     if (len(rows) != len(codes) or {c.code for _, c in rows} != set(codes)
             or len({score.competency_id for score, _ in rows}) != len(codes)):
-        raise AssessmentError("Result does not match its version's competencies", 409)
+        raise AssessmentError("Result requires the six official competency scores", 409)
     rows.sort(key=lambda row: codes.index(row[1].code))
     scores = []
     for score, competency in rows:
@@ -133,10 +134,10 @@ def get_assessment_result(db: Session, session_id: UUID, user_id: UUID) -> Asses
             level=score.level, level_number=number,
         ))
     trait_rows = repository.get_trait_scores(db, result.id)
-    expected_traits = ASSESSMENT_V2_TRAIT_CODES if result.scoring_version == "v2" else ()
+    expected_traits = ASSESSMENT_TRAIT_CODES
     if (len(trait_rows) != len(expected_traits)
             or {trait.code for _, trait in trait_rows} != set(expected_traits)):
-        raise AssessmentError("Result does not match its version's personality traits", 409)
+        raise AssessmentError("Result requires the five official trait scores", 409)
     trait_rows.sort(key=lambda row: expected_traits.index(row[1].code))
     trait_scores = [AssessmentTraitScoreResponse(
         trait_id=trait.id, code=trait.code, name=trait.name, raw_score=score.raw_score,
@@ -157,13 +158,17 @@ def complete_assessment(db: Session, session_id: UUID, user_id: UUID) -> Assessm
         version = catalog.get_assessment_version_by_id(db, session.assessment_version_id)
         questions, options, links = repository.get_questionnaire(db, session.assessment_version_id)
         responses = repository.get_responses(db, session_id)
-        scoring_version, scores, traits = calculate_version_scores(db, version, questions, options, links, responses)
-        codes = competency_codes(scoring_version)
+        competencies = list(db.scalars(select(Competency).where(
+            Competency.code.in_(ASSESSMENT_COMPETENCY_CODES),
+        )))
+        scores, traits = calculate_scores(questions, options, links, responses, get_traits(db), competencies,
+                                          version_id=version.id)
+        codes = ASSESSMENT_COMPETENCY_CODES
         if len(scores) != len(codes) or len({s.competency_id for s in scores}) != len(codes):
             raise AssessmentError("Incorrect number of competency scores before persistence", 409)
-        if len(traits) != (5 if scoring_version == "v2" else 0):
+        if len(traits) != 5:
             raise AssessmentError("Incorrect number of trait scores before persistence", 409)
-        repository.complete_session(db, session, scores, scoring_version, traits)
+        repository.complete_session(db, session, scores, SCORING_VERSION, traits)
         result = get_assessment_result(db, session_id, user_id)
         db.commit()
         return result
