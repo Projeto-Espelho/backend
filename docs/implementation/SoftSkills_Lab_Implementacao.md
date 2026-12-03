@@ -1,28 +1,16 @@
-# SoftSkills Lab — catálogo oficial e fluxo completo do backend
+# SoftSkills Lab — catálogo e execução das atividades
 
-Relatório de implementação e validação em 26/11/2026, branch `feat/ipip-bigfive-softskills`. Trabalho exclusivo do backend; sem merge, commit ou push.
+Atualização do conteúdo e validação local concluídas em 03/12/2026. Avaliação, cálculo e recomendador preservados; sem alterações no frontend, commit, push ou merge.
 
-## 1. Estado anterior, resultado e escopo
+## 1. Diagnóstico inicial, decisões e escopo
 
-A avaliação já estava consolidada em Assessment Version 1: 50 perguntas IPIP, cinco traits, seis soft skills, scoring_version=v1 e algorithm_version=v1. Essa arquitetura foi preservada integralmente nesta tarefa.
+A arquitetura encontrada usa FastAPI, SQLAlchemy e PostgreSQL: rotas chamam serviços, que usam repositórios e modelos. O catálogo JSON tinha 24 atividades executáveis, todas versão 1, distribuídas entre seis competências e quatro níveis. A avaliação já tinha 50 perguntas IPIP, cinco traços e seis competências, com scoring e recomendador v1.
 
-O catálogo anterior continha 36 atividades de nove competências: uma ativa/ready (`resolucao_desafio_5_porques`) e 35 drafts inativos. A única ativa estava fora das seis competências da avaliação, por isso uma RecommendationRun válida retornava items=[]. No seed completo anterior, a união entre catálogo e avaliação criava dez competências.
+A auditoria anterior às edições conferiu `seed_data/activities.json`, `seed_activities.py`, `seed.py`, `core/development.py`, os schemas de ActivityContent, o motor `activity_execution.py`, modelos, repositórios e serviços de execução, progresso e recomendação. Feedback vem do conteúdo da etapa e da opção selecionada; reflexão é persistida em `execution_state.reflections`, vinculada à etapa final. Dependências usam IDs de etapas anteriores e, nos ramos, IDs de opções.
 
-O catálogo final contém **24 atividades, seis competências, quatro níveis, exatamente uma por competência/nível, todas version=1, ativas, ready e com peso 1.0**. Há quatro atividades novas de Comprometimento, 20 atividades reescritas preservando os códigos das outras cinco competências e 16 registros legados removidos exclusivamente do JSON oficial. Nenhum DELETE foi adicionado ao runtime/seed.
+O seed anterior recusava qualquer versão diferente de 1 e qualquer registro fora da lista corrente. O motor já protege tentativas com código, versão e SHA-256 do conteúdo validado. Alterar conteúdo em uma mesma versão quebraria essa integridade. A solução mantém os códigos e publica as 20 atividades solicitadas como versão 2, arquivando suas versões 1 somente por `is_active=false`. Nenhum conteúdo histórico, ID, associação, recomendação ou tentativa é removido ou reescrito. Gestão do Tempo mantém integralmente suas quatro definições versão 1.
 
-```text
-Assessment Version 1: 50 respostas IPIP
-→ 5 PersonalityTraits / 5 AssessmentTraitScores
-→ centralização e matriz
-→ 6 AssessmentResultScores
-→ 3 recomendações com catálogo íntegro
-→ ActivityAttempt → etapas → 100% / completed → histórico
-scoring_version = "v1"; algorithm_version = "v1"
-```
-
-As seis competências, na ordem de desempate, são Comprometimento (`comprometimento`), Gestão de Tempo (`gestao_tempo`), Gestão de Estresse (`gestao_estresse`), Comunicação (`comunicacao`), Motivação (`motivacao`) e Assertividade (`assertividade`). Avaliação, catálogo e progresso usam o mesmo escopo.
-
-A matriz continua sendo a da seção 3.1, equação (2), do PDF de requisitos da macroentrega disponível na raiz do backend. As soft skills são índices inferidos pela matriz, sujeitos a validação empírica; a normalização usa limites teóricos, não percentis normativos. A presente tarefa não revisou perguntas, opções, pesos, cálculos ou interpretação do instrumento.
+A única adaptação de código está em `seed_activities.py`. O restante é conteúdo e documentação. O catálogo corrente contém exatamente 24 atividades disponíveis, uma por competência/nível; registros históricos adicionais ficam inativos. Não foram criados mecanismos de trilhas, progressão, desbloqueio, alteração de scores ou avaliação semântica.
 
 ## 2. Módulos e constantes finais
 
@@ -216,97 +204,93 @@ O recomendador exige exatamente seis scores e os códigos oficiais. Ordena norma
 
 Atividades inéditas continuam preferidas; repetição é permitida quando todas as compatíveis já foram concluídas. Runs são imutáveis por `(assessment_result_id, algorithm_version)`, sempre algorithm_version=v1. Repetir POST recupera a run existente, inclusive vazia; GET não recalcula.
 
-## 8. Seed oficial e recusa de conflitos
+## 8. Publicação, versões e integridade
 
-`python -m app.seed` chama seed_assessment e seed_activities na mesma transação. O primeiro já cria as seis competências oficiais; foi removida a criação redundante das nove competências antigas. A avaliação mantém seus UUID5, advisory lock transacional, lock da versão e regras de publicação, sem nenhuma alteração em seed_assessment.
+`python -m app.seed` continua publicando avaliação e atividades em uma transação. `python -m app.seed_activities` publica somente o catálogo, quando as seis competências já existem. Nenhuma modificação em `seed.py` ou `core/development.py` foi necessária.
 
-`validate_catalog` confere a cobertura exata do produto cartesiano das seis competências × níveis 1–4, 24 códigos únicos, versão inteira 1, active=true, peso 1, ActivityContent válido/ready, completion_mode=required_steps e presença do tipo principal entre as etapas. Se faltar uma combinação, houver duplicidade, draft ou atividade inativa, o seed falha antes de criar atividades.
+`validate_catalog` exige 24 códigos únicos e cobertura exata das seis competências × quatro níveis, versão inteira positiva, atividade ativa, peso 1, conteúdo válido/pronto, conclusão por etapas obrigatórias e presença do tipo principal. O schema do conteúdo permanece na versão 1; a versão da atividade é independente.
 
-O seed de atividades bloqueia as linhas de competências/atividades, exige exatamente as seis competências ativas, recusa registros estranhos e usa UUID5 baseado em code/version. Para registros existentes, confere todos os campos sem sobrescrever. Cada atividade recebe exatamente um ActivityCompetency com peso 1.0; associações extras ou divergentes causam erro. Não há conversão de legado por título/legacy_key, exclusão, migração automática do banco antigo ou mutação de conteúdo usado por uma tentativa.
+O seed bloqueia as linhas de competências/atividades e usa UUID5 de código/versão. A versão corrente já persistida precisa coincidir com todos os campos da definição; divergência continua causando erro. Versões anteriores são aceitas apenas para códigos do catálogo corrente, com mesmo nível e associação única à competência correta, peso 1 e conteúdo válido. Após validar a publicação, o seed desativa essas versões antigas. Código desconhecido, versão futura, associação divergente ou conteúdo inválido abortam a transação. Não há DELETE, alteração de hash ou sobrescrita do conteúdo histórico.
 
-O banco de validação foi criado vazio. Reexecutar o seed na mesma definição mantém linhas, IDs e timestamps. Aplicar esse seed a um banco com o catálogo antigo é recusado; deve-se selecionar a nova base local.
+Em uma base vazia, a publicação cria 24 atividades/24 vínculos. Na base local que já tinha as 24 versões 1, a atualização deixa 44 registros/44 vínculos: **24 ativos e prontos + 20 versões históricas inativas**. Isso não cria duplicidade disponível: cada combinação competência/nível tem um único candidato ativo. Reexecutar o seed mantém dados, IDs e timestamps.
+
+**Recomendações existentes:** runs continuam imutáveis e apontam para os IDs anteriores. Uma recomendação antiga de atividade arquivada retorna 409 ao tentar iniciar outra prática. Uma tentativa já iniciada continua acessível e pode ser concluída pela rota de tentativa/histórico, com conteúdo e hash originais. Novas recomendações de novas avaliações usam as versões correntes. Não se regenera automaticamente uma run nem se altera o algoritmo para contornar esse contrato.
 
 ## 9. Catálogo completo
 
-Todas as linhas abaixo têm version=1 e weight=1.0. `estimated_minutes` é um inteiro dentro da faixa solicitada. A distribuição é exatamente quatro atividades por competência e seis por nível.
+As seis competências têm quatro níveis: Inicial, Em desenvolvimento, Intermediário e Avançado. As 20 atividades atualizadas têm duração de 6, 9, 11 e 14 minutos nos respectivos níveis. Gestão do Tempo preserva suas durações de 7, 9, 11 e 14 minutos. Todas as linhas abaixo estão ativas/prontas e têm peso 1.0. As durações são estimativas editoriais, sem medição com usuários.
 
-| code | title | competency | level | activity_type | estimated_minutes | active | ready |
-|---|---|---|---:|---|---:|---|---|
-| `comprometimento_o_que_eu_assumi` | O que eu assumi? | comprometimento | 1 | guided_exercise | 6 | true | true |
-| `comprometimento_da_intencao_ao_combinado` | Da intenção ao combinado | comprometimento | 2 | planning | 9 | true | true |
-| `comprometimento_compromissos_concorrentes` | Compromissos concorrentes | comprometimento | 3 | multiple_choice | 11 | true | true |
-| `comprometimento_sustente_o_compromisso` | Sustente o compromisso sob pressão | comprometimento | 4 | branching_scenario | 14 | true | true |
-| `gestao_tempo_organize_o_seu_dia` | Organize o seu dia | gestao_tempo | 1 | planning | 7 | true | true |
-| `gestao_tempo_monte_sua_semana` | Monte sua semana | gestao_tempo | 2 | planning | 9 | true | true |
-| `gestao_tempo_um_dia_com_prioridades_concorrentes` | Um dia com prioridades concorrentes | gestao_tempo | 3 | ordering | 11 | true | true |
-| `gestao_tempo_replaneje_sem_perder_o_objetivo` | Replaneje sem perder o objetivo | gestao_tempo | 4 | branching_scenario | 14 | true | true |
-| `gestao_estresse_o_que_esta_me_estressando` | O que está me estressando? | gestao_estresse | 1 | guided_exercise | 6 | true | true |
-| `gestao_estresse_escolha_sua_estrategia` | Escolha sua estratégia | gestao_estresse | 2 | multiple_choice | 9 | true | true |
-| `gestao_estresse_o_que_voce_pode_mudar` | O que você pode mudar? | gestao_estresse | 3 | classification | 11 | true | true |
-| `gestao_estresse_um_imprevisto_varias_decisoes` | Um imprevisto, várias decisões | gestao_estresse | 4 | branching_scenario | 14 | true | true |
-| `comunicacao_quem_entendeu_o_que` | Quem entendeu o quê? | comunicacao | 1 | classification | 6 | true | true |
-| `comunicacao_reescreva_a_mensagem` | Reescreva a mensagem | comunicacao | 2 | guided_exercise | 9 | true | true |
-| `comunicacao_falar_ouvir_e_confirmar` | Falar, ouvir e confirmar | comunicacao | 3 | ordering | 11 | true | true |
-| `comunicacao_mesma_mensagem_publicos_diferentes` | Mesma mensagem, públicos diferentes | comunicacao | 4 | branching_scenario | 14 | true | true |
-| `motivacao_o_que_me_move` | O que me move? | motivacao | 1 | guided_exercise | 6 | true | true |
-| `motivacao_transforme_o_objetivo_em_metas` | Transforme o objetivo em metas | motivacao | 2 | planning | 9 | true | true |
-| `motivacao_quando_a_motivacao_diminui` | Quando a motivação diminui | motivacao | 3 | multiple_choice | 11 | true | true |
-| `motivacao_do_plano_a_persistencia` | Do plano à persistência | motivacao | 4 | branching_scenario | 14 | true | true |
-| `assertividade_passivo_agressivo_ou_assertivo` | Passivo, agressivo ou assertivo? | assertividade | 1 | classification | 6 | true | true |
-| `assertividade_monte_sua_resposta` | Monte sua resposta | assertividade | 2 | ordering | 9 | true | true |
-| `assertividade_dizer_o_que_penso_sem_ferir_o_outro` | Dizer o que penso sem ferir o outro | assertividade | 3 | multiple_choice | 11 | true | true |
-| `assertividade_uma_semana_varios_desafios` | Uma semana, vários desafios | assertividade | 4 | branching_scenario | 14 | true | true |
+| Competência | Nível | Atividade | Tipo principal | Etapas | Minutos | Validação |
+|---|---|---|---|---|---:|---|
+| Comprometimento | 1 — Inicial | Transforme promessas em compromissos | `guided_exercise` | 3 | 6 | API: concluída |
+| Comprometimento | 2 — Em desenvolvimento | Antecipe os obstáculos | `planning` | 3 | 9 | API: concluída |
+| Comprometimento | 3 — Intermediário | Compromissos em conflito | `multiple_choice` | 3 | 11 | API: concluída |
+| Comprometimento | 4 — Avançado | Responsabilidade diante de uma falha | `branching_scenario` | 6 definidas / 4 por caminho | 14 | API: 3/3 caminhos |
+| Gestão do Tempo | 1 — Inicial | Organize o seu dia | `planning` | 3 | 7 | API: concluída |
+| Gestão do Tempo | 2 — Em desenvolvimento | Monte sua semana | `planning` | 3 | 9 | API: concluída |
+| Gestão do Tempo | 3 — Intermediário | Um dia com prioridades concorrentes | `ordering` | 3 | 11 | API: concluída |
+| Gestão do Tempo | 4 — Avançado | Replaneje sem perder o objetivo | `branching_scenario` | 6 definidas / 4 por caminho | 14 | API: 3/3 caminhos |
+| Gestão de Estresse | 1 — Inicial | Reconheça os sinais de sobrecarga | `classification` | 3 | 6 | API: concluída |
+| Gestão de Estresse | 2 — Em desenvolvimento | Pause antes de reagir | `multiple_choice` | 3 | 9 | API: concluída |
+| Gestão de Estresse | 3 — Intermediário | O que está sob seu controle? | `classification` | 3 | 11 | API: concluída |
+| Gestão de Estresse | 4 — Avançado | Uma jornada sob pressão | `branching_scenario` | 6 definidas / 4 por caminho | 14 | API: 3/3 caminhos |
+| Comunicação | 1 — Inicial | Elimine a ambiguidade | `classification` | 3 | 6 | API: concluída |
+| Comunicação | 2 — Em desenvolvimento | Aprenda a ouvir antes de responder | `multiple_choice` | 3 | 9 | API: concluída |
+| Comunicação | 3 — Intermediário | Feche o ciclo da comunicação | `ordering` | 3 | 11 | API: concluída |
+| Comunicação | 4 — Avançado | Comunique uma situação crítica | `branching_scenario` | 6 definidas / 4 por caminho | 14 | API: 3/3 caminhos |
+| Motivação | 1 — Inicial | Encontre um motivo significativo | `guided_exercise` | 3 | 6 | API: concluída |
+| Motivação | 2 — Em desenvolvimento | Comece pequeno | `planning` | 3 | 9 | API: concluída |
+| Motivação | 3 — Intermediário | Quando a vontade desaparece | `multiple_choice` | 3 | 11 | API: concluída |
+| Motivação | 4 — Avançado | Persistir ou mudar de direção? | `branching_scenario` | 6 definidas / 4 por caminho | 14 | API: 3/3 caminhos |
+| Assertividade | 1 — Inicial | Reconheça a comunicação assertiva | `classification` | 3 | 6 | API: concluída |
+| Assertividade | 2 — Em desenvolvimento | Aprenda a dizer não | `guided_exercise` | 3 | 9 | API: concluída |
+| Assertividade | 3 — Intermediário | Expresse uma discordância | `ordering` | 3 | 11 | API: concluída |
+| Assertividade | 4 — Avançado | Resolva um conflito profissional | `branching_scenario` | 6 definidas / 4 por caminho | 14 | API: 3/3 caminhos |
 
-Distribuição por tipo principal (uma atividade pode conter etapas de outros tipos):
+### Objetivos, códigos e tipos utilizados
 
-| activity_type | Atividades |
-|---|---:|
-| guided_exercise | 4 |
-| planning | 4 |
-| multiple_choice | 4 |
-| branching_scenario | 6 |
-| ordering | 3 |
-| classification | 3 |
+| Código estável | Versão | Objetivo de aprendizagem | Tipos de etapa |
+|---|---:|---|---|
+| `comprometimento_o_que_eu_assumi` | 2 | Transformar intenções genéricas em compromissos claros, viáveis e verificáveis. | guided_exercise |
+| `comprometimento_da_intencao_ao_combinado` | 2 | Antecipar dependências e estabelecer planos para evitar atrasos. | planning, guided_exercise |
+| `comprometimento_compromissos_concorrentes` | 2 | Analisar compromissos concorrentes e negociar colaboração compatível com sua capacidade. | multiple_choice, ordering, guided_exercise |
+| `comprometimento_sustente_o_compromisso` | 2 | Assumir responsabilidade, comunicar impactos e adaptar um plano de recuperação. | guided_exercise, branching_scenario |
+| `gestao_tempo_organize_o_seu_dia` | 1 | Identificar tarefas do dia e distribuí-las de maneira realista. | planning, guided_exercise |
+| `gestao_tempo_monte_sua_semana` | 1 | Planejar compromissos e prioridades ao longo de uma semana. | guided_exercise, planning |
+| `gestao_tempo_um_dia_com_prioridades_concorrentes` | 1 | Priorizar atividades quando várias demandas parecem urgentes. | ordering, multiple_choice, guided_exercise |
+| `gestao_tempo_replaneje_sem_perder_o_objetivo` | 1 | Adaptar um planejamento após imprevistos mantendo o objetivo principal. | guided_exercise, branching_scenario |
+| `gestao_estresse_o_que_esta_me_estressando` | 2 | Distinguir causas de pressão, sinais de sobrecarga e ações possíveis, sem interpretações diagnósticas. | classification, guided_exercise |
+| `gestao_estresse_escolha_sua_estrategia` | 2 | Responder de forma ponderada a uma situação de pressão e encaminhar esclarecimentos. | multiple_choice, ordering, guided_exercise |
+| `gestao_estresse_o_que_voce_pode_mudar` | 2 | Distinguir controle e influência para direcionar esforços e comunicar mudanças necessárias. | classification, multiple_choice, guided_exercise |
+| `gestao_estresse_um_imprevisto_varias_decisoes` | 2 | Reconhecer limites de capacidade e negociar prioridades, recursos e condições de trabalho. | guided_exercise, branching_scenario |
+| `comunicacao_quem_entendeu_o_que` | 2 | Reconhecer ambiguidades e escrever solicitações com contexto, ação e prazo. | classification, guided_exercise |
+| `comunicacao_reescreva_a_mensagem` | 2 | Praticar escuta ativa, perguntas abertas e confirmação de entendimento antes de sugerir soluções. | multiple_choice, guided_exercise |
+| `comunicacao_falar_ouvir_e_confirmar` | 2 | Transferir responsabilidades e confirmar o entendimento para reduzir falhas e retrabalho. | ordering, guided_exercise |
+| `comunicacao_mesma_mensagem_publicos_diferentes` | 2 | Comunicar impacto e incertezas de forma compreensível a públicos diferentes. | guided_exercise, branching_scenario |
+| `motivacao_o_que_me_move` | 2 | Reconhecer razões pessoais e benefícios concretos que dão sentido ao desenvolvimento. | guided_exercise |
+| `motivacao_transforme_o_objetivo_em_metas` | 2 | Transformar um objetivo amplo em pequenas ações que caibam na rotina. | guided_exercise, planning |
+| `motivacao_quando_a_motivacao_diminui` | 2 | Revisar expectativas, reconhecer progresso e ajustar a continuidade de uma prática. | multiple_choice, guided_exercise |
+| `motivacao_do_plano_a_persistencia` | 2 | Analisar evidências e decidir com autonomia entre persistir, adaptar, pausar ou encerrar um objetivo. | guided_exercise, branching_scenario |
+| `assertividade_passivo_agressivo_ou_assertivo` | 2 | Reconhecer comunicação passiva, agressiva e assertiva e expressar limites com respeito. | classification, guided_exercise |
+| `assertividade_monte_sua_resposta` | 2 | Comunicar limites de forma direta e respeitosa, sem exigir justificativas pessoais. | guided_exercise |
+| `assertividade_dizer_o_que_penso_sem_ferir_o_outro` | 2 | Apresentar uma discordância com argumentos concretos e sustentar o diálogo diante de resistência. | ordering, guided_exercise |
+| `assertividade_uma_semana_varios_desafios` | 2 | Comunicar limites e negociar acordos diante de conflito e resistência. | guided_exercise, branching_scenario |
 
-### Conteúdo novo de Comprometimento
+São três atividades de tipo principal guided_exercise, quatro planning, quatro multiple_choice, quatro classification, três ordering e seis branching_scenario. Cada atividade pode combinar tipos de etapa. Os códigos anteriores são preservados mesmo quando o título muda; clientes devem exibir `title`, sem inferi-lo pelo código.
 
-| Nível | Conteúdo executável |
-|---|---|
-| 1 | Identificar o combinado, a entrega observável e uma próxima ação de até 15 minutos; três respostas textuais com feedback de referência. |
-| 2 | Transformar “melhorar a apresentação” em entrega de cinco slides; alocar quatro ações em três momentos; registrar responsável, prazo, critérios e aviso de impedimento. |
-| 3 | Resolver conflito entre revisão de orçamento e ajuda a uma colega; duas escolhas com três opções/feedback cada e uma comunicação final de proposta viável. |
-| 4 | Relatório com tabela atrasada: negociar parcial, prazo ou fonte alternativa; cada decisão abre uma consequência própria; um novo imprevisto exige plano final e comunicação. |
+### Conteúdo implementado
 
-### Conteúdo reaproveitado e legado removido
+Comprometimento trabalha definição de entrega, antecipação de dependências, negociação de compromissos concorrentes e responsabilidade diante de falhas. Gestão de Estresse distingue pressão, sinais percebidos e ações, exercita pausa e esclarecimento, controle/influência e negociação de capacidade. Comunicação trabalha ambiguidades, escuta, confirmação de entendimento e comunicação de incerteza para públicos diferentes. Motivação trabalha significado, pequenas ações, continuidade sustentável e revisão de objetivos. Assertividade trabalha reconhecimento de formas de comunicação, recusa respeitosa, discordância e negociação de limites diante de resistência.
 
-Foram preservados os 20 codes das atividades de Gestão de Tempo, Gestão de Estresse, Comunicação, Motivação e Assertividade, mantendo a correspondência de título/nível. Todos os 20 drafts receberam conteúdo executável novo: introdução, cenários, itens/opções, feedback, etapas e reflexão final. O código estável não implica reaproveitamento de conteúdo incompleto. A tabela acima identifica integralmente essas 20 atividades e as quatro novas de Comprometimento.
-
-Os 16 codes abaixo saíram do seed oficial, quatro de cada competência legada. Isso representa substituição do arquivo de catálogo; nenhum banco anterior foi apagado ou convertido.
-
-- `criatividade_inove_sob_restricoes`.
-- `criatividade_mude_uma_regra`.
-- `criatividade_tres_caminhos`.
-- `criatividade_tres_solucoes`.
-- `critico_compare_os_argumentos`.
-- `critico_decisao_sob_incerteza`.
-- `critico_fato_opiniao_ou_suposicao`.
-- `critico_que_evidencia_falta`.
-- `lideranca_divida_as_responsabilidades`.
-- `lideranca_lidando_com_uma_crise_no_projeto`.
-- `lideranca_o_grupo_esta_em_desacordo`.
-- `lideranca_o_que_um_bom_lider_faria`.
-- `resolucao_desafio_5_porques`.
-- `resolucao_mapa_de_causas`.
-- `resolucao_o_plano_parou_de_funcionar`.
-- `resolucao_qual_solucao_escolher`.
+As decisões dos cinco novos cenários de nível 4 têm consequências específicas: atraso na correção/ausência de plano/dependência inviável; erro de sobrecarga/prioridade desalinhada/capacidade ainda insuficiente; incompreensão técnica/informação insuficiente/prazo desconhecido; esforço sem resultado/nova alternativa de baixo custo/estratégia parcialmente eficaz; reação defensiva/interrupções persistentes/negação do problema. Cada caminho exige uma ação adaptada e termina no fechamento comum e na reflexão final. O cenário de Gestão do Tempo foi mantido sem alteração.
 
 ## 10. ActivityContent, dependências e execução
 
-O schema existente foi reutilizado sem alteração: schema_version=1, status=ready, introduction, completion_mode=required_steps, steps e final_reflection. Não há placeholders. Foram validados 24 conteúdos e 90 definições de etapas.
+O schema existente foi reutilizado sem alteração: schema_version=1, status=ready, introduction, completion_mode=required_steps, steps e final_reflection. Foram validados 24 conteúdos e 90 definições de etapas.
 
 Níveis 1–3 usam três etapas obrigatórias cada. As seis atividades de nível 4 têm seis definições: contexto, decisão com três alternativas, três consequências condicionais e fechamento comum. Cada execução percorre quatro etapas, pois apenas uma consequência é alcançável. A consequência usa `requires=[{step_id: "decisao", option_id: "..."}]`; o fechamento depende de decisao sem option_id. A regra de ordem do motor exige concluir a consequência escolhida antes do fechamento. Todas as referências apontam para etapas anteriores e opções existentes; não há ciclos.
 
-IDs de etapas são únicos dentro do conteúdo; IDs de opções/itens são únicos dentro de cada etapa. O tipo principal de cada atividade existe em seus steps. Escolhas têm três alternativas estáveis com feedback explicativo. Ordenações têm quatro itens e uma sequência justificável no feedback. Planejamentos contêm itens concretos e slots, com referência de alocação.
+IDs de etapas são únicos dentro do conteúdo; IDs de opções/itens são únicos dentro de cada etapa. O tipo principal de cada atividade existe em seus steps. Escolhas têm três alternativas estáveis com feedback explicativo. Ordenações têm quatro ou cinco itens e uma sequência justificável no feedback. Planejamentos contêm itens concretos e slots, com referência de alocação.
 
 | Tipo de etapa | Resposta existente | Validação e feedback |
 |---|---|---|
@@ -332,145 +316,98 @@ A arquitetura permanece intacta: execution_state guarda schema_version, mode, ac
 
 Antes da decisão, as três consequências ainda podem ser alcançadas, por isso o primeiro progresso é 17%. Ao escolher o ramo, duas saem do denominador. Todos os percursos permaneceram monotônicos. Repetir a mesma submissão retornou o mesmo estado/feedback; GET da tentativa e completion repetido preservaram o resultado.
 
-## 11. Novo banco local, comandos e contagens
+## 11. Ambiente, comandos e publicação local
 
-Antes de criar o banco foram impressos e verificados:
+Toda interação com PostgreSQL usou `localhost:5432`, banco `softskills_ipip_complete_dev`. Não houve acesso a bancos remotos nem alteração de `.env`. A base configurada tinha 2 usuários, 1 run, 3 itens de recomendação e 2 tentativas; essas quantidades e os hashes integrais das tabelas de usuários, avaliações, respostas, resultados, scores, recomendações e tentativas foram preservados na publicação.
 
-```text
-HOST: localhost
-PORT: 5432
-CURRENT DATABASE: softskills
-NEW LOCAL DATABASE: softskills_ipip_complete_dev
-```
+A validação principal vinculou a sessão de banco da API a uma transação externa com savepoints. Autenticação, cálculo, recomendação, execução e serialização foram os serviços reais. Os testes criaram somente um usuário próprio e seus dados dentro dessa transação. Ao encerrar o servidor de validação, os hashes completos das 20 tabelas voltaram aos valores anteriores, comprovando rollback sem resíduos. A publicação definitiva foi realizada depois, em transação separada, com verificações antes do commit e segundo seed idêntico.
 
-O engine foi conferido como local, sem parâmetros de conexão inesperados nem PGHOSTADDR externo. Executou-se `CREATE DATABASE "softskills_ipip_complete_dev"`; nenhum DROP. Não foi acessado Railway ou outro banco remoto. `.env` foi preservado; POSTGRES_DB foi definido temporariamente nos processos de validação.
+Comandos efetivamente executados, a partir de `backend/` salvo indicação:
 
 ```bash
-export POSTGRES_DB=softskills_ipip_complete_dev
-alembic upgrade head
-python -m app.seed
-python -m app.seed
-alembic check
+PYTHONPATH=. .venv/bin/python /tmp/softskills_content_validate.py
+# TestClient + PostgreSQL; ao terminar as verificações abre Uvicorn em 127.0.0.1:8018.
+# Frontend existente, em outro terminal, a partir de frontend/:
+VITE_API_URL=http://127.0.0.1:8018 npm run dev -- --host 127.0.0.1 --port 5178 --strictPort
+/usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --remote-debugging-port=9228 --user-data-dir=/tmp/softskills-content-chrome about:blank
+node /tmp/softskills_content_ui.mjs
+# Encerrado o servidor de validação, seu finally executou e conferiu o rollback.
+PYTHONPATH=. .venv/bin/python /tmp/softskills_content_publish.py
+.venv/bin/python -m pytest tests/test_assessments.py -k 'sessions_are_bound or answers_validate or cors or completion_rolls_back' -q
+# Reprodução da falha em cópia de git archive HEAD, dentro de /tmp/softskills_content_original:
+/home/davi-santos/Documentos/projetos/projeto-espelho/backend/.venv/bin/python -m pytest tests/test_assessments.py -k completion_rolls_back -q --tb=short
 ```
 
-O upgrade aplicou a cadeia completa até `b7e2f9016a43`. O primeiro seed publicou Assessment Version 1 e criou as 24 atividades/24 associações. O segundo seed concluiu sem alterações: snapshot de **todas** as tabelas, incluindo IDs, conteúdo e timestamps, idêntico ao primeiro. `alembic check`: `No new upgrade operations detected.`
+Também foram executados scripts Python via entrada padrão para validar o JSON/schema, enumerar perfis de respostas reais, registrar/conferir hashes e publicar duas vezes em SQLite vazio em memória. Nesse último caso, foram criadas exatamente 24 atividades e 24 vínculos; o segundo seed manteve todos os dados. Nenhum script ou novo teste foi adicionado ao repositório. Os scripts e relatórios de execução em `/tmp` são artefatos locais da sessão, não uma nova suíte permanente.
 
-Contagens finais, após rollback de todos os dados manuais:
+## 12. Execução real e integração
 
-| Tabela/escopo | Quantidade |
-|---|---:|
-| assessment_instruments | 1 |
-| assessment_versions | 1, version=1, published |
-| questions / question_options | 50 / 250 |
-| personality_traits / question_traits | 5 / 50 |
-| question_competencies | 0 |
-| competencies | 6, somente oficiais |
-| activities / activity_competencies | 24 / 24 |
-| activities active / ready | 24 / 24 |
-| activities version=1 / weight=1 | 24 / 24 |
-| Atividades por competência | 4 para cada uma das seis |
-| Atividades por nível | 6 em cada nível 1–4 |
-| users | 0 |
-| assessment_sessions / assessment_responses | 0 / 0 |
-| assessment_results | 0 |
-| assessment_result_scores / assessment_trait_scores | 0 / 0 |
-| recommendation_runs / recommendation_items | 0 / 0 |
-| activity_attempts | 0 |
+Foram concluídos 22 questionários de 50 respostas, com valores por traço selecionados para obter cobertura das 24 combinações competência/nível nas três recomendações reais. Um questionário foi usado antes da atualização para testar preservação; 21 perfis foram usados no catálogo corrente. Nenhum score sintético foi inserido, nenhuma resposta HTTP foi fabricada e nenhum algoritmo foi substituído.
 
-## 12. Validações manuais de recomendação
-
-Os cenários abaixo usaram resultados sintéticos temporários autorizados para exercitar o recomendador. Não representam perfis necessariamente produzidos pela matriz (por exemplo, todos 100 simultaneamente). O fluxo end-to-end da seção seguinte calculou o resultado real a partir das 50 respostas.
-
-| Cenário | Scores na ordem oficial | Recomendações na ordem de prioridade | recommendation_score |
-|---|---|---|---|
-| A — variados | 65, 15, 80, 40, 5, 90 | motivacao nível 1; gestao_tempo nível 1; comunicacao nível 2 | 95; 85; 60 |
-| B — todos 50 | 50, 50, 50, 50, 50, 50 | comprometimento nível 3; gestao_tempo nível 3; gestao_estresse nível 3 | 50; 50; 50 |
-| C — todos 100 | 100, 100, 100, 100, 100, 100 | comprometimento nível 4; gestao_tempo nível 4; gestao_estresse nível 4 | 0; 0; 0 |
-| D — 10/20/30 | 10, 85, 90, 20, 30, 95 | comprometimento nível 1; comunicacao nível 1; motivacao nível 2 | 90; 80; 70 |
-
-Todos retornaram exatamente três itens e algorithm_version=v1; POST repetido e GET retornaram a mesma run. O cálculo permaneceu need_score=100−normalized_score; recommendation_score=need_score×weight. Nenhuma alteração em recommendation_algorithm ou recommendation_service foi necessária.
-
-A ausência de fallback foi confirmada passando ao algoritmo o perfil todos 50 com candidatos somente de nível 2: nenhum candidato foi aceito. Com o catálogo completo, cada combinação tem seu candidato exato. Após concluir Comprometimento/1, uma nova avaliação sintética no mesmo nível recomendou o mesmo code com motivo de repetição. Nova prática gerou nova tentativa sem alterar a anterior.
-
-## 13. Validação end-to-end e dos seis tipos
-
-A API foi exercitada por TestClient com PostgreSQL real e autenticação JWT real. Apenas a dependência de sessão de banco foi vinculada a uma transação externa com savepoints, permitindo descartar também dados de serviços que fazem commit. Não houve substituição do scorer, recomendador, autenticação ou motor de execução.
-
-Fluxo completo validado:
-
-1. POST /auth/register e POST /auth/login criaram usuário/token temporários.
-2. GET /assessments/active retornou versão 1, 50 questões e cinco opções por questão.
-3. POST /assessments/start e POST responses salvaram 50 respostas com valor final 3.
-4. POST complete persistiu cinco traits (raw 30, normalized 50, centered 0) e seis skills (normalized 50, nível 3), scoring_version=v1.
-5. POST recommendations gerou três itens na ordem Comprometimento, Gestão de Tempo, Gestão de Estresse.
-6. Start da primeira recomendação criou/retomou a mesma tentativa ativa.
-7. Respostas tipadas, feedbacks, completed_steps, answers e reflection foram persistidos; progresso 0/33/67/100.
-8. Última etapa resultou em completed e completed_at; GET da tentativa e completion repetido confirmaram o estado.
-9. GET /activity-attempts confirmou histórico, resumo e competências.
-
-Depois, executaram-se **todas as 24 atividades** via start e submissões HTTP: 18 sequências dos níveis 1–3 e três caminhos para cada um dos seis cenários de nível 4, totalizando 36 percursos do catálogo. Somada a primeira tentativa end-to-end, foram **37 tentativas concluídas**. Todos os seis tipos de etapa receberam respostas válidas; os feedbacks retornados foram comparados aos textos predefinidos do conteúdo. Cada uma das 18 opções de ramificação terminou em 100%/completed, sem bloqueio de caminho.
-
-| Tipo principal | Atividades verificadas | Percursos do catálogo concluídos |
-|---|---:|---:|
-| guided_exercise | 4 | 4 |
-| planning | 4 | 4 |
-| multiple_choice | 4 | 4 |
-| classification | 3 | 3 |
-| ordering | 3 | 3 |
-| branching_scenario | 6 | 18 |
-| **Total** | **24** | **36** |
-
-### Histórico e integridade
-
-A consulta final temporária retornou not_started=1, in_progress=1, completed=37 e abandoned=1. O registro not_started foi inserido manualmente com execution_state válido para conferir essa categoria, pois a rota start inicia diretamente em in_progress. As demais categorias vieram das operações de API. O resumo foi total_started=39, total_completed=37, completion_percentage=94.87; cada competência tinha quatro atividades distintas concluídas, sem contar repetições duas vezes.
-
-Snapshots completos de AssessmentResultScore e AssessmentTraitScore foram comparados antes/depois da execução: nenhuma linha/campo mudou. O GET do resultado real também permaneceu idêntico. Hash consistente foi verificado em cada tentativa e uma cópia de estado com hash divergente foi recusada com 409.
-
-Ao final, rollback da transação externa restaurou exatamente o snapshot do banco recém-semeado, incluindo timestamps, conteúdo e ausência de dados de usuários/prática. Scripts e relatórios auxiliares permaneceram apenas em /tmp.
-
-### Recusas e verificações complementares
-
-Foram recusadas 11 variações inválidas do catálogo: falta de combinação, cobertura duplicada, code duplicado, inactive, draft, peso diferente de 1, versão diferente de 1, dependência cíclica, opção inexistente em requires, step ID repetido e option ID repetido.
-
-Seis conflitos persistidos temporariamente foram recusados pelo seed completo: título divergente, atividade inativa, peso divergente, competência extra, atividade extra e associação extra. Comparações antes/depois confirmaram que o seed não sobrescreveu nem apagou os registros conflitantes; cada experimento foi revertido por savepoint.
-
-| Verificação | Resultado |
+| Verificação | Resultado executado |
 |---|---|
-| Import da aplicação e compileall | Passaram |
-| Migrations do zero | Passaram |
-| Primeiro seed / segundo seed | Passaram, estado idêntico |
-| alembic check | Limpo |
-| FastAPI startup | TestClient e Uvicorn real passaram |
-| GET /health | 200 |
-| GET /openapi.json | 200, 37 caminhos |
-| Quatro cenários de recomendação | Três itens em cada cenário |
-| Seis tipos / 24 atividades / 18 caminhos ramificados | Todos concluídos |
-| Histórico, repetição, content_hash | Passaram |
-| Scores antes/depois da prática | Idênticos |
-| Dados manuais após rollback | Nenhum |
-| git diff --check | Limpo |
+| Catálogo corrente | 24 atividades; seis competências; quatro níveis; um candidato por combinação |
+| Execuções pela API | 36 conclusões do catálogo corrente; 126 submissões válidas de etapas |
+| Ramificações | 18/18 caminhos, três por cada um dos seis cenários |
+| Versões antigas | Uma tentativa concluída preservada e outra iniciada antes da publicação concluída depois, com hash original |
+| Persistência e retomada | GET após cada etapa e start repetido nas tentativas correntes preservaram ID/respostas |
+| Feedback | Comparado ao texto da etapa e da opção do conteúdo retornado; todas as novas etapas têm feedback |
+| Reflexão | Persistida na etapa final de todos os percursos |
+| Conclusão e histórico | Todos os percursos em completed/100%, presentes no histórico; completion repetido idempotente |
+| Scores | Hashes de AssessmentResultScore e AssessmentTraitScore iguais antes/depois de cada percurso |
+| Integridade | Alteração de conteúdo na mesma versão recusada com 409; seed com título conflitante recusado sem sobrescrita |
+| Atualização/idempotência | 24 disponíveis + 20 históricas; segundo seed sem diferenças |
+| Rollback da validação | 20/20 hashes de tabelas restaurados |
 
-Não foram criados ou alterados testes automatizados, fixtures ou mocks no repositório. A suíte existente não foi executada nesta tarefa. Houve somente aviso de depreciação da integração TestClient/httpx, sem falha da validação; dependências permaneceram inalteradas.
+Foram verificadas **542 recusas esperadas**: 163 respostas HTTP 400, 89 respostas 422, 254 respostas 409 e 36 respostas 404. Cobrem texto vazio, tipo incompatível, opção inexistente, ordenação com repetição/omissão, mapeamentos incompletos ou inválidos, etapa inexistente, envio fora de ordem, ramo não escolhido, conclusão antecipada, percentual manual, edição de resposta concluída, hash divergente e início de versão arquivada. Essas recusas são resultados esperados, não falhas da execução.
 
-## 14. Arquivos alterados e preservação
+A interface existente foi executada com Chrome, Vite e API real. Foram mais **seis conclusões**, uma por tipo principal:
 
-| Arquivo alterado | Mudança |
+| Atividade pela interface | Tipo |
 |---|---|
-| app/core/development.py | Catálogo e progresso passam a usar exatamente as seis competências da avaliação; valores do instrumento/traits/competências da avaliação preservados. |
-| app/seed.py | Remove a criação das competências legadas; chama avaliação e catálogo oficial; atualiza resumo. |
-| app/seed_activities.py | Valida cobertura 24/6/4, conteúdo pronto, flags, peso, versão e conflitos; elimina conversão de legacy_key. |
-| app/seed_data/activities.json | Substitui 36 registros antigos por 24 atividades executáveis. |
-| README.md | Atualiza catálogo, banco, execução, recomendações e validações. |
-| docs/implementation/SoftSkills_Lab_Implementacao.md | Este relatório completo, mantendo a documentação matemática da avaliação. |
+| Encontre um motivo significativo | guided_exercise |
+| Elimine a ambiguidade | classification |
+| Compromissos em conflito | multiple_choice |
+| Feche o ciclo da comunicação | ordering |
+| Antecipe os obstáculos | planning |
+| Responsabilidade diante de uma falha — caminho C | branching_scenario |
 
-**Arquivos criados no repositório: nenhum. Arquivos removidos do repositório: nenhum.** Os 16 registros removidos são entradas de JSON. Scripts manuais em /tmp não integram o repositório.
+Os controles reais enviaram respostas, mostraram feedback, recuperaram respostas após recarregar a página, salvaram a reflexão final e chegaram a 100%/histórico. O resultado da avaliação permaneceu idêntico e não houve exceção de execução no navegador. Não foram executadas todas as 24 atividades pela interface; a cobertura integral e os 18 ramos foram exercitados pela API. A interface não foi modificada.
 
-Comparação SHA-256 com o início desta tarefa confirmou preservação integral de assessment.json, assessment_definition.py, assessment_scoring.py, assessment_levels.py, seed_assessment.py, recommendation_algorithm.py, recommendation_service.py, progress_service.py, activity_execution.py, schemas, models (incluindo personality.py e ActivityAttempt), migrations (incluindo a dos traits), testes e .env. As únicas alterações de código fora do JSON foram as três listadas na tabela. Não houve mudança semântica de pergunta, opção, matriz, normalização, nível, Assessment Version ou scoring/algorithm version.
+## 13. Erros encontrados, testes existentes e limites
 
-O frontend permaneceu sem alterações, confirmado no diff/status do seu repositório. Nenhum commit, push ou merge foi executado.
+A incompatibilidade do seed com publicação de novas versões foi corrigida sem modificar motor, schemas ou recomendador. O conteúdo passou pelas validações sem exigir adaptações nesses componentes.
 
-## 15. Pendências e uso da base
+Na preparação dos scripts locais, foram corrigidas expectativas de validação: o início da avaliação retorna 201, e algumas etapas do conteúdo antigo preservado não têm feedback próprio. A comparação passou a exigir igualdade com o conteúdo efetivo, mantendo a exigência de feedback em todas as novas etapas. A instância de Vite foi reiniciada com a variável correta `VITE_API_URL`. As tentativas de validação que pararam antes do fim também confirmaram rollback.
 
-Não há pendência do catálogo ou do fluxo de backend solicitado. As 24 atividades estão executáveis e o recomendador tem cobertura completa. Integração do frontend, avaliação pedagógica com usuários e atualização dos testes históricos são trabalhos futuros, fora do escopo desta entrega. As durações são estimativas editoriais, ainda sem medição com usuários.
+Dos quatro testes existentes selecionados, **três passaram** (isolamento por usuário, relações/atomicidade das respostas e CORS). `test_completion_rolls_back_on_database_failure` falhou porque sua injeção de falha não produziu o RuntimeError esperado. O mesmo comando foi executado em uma cópia do código anterior obtida por `git archive HEAD`, e o teste apresentou a mesma falha. Portanto, é uma incompatibilidade preexistente do teste, não uma regressão do catálogo; o teste não foi alterado. A suíte histórica completa não foi executada porque inclui expectativas do questionário antigo de seis perguntas/quatro opções. A primeira execução no sandbox ficou sem avançar e foi interrompida; a execução local liberada terminou em 1,09 s. Houve avisos de depreciação de TestClient/httpx/AnyIO; nenhuma dependência foi alterada.
 
-Para usar a base validada, definir `POSTGRES_DB=softskills_ipip_complete_dev` no terminal que inicia o backend. `.env` continua com sua configuração anterior; os bancos anteriores foram preservados. O seed não converte bancos antigos automaticamente. O Uvicorn temporário da validação foi encerrado após verificar startup/health/OpenAPI.
+Não foi feita avaliação semântica das respostas, estudo pedagógico com participantes ou comprovação científica/psicométrica. As classificações, ordenações e planos retornam critérios de referência e validam formato/identificadores, não um julgamento automático de qualidade. As quatro atividades de Gestão do Tempo, inclusive suas características de feedback, foram preservadas por exigência do escopo.
+
+## 14. Arquivos e comprovação de preservação
+
+| Arquivo modificado | Motivo |
+|---|---|
+| app/seed_data/activities.json | Implementar as 20 atividades versão 2; preservar os quatro registros de Gestão do Tempo |
+| app/seed_activities.py | Publicar versões correntes e arquivar versões anteriores sem sobrescrever conteúdo ou referências |
+| README.md | Atualizar publicação, distribuição, execução e resultados da validação |
+| docs/implementation/SoftSkills_Lab_Implementacao.md | Registrar diagnóstico, catálogo, objetivos, validações, preservação e limites |
+
+Arquivos criados no repositório: nenhum. Arquivos removidos: nenhum. Os scripts auxiliares ficaram em `/tmp`.
+
+Antes de qualquer edição, foram registrados hashes SHA-256 dos arquivos versionados nos dois repositórios e dos registros completos de Gestão do Tempo, usando JSON canônico com chaves ordenadas, UTF-8 e separadores compactos. Os quatro hashes abaixo são idênticos antes/depois:
+
+| Código | SHA-256 do registro completo |
+|---|---|
+| `gestao_tempo_organize_o_seu_dia` | `277dbf407dc11d66537f44639f102e3c16d5153c88d7c3ec64510af54f4c390d` |
+| `gestao_tempo_monte_sua_semana` | `e86704851aff73cafa9ff70ff89b740105682b6d2013c970ec8e7307511c186f` |
+| `gestao_tempo_um_dia_com_prioridades_concorrentes` | `17c74c4a9ea3bc428e141937571d00c5b7b40e92cb171f1b8eae92f2768708c3` |
+| `gestao_tempo_replaneje_sem_perder_o_objetivo` | `6d832804eaec450e28a5a27b97d78761e6f98f366297e3a502f47bb75516d7fe` |
+
+A comparação dos arquivos confirmou alterações apenas nos quatro caminhos listados. Permaneceram idênticos o questionário/alternativas, seed da avaliação, schemas, models, migrations, cálculo do Big Five, matriz, normalização, faixas, recomendador, motor de execução, progresso, testes, dependências e todos os arquivos versionados do frontend. O código dos seeds `app/seed.py` e `app/core/development.py` também permaneceu idêntico. Na publicação local, os quatro registros completos de Gestão do Tempo no banco, inclusive timestamps, não mudaram.
+
+## 15. Situação final
+
+O catálogo está completo e publicado no banco local configurado, com 24 atividades disponíveis/prontas e executáveis. A base conserva 20 versões históricas inativas e todos os dados dos dois usuários existentes. Nenhuma configuração permanente foi alterada. Nenhum banco remoto foi acessado e não houve commit, push ou merge.
+
+As limitações concretas são a falha preexistente de um teste histórico, documentada acima, e a imutabilidade das recomendações antigas: elas não migram automaticamente para novas versões. Tentativas já iniciadas continuam pelo histórico, enquanto novas avaliações geram recomendações do catálogo corrente. Não há outra pendência de implementação ou execução identificada para este catálogo.

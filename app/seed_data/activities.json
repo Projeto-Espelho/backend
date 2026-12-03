@@ -3,291 +3,337 @@
   "activities": [
     {
       "code": "comprometimento_o_que_eu_assumi",
-      "version": 1,
-      "title": "O que eu assumi?",
+      "version": 2,
+      "title": "Transforme promessas em compromissos",
       "competency": "comprometimento",
       "level": 1,
       "activity_type": "guided_exercise",
-      "description": "Reconhecer um compromisso assumido, o resultado esperado e a próxima ação concreta.",
+      "description": "Transformar intenções genéricas em compromissos claros, viáveis e verificáveis.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Você combinou enviar a um colega um resumo de uma reunião até amanhã. Use esse exemplo ou um compromisso simples seu, sem incluir informações pessoais de outras pessoas.",
+        "introduction": "Você prometeu ajudar um colega a finalizar uma apresentação importante, mas não definiu exatamente o que faria nem quando entregaria sua contribuição.",
         "completion_mode": "required_steps",
         "steps": [
           {
-            "id": "combinado",
+            "id": "identificar",
             "type": "guided_exercise",
-            "prompt": "Em duas frases, registre o que foi combinado, com quem e para quando. Se algum detalhe estiver indefinido, indique qual precisa confirmar.",
+            "prompt": "Quais informações estão faltando nesse compromisso? Considere o que será entregue, quem fará cada parte e quando o colega precisa recebê-la.",
             "required": true,
-            "feedback": "Nomear o combinado ajuda a distinguir uma intenção de uma responsabilidade compartilhada."
+            "feedback": "Um compromisso claro estabelece o resultado esperado, a responsabilidade assumida e um prazo viável. Confirme as lacunas antes de prometer uma entrega."
           },
           {
-            "id": "resultado",
+            "id": "reformular",
             "type": "guided_exercise",
-            "prompt": "Descreva o que a outra pessoa precisa receber para considerar o compromisso atendido. Exemplo: resumo com decisões e responsáveis, enviado no canal combinado.",
+            "prompt": "Reescreva o compromisso incluindo entrega, prazo e sua responsabilidade. Use um prazo que permita ao colega incorporar sua contribuição.",
             "required": true,
-            "feedback": "Um resultado observável permite conferir a entrega sem depender apenas de esforço ou boa intenção."
+            "feedback": "Exemplo de referência: “Vou revisar os três primeiros slides e enviar as correções até quinta-feira, às 14h.” Compare sua frase com esses três elementos; esse exemplo não é a única resposta possível.",
+            "requires": [
+              {
+                "step_id": "identificar"
+              }
+            ]
           },
           {
-            "id": "proximo_passo",
+            "id": "iniciar",
             "type": "guided_exercise",
-            "prompt": "Escreva uma ação de até 15 minutos que você pode iniciar hoje e o horário em que pretende fazê-la.",
+            "prompt": "Defina uma primeira ação concreta para iniciar o compromisso e indique quando você poderá realizá-la.",
             "required": true,
-            "feedback": "Uma próxima ação pequena torna o compromisso mais fácil de iniciar. Se faltar informação, confirmar o combinado também é uma ação concreta."
+            "feedback": "Pedir o arquivo e reservar um horário de revisão são primeiras ações observáveis. Estabelecer como começar ajuda a transformar intenção em comportamento.",
+            "requires": [
+              {
+                "step_id": "reformular"
+              }
+            ]
           }
         ],
-        "final_reflection": "O que ficou mais claro ao transformar o compromisso em uma entrega observável?"
+        "final_reflection": "Qual compromisso da sua rotina poderia ser mais bem definido?"
       }
     },
     {
       "code": "comprometimento_da_intencao_ao_combinado",
-      "version": 1,
-      "title": "Da intenção ao combinado",
+      "version": 2,
+      "title": "Antecipe os obstáculos",
       "competency": "comprometimento",
       "level": 2,
       "activity_type": "planning",
-      "description": "Transformar uma intenção vaga em um compromisso observável, com ação, prazo e critério de conclusão.",
+      "description": "Antecipar dependências e estabelecer planos para evitar atrasos.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Seu grupo quer “melhorar a apresentação”. Vocês precisam entregar cinco slides revisados até quinta, às 16h. A revisão exige preparar critérios, revisar e obter uma confirmação.",
+        "introduction": "Você precisa entregar um relatório na sexta-feira, mas depende de informações fornecidas por outras pessoas.",
         "completion_mode": "required_steps",
         "steps": [
           {
-            "id": "definir_entrega",
-            "type": "guided_exercise",
-            "prompt": "Reescreva “melhorar a apresentação” indicando a entrega, o responsável e o prazo. Use até três frases.",
-            "required": true
-          },
-          {
-            "id": "alocar_acoes",
+            "id": "planejar",
             "type": "planning",
-            "prompt": "Distribua as quatro ações nos momentos abaixo. É possível colocar mais de uma ação no mesmo momento; considere as dependências antes de escolher.",
+            "prompt": "Distribua todas as ações entre segunda, quarta e sexta-feira. Considere dependências e reserve tempo para revisão antes da entrega.",
             "required": true,
             "options": [
               {
-                "id": "terca",
-                "label": "Terça: preparar o trabalho"
+                "id": "segunda",
+                "label": "Segunda-feira"
               },
               {
                 "id": "quarta",
-                "label": "Quarta: executar a revisão"
+                "label": "Quarta-feira"
               },
               {
-                "id": "quinta",
-                "label": "Quinta até 15h: validar e enviar"
+                "id": "sexta",
+                "label": "Sexta-feira"
               }
             ],
-            "feedback": "Uma organização possível é confirmar os critérios e reunir os arquivos na terça, revisar na quarta e validar/enviar na quinta. Compare com sua alocação: a validação precisa ocorrer antes do prazo final.",
+            "feedback": "Referência: solicite dados e prepare a estrutura na segunda; confirme o recebimento na quarta; revise e finalize antes de entregar na sexta. Dentro de sexta-feira, reserve um horário de revisão anterior à entrega. Acompanhe a dependência no meio da semana para ter margem de reação.",
             "items": [
               {
-                "id": "criterios",
-                "label": "Confirmar com o grupo o que significa um slide revisado"
+                "id": "dados",
+                "label": "Solicitar os dados necessários"
               },
               {
-                "id": "arquivos",
-                "label": "Reunir a versão atual dos cinco slides"
+                "id": "estrutura",
+                "label": "Preparar a estrutura do relatório"
+              },
+              {
+                "id": "recebimento",
+                "label": "Confirmar o recebimento das informações"
               },
               {
                 "id": "revisao",
-                "label": "Revisar os slides conforme os critérios"
+                "label": "Revisar e finalizar o relatório"
               },
               {
-                "id": "confirmacao",
-                "label": "Conferir os critérios e enviar a versão aprovada"
+                "id": "entrega",
+                "label": "Entregar o relatório"
               }
             ]
           },
           {
-            "id": "confirmar",
+            "id": "contingencia",
             "type": "guided_exercise",
-            "prompt": "Escreva a mensagem que fecharia o combinado: o que você fará, até quando, como a conclusão será conferida e quando avisará se surgir um impedimento.",
+            "prompt": "Complete: “Se os dados necessários não chegarem até quarta-feira, então eu vou...”. Inclua uma ação sob sua responsabilidade e uma alternativa a negociar.",
             "required": true,
-            "feedback": "O compromisso fica verificável quando ação, prazo e critério são compreendidos pelas pessoas envolvidas."
-          }
-        ],
-        "final_reflection": "Qual parte do combinado você costuma deixar implícita?"
-      }
-    },
-    {
-      "code": "comprometimento_compromissos_concorrentes",
-      "version": 1,
-      "title": "Compromissos concorrentes",
-      "competency": "comprometimento",
-      "level": 3,
-      "activity_type": "multiple_choice",
-      "description": "Praticar decisões quando dois compromissos importantes competem por tempo ou recursos.",
-      "difficulty": "Intermediário",
-      "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Às 14h, você tem duas horas disponíveis. Prometeu revisar um orçamento até 16h e ajudar uma colega a preparar uma reunião às 15h. Cada tarefa exige 90 minutos. A colega precisa de você principalmente nos primeiros 20 minutos.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "priorizar",
-            "type": "multiple_choice",
-            "prompt": "Qual seria sua primeira ação?",
-            "required": true,
-            "options": [
+            "feedback": "Exemplo: confirmar o impedimento com a fonte, identificar o que falta e propor ao responsável uma entrega parcial ou prazo negociado. Evite assumir que dados ausentes chegarão sem acompanhamento.",
+            "requires": [
               {
-                "id": "negociar",
-                "label": "Explicar o conflito à colega, oferecer os 20 minutos essenciais e combinar outro horário para o restante.",
-                "feedback": "Essa opção torna o limite visível e usa a necessidade real da colega para renegociar uma ajuda viável."
-              },
-              {
-                "id": "focar",
-                "label": "Concluir primeiro o orçamento e procurar a colega assim que terminar.",
-                "feedback": "Você protege uma entrega, mas a colega pode descobrir tarde que contará com menos ajuda. Um aviso antecipado reduz esse impacto."
-              },
-              {
-                "id": "dividir",
-                "label": "Alternar entre as duas tarefas para avançar um pouco em cada uma.",
-                "feedback": "Dividir atenção pode ajudar em algumas tarefas, mas aqui não resolve a falta de 60 minutos. Ainda é preciso combinar escopo ou prazo."
-              }
-            ]
-          },
-          {
-            "id": "nova_restricao",
-            "type": "multiple_choice",
-            "prompt": "A colega informa que os primeiros 20 minutos não bastam: surgiu uma parte que só você conhece. Como ajustar?",
-            "required": true,
-            "options": [
-              {
-                "id": "substituto",
-                "label": "Verificar quem pode assumir parte da revisão do orçamento e confirmar com os envolvidos a nova divisão antes de prometer.",
-                "feedback": "Buscar apoio com confirmação permite repartir responsabilidade sem transferi-la silenciosamente."
-              },
-              {
-                "id": "ampliar",
-                "label": "Prometer concluir as duas entregas e tentar acelerar as etapas.",
-                "feedback": "Acelerar pode reduzir margem de revisão. Sem uma estimativa viável, a promessa aumenta o risco de descumprir ambos os acordos."
-              },
-              {
-                "id": "escolher",
-                "label": "Decidir sozinho qual entrega parece mais importante e explicar depois.",
-                "feedback": "Uma escolha pode ser inevitável, mas consultar os impactos antes evita priorizar apenas pela sua percepção."
+                "step_id": "planejar"
               }
             ]
           },
           {
             "id": "comunicar",
             "type": "guided_exercise",
-            "prompt": "Escreva uma mensagem breve aos envolvidos com o conflito, uma proposta viável e um pedido de confirmação. Não prometa tempo que não está disponível.",
-            "required": true
+            "prompt": "Escreva uma mensagem antecipando o risco: apresente o impedimento, o impacto possível na entrega de sexta-feira e uma proposta.",
+            "required": true,
+            "feedback": "Referência: “Ainda faltam os dados de vendas. Isso pode impedir a revisão até sexta. Posso adiantar as seções disponíveis e combinar até hoje uma alternativa para as demais?” Comunicar cedo oferece opções ao grupo.",
+            "requires": [
+              {
+                "step_id": "contingencia"
+              }
+            ]
           }
         ],
-        "final_reflection": "Qual informação mudou sua prioridade e como você a comunicou?"
+        "final_reflection": "Qual obstáculo pode prejudicar um compromisso seu e como você poderia se antecipar a ele?"
       }
     },
     {
-      "code": "comprometimento_sustente_o_compromisso",
-      "version": 1,
-      "title": "Sustente o compromisso sob pressão",
+      "code": "comprometimento_compromissos_concorrentes",
+      "version": 2,
+      "title": "Compromissos em conflito",
       "competency": "comprometimento",
-      "level": 4,
-      "activity_type": "branching_scenario",
-      "description": "Praticar responsabilidade, transparência e renegociação quando um imprevisto coloca um compromisso em risco.",
-      "difficulty": "Avançado",
-      "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "level": 3,
+      "activity_type": "multiple_choice",
+      "description": "Analisar compromissos concorrentes e negociar colaboração compatível com sua capacidade.",
+      "difficulty": "Intermediário",
+      "estimated_minutes": 11,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Você coordena a entrega de um relatório na sexta às 17h. Na quinta, um fornecedor informa que uma tabela essencial só estará disponível na segunda. A equipe já trabalhou no restante e o destinatário depende do documento para uma reunião.",
+        "introduction": "Você precisa concluir uma entrega importante até as 17h. Um colega solicita ajuda urgente para outra tarefa.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "decidir",
+            "type": "multiple_choice",
+            "prompt": "Qual será sua primeira resposta ao pedido?",
+            "required": true,
+            "options": [
+              {
+                "id": "a",
+                "label": "Aceitar ajudar e reorganizar suas tarefas depois.",
+                "feedback": "Demonstra disponibilidade, mas assumir antes de verificar sua capacidade pode comprometer a entrega das 17h."
+              },
+              {
+                "id": "b",
+                "label": "Manter o compromisso original e pedir que o colega procure outra pessoa.",
+                "feedback": "Protege a entrega assumida, mas pode deixar de compreender uma necessidade crítica ou uma ajuda breve que seria viável."
+              },
+              {
+                "id": "c",
+                "label": "Esclarecer a urgência, avaliar sua capacidade e negociar uma alternativa.",
+                "feedback": "Combina colaboração com responsabilidade pelos acordos existentes. A alternativa depende do esforço necessário e dos prazos envolvidos."
+              }
+            ],
+            "feedback": "Avalie a urgência e o esforço real, sem tratar disponibilidade como capacidade ilimitada."
+          },
+          {
+            "id": "ordenar",
+            "type": "ordering",
+            "prompt": "Organize as ações para negociar uma resposta responsável.",
+            "required": true,
+            "options": [
+              {
+                "id": "acao_3",
+                "label": "Negociar uma alternativa viável"
+              },
+              {
+                "id": "acao_4",
+                "label": "Confirmar o acordo com os envolvidos"
+              },
+              {
+                "id": "acao_1",
+                "label": "Esclarecer a urgência e a ajuda necessária"
+              },
+              {
+                "id": "acao_2",
+                "label": "Verificar os compromissos já assumidos"
+              }
+            ],
+            "feedback": "Referência: esclareça a urgência, verifique seus compromissos, negocie uma alternativa e confirme o acordo. Entender demanda e capacidade antes da negociação evita promessas inviáveis.",
+            "requires": [
+              {
+                "step_id": "decidir"
+              }
+            ]
+          },
+          {
+            "id": "mensagem",
+            "type": "guided_exercise",
+            "prompt": "Escreva ao colega comunicando sua capacidade real e uma proposta concreta, sem ignorar o prazo das 17h.",
+            "required": true,
+            "feedback": "Exemplo: “Preciso finalizar minha entrega até as 17h. Posso dedicar 15 minutos agora para esclarecer a dúvida ou ajudar após esse horário. Qual parte está bloqueando você?” Ajuste a oferta ao tempo realmente disponível.",
+            "requires": [
+              {
+                "step_id": "ordenar"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "Como colaborar sem assumir compromissos que você não conseguirá cumprir?"
+      }
+    },
+    {
+      "code": "comprometimento_sustente_o_compromisso",
+      "version": 2,
+      "title": "Responsabilidade diante de uma falha",
+      "competency": "comprometimento",
+      "level": 4,
+      "activity_type": "branching_scenario",
+      "description": "Assumir responsabilidade, comunicar impactos e adaptar um plano de recuperação.",
+      "difficulty": "Avançado",
+      "estimated_minutes": 14,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Um erro cometido por você coloca em risco o prazo de uma entrega da equipe.",
         "completion_mode": "required_steps",
         "steps": [
           {
             "id": "contexto",
             "type": "guided_exercise",
-            "prompt": "Liste a entrega prometida, a parte bloqueada e uma informação que você precisa confirmar com o destinatário.",
-            "required": true
+            "prompt": "Descreva quais informações precisa confirmar sobre o erro, as pessoas afetadas e o prazo. Não é necessário relatar uma falha pessoal real.",
+            "required": true,
+            "feedback": "Identifique a parte afetada, o que ainda pode ser entregue e quanto tempo existe para recuperar. Distinguir fatos de estimativas ajuda a comunicar o risco."
           },
           {
             "id": "decisao",
             "type": "branching_scenario",
-            "prompt": "Qual proposta você apresenta primeiro?",
+            "prompt": "Como você decide agir inicialmente? Escolha uma alternativa e acompanhe sua consequência.",
             "required": true,
             "options": [
               {
-                "id": "parcial",
-                "label": "Oferecer o relatório parcial no prazo, marcando a lacuna e propondo a atualização na segunda.",
-                "feedback": "Uma entrega parcial pode ser útil se seus limites ficarem claros e o destinatário confirmar que ela serve à reunião."
+                "id": "a",
+                "label": "Tentar corrigir sozinho antes de informar a equipe.",
+                "feedback": "Pode permitir uma correção rápida, mas adiar a comunicação reduz a margem de ação coletiva se o reparo demorar."
               },
               {
-                "id": "prazo",
-                "label": "Pedir a mudança da entrega completa para segunda, explicando a dependência e seus impactos.",
-                "feedback": "Renegociar cedo preserva transparência, mas é necessário entender o que o destinatário perderia com o adiamento."
+                "id": "b",
+                "label": "Avisar imediatamente e aguardar que outra pessoa apresente uma solução.",
+                "feedback": "Dá visibilidade ao problema, mas deixar o próximo passo indefinido pode atrasar a recuperação."
               },
               {
-                "id": "alternativa",
-                "label": "Buscar uma fonte alternativa verificável antes de confirmar o formato final.",
-                "feedback": "Uma alternativa pode proteger o prazo, desde que haja tempo para verificar sua qualidade e manter o destinatário informado."
+                "id": "c",
+                "label": "Comunicar o erro, explicar o impacto e propor um plano de recuperação.",
+                "feedback": "Oferece informações e iniciativa à equipe. O plano ainda precisa considerar a capacidade dos demais envolvidos."
+              }
+            ],
+            "feedback": "A escolha define a próxima situação. Observe o impacto e adapte sua ação diante das novas informações.",
+            "requires": [
+              {
+                "step_id": "contexto"
               }
             ]
           },
           {
-            "id": "consequencia_parcial",
+            "id": "consequencia_a",
             "type": "guided_exercise",
-            "prompt": "O destinatário aceita uma versão parcial, mas pergunta o que não pode concluir com ela. Escreva o aviso de limitação e a data da atualização.",
+            "prompt": "O reparo leva mais tempo que o esperado e a equipe descobre o problema perto do prazo. Escreva uma comunicação transparente e uma proposta realista de recuperação.",
             "required": true,
-            "feedback": "Explicitar limites evita que uma entrega incompleta seja usada como se estivesse finalizada.",
+            "feedback": "Reconheça o erro e o atraso na comunicação; informe o que foi corrigido e o que falta. Proponha uma entrega possível ou renegociação com responsáveis e horários, sem garantir um prazo que você não consegue sustentar.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "parcial"
+                "option_id": "a"
               }
             ]
           },
           {
-            "id": "consequencia_prazo",
+            "id": "consequencia_b",
             "type": "guided_exercise",
-            "prompt": "O destinatário diz que não pode adiar a reunião. Proponha um material mínimo útil para sexta e um novo prazo apenas para a parte dependente.",
+            "prompt": "A equipe está ciente do erro, mas ninguém definiu ações. Organize as informações necessárias para construir um plano de recuperação.",
             "required": true,
-            "feedback": "Uma renegociação pode separar o que já é utilizável daquilo que ainda depende de terceiros.",
+            "feedback": "Reúna impacto, tarefas pendentes, dependências e estimativas. Proponha quem pode decidir prioridades e quais ações você assumirá; comunicar o problema não encerra sua participação na solução.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "prazo"
+                "option_id": "b"
               }
             ]
           },
           {
-            "id": "consequencia_alternativa",
+            "id": "consequencia_c",
             "type": "guided_exercise",
-            "prompt": "A fonte alternativa existe, mas contém números divergentes. Descreva como você verificará a diferença e o que comunicará se não conseguir validá-la até sexta.",
+            "prompt": "Seu plano depende de outro integrante, que informa não conseguir cumprir a parte prevista. Como você adapta o plano diante desse novo impedimento?",
             "required": true,
-            "feedback": "A responsabilidade pela entrega inclui tornar a incerteza visível, mesmo quando a fonte do problema é externa.",
+            "feedback": "Confirme a capacidade disponível, procure uma alternativa de apoio ou ajuste de escopo e renegocie prazo se necessário. Atualize os envolvidos em vez de manter um plano que já perdeu uma condição essencial.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "alternativa"
+                "option_id": "c"
               }
             ]
           },
           {
             "id": "fechamento",
             "type": "guided_exercise",
-            "prompt": "Na sexta de manhã, uma pessoa da equipe fica indisponível. Registre o plano final: entrega viável, responsável, critério de conferência e mensagem de atualização ao destinatário.",
+            "prompt": "Formule um novo compromisso de recuperação indicando entrega, responsável, prazo viável e quando os envolvidos receberão uma atualização.",
             "required": true,
-            "feedback": "Reveja se sua decisão explicita a próxima ação, quem precisa ser informado e quando o combinado será revisto.",
+            "feedback": "Responsabilidade envolve reconhecer, comunicar, propor ações e colaborar. Confira se seu acordo identifica quem fará o quê, até quando e como o andamento será comunicado.",
             "requires": [
               {
                 "step_id": "decisao"
@@ -295,7 +341,7 @@
             ]
           }
         ],
-        "final_reflection": "Como sustentar a responsabilidade sem confundir comprometimento com aceitar qualquer prazo?"
+        "final_reflection": "Como manter o compromisso quando o plano inicial deixa de ser viável?"
       }
     },
     {
@@ -635,147 +681,214 @@
     },
     {
       "code": "gestao_estresse_o_que_esta_me_estressando",
-      "version": 1,
-      "title": "O que está me estressando?",
+      "version": 2,
+      "title": "Reconheça os sinais de sobrecarga",
       "competency": "gestao_estresse",
       "level": 1,
-      "activity_type": "guided_exercise",
-      "description": "Identificar situação, gatilho e aspectos controláveis de uma situação cotidiana de pressão.",
+      "activity_type": "classification",
+      "description": "Distinguir causas de pressão, sinais de sobrecarga e ações possíveis, sem interpretações diagnósticas.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Você recebeu duas solicitações com prazo para hoje enquanto concluía outra tarefa. Nesta atividade educativa, examine a organização da situação. Você pode usar esse exemplo sem relatar experiências pessoais.",
+        "introduction": "Um profissional recebe demandas simultâneas, encontra dificuldade para se concentrar e percebe irritação frequente.",
         "completion_mode": "required_steps",
         "steps": [
           {
-            "id": "situacao",
-            "type": "guided_exercise",
-            "prompt": "Descreva os fatos observáveis em até três frases: quais solicitações chegaram, quais prazos foram informados e o que estava em andamento.",
+            "id": "classificar",
+            "type": "classification",
+            "prompt": "Classifique cada elemento do cenário. Diferencie condições que geram pressão, sinais percebidos e ações para lidar com a situação.",
             "required": true,
-            "feedback": "Separar os fatos das interpretações ajuda a localizar o que ainda precisa ser esclarecido."
+            "options": [
+              {
+                "id": "causas",
+                "label": "Causas de pressão"
+              },
+              {
+                "id": "sinais",
+                "label": "Sinais de sobrecarga"
+              },
+              {
+                "id": "acoes",
+                "label": "Ações possíveis"
+              }
+            ],
+            "feedback": "Referência: demandas simultâneas e prazos incompatíveis são causas de pressão; dificuldade de concentração e irritação frequente são sinais percebidos; solicitar apoio e reorganizar prioridades são ações possíveis. Essa distinção serve à reflexão sobre o trabalho, não a um diagnóstico.",
+            "items": [
+              {
+                "id": "demandas",
+                "label": "Demandas simultâneas"
+              },
+              {
+                "id": "concentracao",
+                "label": "Dificuldade de concentração"
+              },
+              {
+                "id": "prazos",
+                "label": "Prazos incompatíveis"
+              },
+              {
+                "id": "irritacao",
+                "label": "Irritação frequente"
+              },
+              {
+                "id": "apoio",
+                "label": "Solicitar apoio"
+              },
+              {
+                "id": "prioridades",
+                "label": "Reorganizar prioridades"
+              }
+            ]
           },
           {
-            "id": "gatilho",
+            "id": "situacao",
             "type": "guided_exercise",
-            "prompt": "Qual elemento aumenta a pressão: prazo pouco claro, volume de trabalho, interrupção ou dependência de outra pessoa? Explique usando um fato do cenário.",
+            "prompt": "Descreva uma situação profissional semelhante, real ou hipotética, identificando uma fonte de pressão e um sinal observado. Não inclua informações pessoais sensíveis.",
             "required": true,
-            "feedback": "Identificar o elemento específico permite escolher uma ação voltada à situação, sem rotular você ou outras pessoas."
+            "feedback": "Exemplo hipotético: duas entregas com o mesmo prazo e dificuldade para manter o foco. Separe a condição de trabalho do sinal percebido, sem concluir que uma reação define a pessoa.",
+            "requires": [
+              {
+                "step_id": "classificar"
+              }
+            ]
           },
           {
             "id": "acao",
             "type": "guided_exercise",
-            "prompt": "Registre uma ação que depende de você e uma informação que precisa pedir a alguém para organizar o trabalho.",
+            "prompt": "Escolha ou descreva uma ação viável para lidar com essa situação e indique a quem recorrer, se precisar de apoio.",
             "required": true,
-            "feedback": "Confirmar prioridades, explicitar capacidade e combinar prazos são ações possíveis de organização cotidiana."
+            "feedback": "Reorganizar a sequência de tarefas, negociar prioridades ou pedir apoio são possibilidades. Relacione a ação à fonte de pressão; apenas exigir mais concentração pode não resolver demandas incompatíveis.",
+            "requires": [
+              {
+                "step_id": "situacao"
+              }
+            ]
           }
         ],
-        "final_reflection": "O que ficou mais concreto ao separar o problema de uma impressão geral de pressão?"
+        "final_reflection": "Qual sinal pode indicar a necessidade de reorganizar suas demandas ou procurar apoio?"
       }
     },
     {
       "code": "gestao_estresse_escolha_sua_estrategia",
-      "version": 1,
-      "title": "Escolha sua estratégia",
+      "version": 2,
+      "title": "Pause antes de reagir",
       "competency": "gestao_estresse",
       "level": 2,
       "activity_type": "multiple_choice",
-      "description": "Distinguir estratégias mais e menos úteis diante de situações cotidianas de pressão.",
+      "description": "Responder de forma ponderada a uma situação de pressão e encaminhar esclarecimentos.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Você tem uma entrega às 17h, mas faltam dados de outra equipe. Ao mesmo tempo, chegam mensagens pedindo previsão. O exercício trata de organização e comunicação diante da pressão cotidiana.",
+        "introduction": "Durante uma reunião, um gestor critica publicamente uma tarefa que você realizou.",
         "completion_mode": "required_steps",
         "steps": [
           {
-            "id": "dependencia",
+            "id": "decidir",
             "type": "multiple_choice",
-            "prompt": "O que ajudaria primeiro a organizar a situação?",
+            "prompt": "Como você responderia inicialmente?",
             "required": true,
             "options": [
               {
-                "id": "confirmar",
-                "label": "Pedir uma previsão dos dados, avançar na parte independente e informar um horário de atualização.",
-                "feedback": "Você atua sobre o que pode fazer e reduz a incerteza para quem aguarda a entrega."
+                "id": "a",
+                "label": "Defender imediatamente sua decisão diante de todos.",
+                "feedback": "Explicar seu ponto de vista pode ser legítimo, mas responder sob forte pressão pode intensificar o conflito."
               },
               {
-                "id": "esperar",
-                "label": "Aguardar os dados antes de responder às mensagens para evitar informações incompletas.",
-                "feedback": "Esperar evita uma previsão apressada, mas deixa outras pessoas sem referência. É possível comunicar a dependência sem inventar uma data."
+                "id": "b",
+                "label": "Aguardar o encerramento da reunião e não retomar o assunto.",
+                "feedback": "Evita uma reação imediata, mas pode deixar dúvidas e desconfortos sem resolução."
               },
               {
-                "id": "paralelo",
-                "label": "Começar outra entrega inteira enquanto aguarda, sem reservar tempo para retomar esta.",
-                "feedback": "Mudar de tarefa pode aproveitar o tempo, mas sem um ponto de retomada a entrega original pode ficar esquecida."
+                "id": "c",
+                "label": "Fazer uma pausa, pedir esclarecimentos e propor uma conversa reservada, se necessário.",
+                "feedback": "Permite compreender a crítica e escolher uma resposta ponderada, inclusive solicitar condições adequadas para conversar."
+              }
+            ],
+            "feedback": "Considere tanto compreender a crítica quanto escolher um momento apropriado para responder."
+          },
+          {
+            "id": "ordenar",
+            "type": "ordering",
+            "prompt": "Organize as ações para construir uma resposta ponderada.",
+            "required": true,
+            "options": [
+              {
+                "id": "acao_3",
+                "label": "Esclarecer os fatos"
+              },
+              {
+                "id": "acao_4",
+                "label": "Formular uma resposta respeitosa"
+              },
+              {
+                "id": "acao_5",
+                "label": "Definir um encaminhamento"
+              },
+              {
+                "id": "acao_1",
+                "label": "Reconhecer a reação emocional"
+              },
+              {
+                "id": "acao_2",
+                "label": "Fazer uma breve pausa"
+              }
+            ],
+            "feedback": "Referência: reconhecer a reação → pausar → esclarecer fatos → formular resposta respeitosa → definir encaminhamento. A pausa permite escolher uma resposta; esclarecer fatos reduz a chance de discutir suposições.",
+            "requires": [
+              {
+                "step_id": "decidir"
               }
             ]
           },
           {
-            "id": "capacidade",
-            "type": "multiple_choice",
-            "prompt": "A previsão recebida deixa apenas 20 minutos para uma revisão que exige 45. Como responder?",
-            "required": true,
-            "options": [
-              {
-                "id": "ajustar",
-                "label": "Explicar a diferença de tempo e combinar redução de escopo ou nova entrega.",
-                "feedback": "Ajustar um limite concreto permite decidir com base na capacidade disponível."
-              },
-              {
-                "id": "acelerar",
-                "label": "Aceitar o prazo e tentar revisar mais rápido do que o habitual.",
-                "feedback": "Acelerar pode parecer uma saída, mas não assegura a conferência necessária. Vale explicitar o risco antes de aceitar."
-              },
-              {
-                "id": "transferir",
-                "label": "Pedir que outra pessoa revise tudo, presumindo que ela está disponível.",
-                "feedback": "Pedir apoio pode ajudar; confirmar disponibilidade e escopo evita apenas transferir a pressão."
-              }
-            ]
-          },
-          {
-            "id": "aplicar",
+            "id": "mensagem",
             "type": "guided_exercise",
-            "prompt": "Escreva uma frase para comunicar o limite de tempo e uma proposta de próximo passo.",
+            "prompt": "Escreva uma mensagem para esclarecer a crítica ou solicitar uma conversa reservada. Indique o que precisa compreender e proponha um próximo passo.",
             "required": true,
-            "feedback": "A mensagem pode conter fato, impacto e proposta, sem precisar atribuir culpa."
+            "feedback": "Exemplo: “Quero compreender qual parte da entrega precisa mudar. Podemos conversar após a reunião para alinhar os critérios e os ajustes?” É possível pedir respeito e clareza sem responder no mesmo tom.",
+            "requires": [
+              {
+                "step_id": "ordenar"
+              }
+            ]
           }
         ],
-        "final_reflection": "Qual estratégia você consegue aplicar sem depender de controlar a reação dos outros?"
+        "final_reflection": "Qual estratégia pode ajudá-lo a responder de maneira mais ponderada em situações de pressão?"
       }
     },
     {
       "code": "gestao_estresse_o_que_voce_pode_mudar",
-      "version": 1,
-      "title": "O que você pode mudar?",
+      "version": 2,
+      "title": "O que está sob seu controle?",
       "competency": "gestao_estresse",
       "level": 3,
       "activity_type": "classification",
-      "description": "Separar elementos controláveis, parcialmente controláveis e fora de controle.",
+      "description": "Distinguir controle e influência para direcionar esforços e comunicar mudanças necessárias.",
       "difficulty": "Intermediário",
       "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Seu grupo apresenta um trabalho amanhã. Um colega ainda não enviou uma parte, o local pode ter internet instável e você dispõe de uma hora para se preparar.",
+        "introduction": "Um projeto está atrasado por mudanças de requisitos, falhas externas e excesso de trabalho. Considere um profissional que pode organizar suas tarefas e comunicar impedimentos, mas precisa negociar prazos e recursos com a gestão.",
         "completion_mode": "required_steps",
         "steps": [
           {
-            "id": "controle",
+            "id": "classificar",
             "type": "classification",
-            "prompt": "Classifique cada elemento: controle direto (você decide), influência compartilhada (depende de acordo) ou fora do seu controle direto.",
+            "prompt": "Classifique os fatores considerando a autonomia descrita no cenário. A classificação pode variar conforme o contexto profissional.",
             "required": true,
             "options": [
               {
@@ -783,164 +896,187 @@
                 "label": "Controle direto"
               },
               {
-                "id": "compartilhado",
-                "label": "Influência compartilhada"
+                "id": "influencia",
+                "label": "Possibilidade de influência"
               },
               {
                 "id": "externo",
                 "label": "Fora do controle direto"
               }
             ],
-            "feedback": "Referência para comparar: salvar uma cópia offline e revisar sua fala dependem de você; combinar uma entrega com o colega depende de acordo; o clima e a reação do público não são decisões suas. Influenciar não é garantir o resultado.",
+            "feedback": "Referência neste contexto: organizar a lista e comunicar impedimentos estão sob controle direto; negociar prazo e solicitar recursos são formas de influenciar decisões que dependem de outras pessoas; a falha já ocorrida e a decisão final de fornecedor independente estão fora do controle direto. Você controla fazer a solicitação, mas não sua aprovação. Autonomia e contexto podem mudar essa classificação.",
             "items": [
               {
-                "id": "offline",
-                "label": "Salvar uma cópia offline do material disponível"
+                "id": "lista",
+                "label": "Organizar a própria lista de tarefas"
               },
               {
-                "id": "colega",
-                "label": "Combinar com o colega um horário de envio"
+                "id": "impedimentos",
+                "label": "Comunicar impedimentos"
               },
               {
-                "id": "fala",
-                "label": "Ensaiar sua parte da apresentação"
+                "id": "prazo",
+                "label": "Negociar um prazo com o gestor"
               },
               {
-                "id": "clima",
-                "label": "Impedir que chova amanhã"
+                "id": "recursos",
+                "label": "Solicitar recursos adicionais"
               },
               {
-                "id": "publico",
-                "label": "Garantir que todo o público goste da apresentação"
+                "id": "falha",
+                "label": "Uma falha externa já ocorrida"
+              },
+              {
+                "id": "fornecedor",
+                "label": "Uma decisão final de um fornecedor independente"
               }
             ]
           },
           {
-            "id": "agir",
+            "id": "estrategia",
             "type": "multiple_choice",
-            "prompt": "Qual uso da próxima meia hora responde melhor ao que você pode mudar?",
+            "prompt": "Qual estratégia combina ações para fatores controláveis, influenciáveis e externos?",
             "required": true,
             "options": [
               {
-                "id": "preparar",
-                "label": "Salvar a cópia offline e enviar ao colega um pedido com prazo e alternativa.",
-                "feedback": "Você combina uma ação direta com uma tentativa de acordo e prepara uma alternativa."
+                "id": "a",
+                "label": "Reorganizar sua lista, solicitar prioridades e recursos e adaptar o plano aos efeitos da falha externa.",
+                "feedback": "Relaciona ações diretas ao que você pode executar, negociação ao que exige outras decisões e adaptação ao que já ocorreu."
               },
               {
-                "id": "aguardar",
-                "label": "Aguardar a resposta do colega para então decidir qualquer preparação.",
-                "feedback": "A resposta ajuda, mas algumas ações independem dela e podem ser feitas enquanto você espera."
+                "id": "b",
+                "label": "Concentrar o tempo disponível em revisar o ocorrido com o fornecedor e manter as demais entregas como planejadas.",
+                "feedback": "Entender a falha pode orientar prevenção, mas insistir no passado sem ajustar capacidade e prazos mantém a sobrecarga atual."
               },
               {
-                "id": "antecipar",
-                "label": "Refazer sozinho toda a parte do colega imediatamente.",
-                "feedback": "Uma alternativa pode ser necessária; antes de investir toda a meia hora, vale confirmar o estado da entrega e o mínimo indispensável."
+                "id": "c",
+                "label": "Reduzir sozinho o escopo das entregas para caber na capacidade disponível e informar a equipe depois.",
+                "feedback": "Ajustar escopo pode ajudar, mas quando depende de acordos com outras pessoas é preciso negociar; decidir sozinho pode criar novos conflitos."
+              }
+            ],
+            "feedback": "Distribua esforço entre agir, influenciar e adaptar, reconhecendo quem pode autorizar cada mudança.",
+            "requires": [
+              {
+                "step_id": "classificar"
               }
             ]
           },
           {
             "id": "plano",
             "type": "guided_exercise",
-            "prompt": "Escolha um elemento de controle direto e um compartilhado. Escreva uma ação para cada um e uma alternativa se o acordo não acontecer.",
-            "required": true
+            "prompt": "Escreva um pequeno plano com uma ação sob seu controle, uma negociação para reduzir a sobrecarga e uma adaptação a um fator externo. Indique quais problemas exigem mudanças organizacionais.",
+            "required": true,
+            "feedback": "Referência: reorganizar tarefas de hoje; comunicar a falta de capacidade e negociar prazo ou recursos com o gestor; ajustar a sequência devido à falha do fornecedor. Não atribua a si a responsabilidade por resolver sozinho condições que dependem da organização.",
+            "requires": [
+              {
+                "step_id": "estrategia"
+              }
+            ]
           }
         ],
-        "final_reflection": "Onde vale agir diretamente e onde vale preparar uma alternativa?"
+        "final_reflection": "Em quais situações você concentra esforços sem conseguir influenciar o resultado?"
       }
     },
     {
       "code": "gestao_estresse_um_imprevisto_varias_decisoes",
-      "version": 1,
-      "title": "Um imprevisto, várias decisões",
+      "version": 2,
+      "title": "Uma jornada sob pressão",
       "competency": "gestao_estresse",
       "level": 4,
       "activity_type": "branching_scenario",
-      "description": "Praticar resposta adaptativa diante de pressão e mudança inesperada.",
+      "description": "Reconhecer limites de capacidade e negociar prioridades, recursos e condições de trabalho.",
       "difficulty": "Avançado",
       "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Faltam 40 minutos para uma apresentação em grupo e a conexão do local cai. Há uma cópia parcial dos slides no computador. O objetivo é explicar três conclusões; detalhes adicionais podem ser enviados depois.",
+        "introduction": "Dois colegas faltaram, três demandas urgentes chegaram e o gestor solicita outra entrega.",
         "completion_mode": "required_steps",
         "steps": [
           {
             "id": "contexto",
             "type": "guided_exercise",
-            "prompt": "Liste o objetivo essencial, os recursos disponíveis e uma informação que ainda falta confirmar.",
-            "required": true
+            "prompt": "Identifique quais informações precisa reunir sobre urgência, prazos e capacidade antes de assumir as quatro entregas.",
+            "required": true,
+            "feedback": "Confirme impacto e prazo de cada demanda, tempo disponível e apoio possível. O rótulo “urgente” não informa sozinho a prioridade nem torna todas as entregas viáveis."
           },
           {
             "id": "decisao",
             "type": "branching_scenario",
-            "prompt": "Qual ação você escolhe para os próximos dez minutos?",
+            "prompt": "Como você decide agir inicialmente? Escolha uma alternativa e acompanhe sua consequência.",
             "required": true,
             "options": [
               {
-                "id": "offline",
-                "label": "Organizar uma versão offline com as três conclusões e avisar o grupo.",
-                "feedback": "Preparar uma alternativa reduz a dependência da conexão sem esconder a limitação do material."
+                "id": "a",
+                "label": "Aceitar todas as demandas e tentar concluir o máximo possível.",
+                "feedback": "Demonstra disposição, mas prometer todo o volume sem revisar capacidade aumenta o risco de falhas e atrasos."
               },
               {
-                "id": "suporte",
-                "label": "Pedir uma previsão ao suporte e combinar um limite de espera antes de usar a versão offline.",
-                "feedback": "Consultar a previsão pode ajudar, desde que o tempo de espera não consuma a preparação da alternativa."
+                "id": "b",
+                "label": "Priorizar sozinho as demandas que considera mais importantes.",
+                "feedback": "Organiza sua ação rapidamente, mas seus critérios podem divergir das prioridades de quem depende das entregas."
               },
               {
-                "id": "redistribuir",
-                "label": "Combinar uma apresentação oral e repartir as três conclusões entre integrantes.",
-                "feedback": "Redefinir o formato pode preservar o objetivo quando responsabilidades e sequência ficam claras."
+                "id": "c",
+                "label": "Apresentar sua capacidade disponível e negociar prioridades e apoio.",
+                "feedback": "Permite que a decisão considere limites reais e impacto coletivo. A negociação precisa ser revista se a redistribuição ainda for insuficiente."
+              }
+            ],
+            "feedback": "A escolha define a próxima situação. Observe o impacto e adapte sua ação diante das novas informações.",
+            "requires": [
+              {
+                "step_id": "contexto"
               }
             ]
           },
           {
-            "id": "consequencia_offline",
+            "id": "consequencia_a",
             "type": "guided_exercise",
-            "prompt": "A cópia offline não contém um gráfico citado no roteiro. Escreva como explicar a conclusão sem inventar números e quando enviar a referência completa.",
+            "prompt": "A carga de trabalho aumenta e um erro é identificado em uma entrega. Formule uma ação para corrigir o problema e comunicar os riscos restantes.",
             "required": true,
-            "feedback": "Comunicar o limite da informação evita substituir um dado ausente por uma estimativa sem base.",
+            "feedback": "Contenha o impacto do erro, informe o que precisa ser corrigido e explicite quais entregas ainda estão em risco. Peça definição de prioridades ou apoio; corrigir em silêncio mantendo todas as promessas pode repetir a falha.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "offline"
+                "option_id": "a"
               }
             ]
           },
           {
-            "id": "consequencia_suporte",
+            "id": "consequencia_b",
             "type": "guided_exercise",
-            "prompt": "O suporte não consegue prever a volta da conexão. Defina quando encerrar a espera e o primeiro passo da alternativa.",
+            "prompt": "Uma tarefa considerada prioritária pelo gestor fica sem atendimento. Proponha uma estratégia para alinhar prioridades e reduzir novos conflitos.",
             "required": true,
-            "feedback": "Um limite de espera ajuda a transformar incerteza em uma decisão executável.",
+            "feedback": "Apresente os critérios que utilizou e confirme impacto e ordem das demandas com o gestor. Combine também quando comunicar uma nova incompatibilidade, evitando depender apenas de prioridades presumidas.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "suporte"
+                "option_id": "b"
               }
             ]
           },
           {
-            "id": "consequencia_redistribuir",
+            "id": "consequencia_c",
             "type": "guided_exercise",
-            "prompt": "Uma integrante diz não estar segura para apresentar sua parte sem slides. Proponha uma divisão que considere essa limitação e o tempo disponível.",
+            "prompt": "O gestor redistribui parte do trabalho, mas uma entrega continua acima da capacidade disponível. Escreva como negociar recursos, prazo ou redução de escopo.",
             "required": true,
-            "feedback": "Redistribuir responsabilidades com acordo pode preservar o resultado sem tratar a dificuldade como falha pessoal.",
+            "feedback": "Mostre a capacidade restante e a necessidade da entrega. Ofereça opções concretas: apoio adicional, uma parte essencial no prazo ou nova data negociada, explicando os impactos de cada alternativa.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "redistribuir"
+                "option_id": "c"
               }
             ]
           },
           {
             "id": "fechamento",
             "type": "guided_exercise",
-            "prompt": "A apresentação será antecipada em cinco minutos. Registre o plano mínimo, quem fará cada parte e a mensagem que o grupo dará ao público sobre os materiais.",
+            "prompt": "Elabore um plano contendo prioridades, limites de capacidade, recursos necessários e como comunicará o andamento e novos riscos.",
             "required": true,
-            "feedback": "Reveja se sua decisão explicita a próxima ação, quem precisa ser informado e quando o combinado será revisto.",
+            "feedback": "Gerenciar estresse não significa suportar qualquer volume de trabalho. Envolve reconhecer limites e comunicar condições inadequadas. Confira se seu plano indica o que cabe, o que precisa ser negociado e quem deve decidir ou apoiar.",
             "requires": [
               {
                 "step_id": "decisao"
@@ -948,885 +1084,338 @@
             ]
           }
         ],
-        "final_reflection": "Qual decisão reduziu a incerteza de forma concreta?"
+        "final_reflection": "Quando pedir ajuda ou renegociar uma demanda pode ser a decisão mais responsável?"
       }
     },
     {
       "code": "comunicacao_quem_entendeu_o_que",
-      "version": 1,
-      "title": "Quem entendeu o quê?",
+      "version": 2,
+      "title": "Elimine a ambiguidade",
       "competency": "comunicacao",
       "level": 1,
       "activity_type": "classification",
-      "description": "Identificar diferenças entre a intenção da mensagem e a interpretação recebida.",
+      "description": "Reconhecer ambiguidades e escrever solicitações com contexto, ação e prazo.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Ana escreve: “Pode me mandar a versão final mais tarde?”. Ela queria o arquivo revisado até 15h. Bruno entendeu que poderia enviar o rascunho no fim do dia. Leia somente o que foi explicitado e o que cada pessoa supôs.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "distinguir",
-            "type": "classification",
-            "prompt": "Classifique as afirmações conforme a mensagem e as informações do cenário.",
-            "required": true,
-            "options": [
-              {
-                "id": "explicito",
-                "label": "Está explícito na mensagem"
-              },
-              {
-                "id": "intencao",
-                "label": "É intenção de Ana não explicitada"
-              },
-              {
-                "id": "interpretacao",
-                "label": "É interpretação de Bruno"
-              }
-            ],
-            "feedback": "A mensagem pede o envio de uma versão final, mas não fixa 15h nem define revisão. O prazo de 15h e o critério de revisão eram intenções de Ana; enviar o rascunho no fim do dia foi a interpretação de Bruno.",
-            "items": [
-              {
-                "id": "enviar",
-                "label": "Ana solicita que um arquivo seja enviado"
-              },
-              {
-                "id": "quinze",
-                "label": "O arquivo deve chegar até 15h"
-              },
-              {
-                "id": "revisado",
-                "label": "Todos os comentários precisam estar revisados"
-              },
-              {
-                "id": "rascunho",
-                "label": "Um rascunho pode ser enviado no fim do dia"
-              }
-            ]
-          },
-          {
-            "id": "perguntar",
-            "type": "guided_exercise",
-            "prompt": "Escreva uma pergunta que Bruno poderia fazer para confirmar prazo e o significado de versão final.",
-            "required": true,
-            "feedback": "Perguntar por um prazo e um critério específico reduz a ambiguidade de expressões como “mais tarde” e “final”."
-          },
-          {
-            "id": "reformular",
-            "type": "guided_exercise",
-            "prompt": "Reescreva a mensagem de Ana com entrega, horário e critério de conclusão. Use no máximo três frases.",
-            "required": true
-          }
-        ],
-        "final_reflection": "Que expressão vaga aparece com frequência nas suas mensagens?"
-      }
-    },
-    {
-      "code": "comunicacao_reescreva_a_mensagem",
-      "version": 1,
-      "title": "Reescreva a mensagem",
-      "competency": "comunicacao",
-      "level": 2,
-      "activity_type": "guided_exercise",
-      "description": "Transformar uma mensagem ambígua em uma comunicação clara e objetiva.",
-      "difficulty": "Em desenvolvimento",
-      "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Você precisa pedir a uma colega que revise dois parágrafos de um relatório até quarta às 14h. O pedido inicial foi: “Dá uma olhada nisso quando puder, precisamos fechar logo”. A colega ainda não confirmou disponibilidade.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "lacunas",
-            "type": "guided_exercise",
-            "prompt": "Identifique três informações ausentes ou vagas na mensagem: o que revisar, para quando e qual tipo de retorno é esperado.",
-            "required": true,
-            "feedback": "Definir a ação solicitada é mais útil do que apenas reforçar que o assunto é urgente."
-          },
-          {
-            "id": "reescrever",
-            "type": "guided_exercise",
-            "prompt": "Escreva uma nova mensagem pedindo revisão de clareza dos dois parágrafos até quarta às 14h, indicando onde comentar e perguntando se o prazo é viável.",
-            "required": true,
-            "feedback": "Uma mensagem clara reúne contexto mínimo, pedido observável, prazo e espaço para confirmar disponibilidade. Seu texto não recebe avaliação automática de certo ou errado."
-          },
-          {
-            "id": "confirmar",
-            "type": "guided_exercise",
-            "prompt": "A colega responde “vou tentar”. Escreva uma resposta curta para esclarecer o que ela consegue assumir e combinar uma alternativa.",
-            "required": true,
-            "feedback": "Uma resposta cordial ainda pode deixar o compromisso indefinido. Confirmar a capacidade evita tratar uma possibilidade como garantia."
-          }
-        ],
-        "final_reflection": "Sua mensagem permite que a outra pessoa saiba exatamente o que fazer?"
-      }
-    },
-    {
-      "code": "comunicacao_falar_ouvir_e_confirmar",
-      "version": 1,
-      "title": "Falar, ouvir e confirmar",
-      "competency": "comunicacao",
-      "level": 3,
-      "activity_type": "ordering",
-      "description": "Praticar uma sequência de comunicação com expressão, escuta e confirmação de entendimento.",
-      "difficulty": "Intermediário",
-      "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Você e um colega entenderam de formas diferentes quem enviaria um arquivo ao cliente. O prazo é hoje. O objetivo da conversa é esclarecer o ocorrido e combinar a próxima ação.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "sequencia",
-            "type": "ordering",
-            "prompt": "Organize as ações para conduzir a conversa do esclarecimento ao acordo.",
-            "required": true,
-            "options": [
-              {
-                "id": "confirmar",
-                "label": "Confirmar responsável, canal e horário de envio"
-              },
-              {
-                "id": "ouvir",
-                "label": "Perguntar como o colega entendeu o combinado e escutar"
-              },
-              {
-                "id": "descrever",
-                "label": "Descrever o que você havia entendido, sem atribuir intenção"
-              },
-              {
-                "id": "resumir",
-                "label": "Resumir o que ouviu e verificar se compreendeu"
-              }
-            ],
-            "feedback": "Uma sequência possível é descrever seu entendimento → ouvir o colega → resumir e conferir → confirmar o próximo combinado. Confirmar antes de escutar pode apenas repetir a ambiguidade."
-          },
-          {
-            "id": "escuta",
-            "type": "guided_exercise",
-            "prompt": "O colega diz: “Entendi que eu revisaria e você enviaria, mas não avisei que terminei”. Escreva uma paráfrase e uma pergunta de confirmação.",
-            "required": true,
-            "feedback": "Parafrasear é conferir entendimento, não reproduzir palavra por palavra nem presumir concordância."
-          },
-          {
-            "id": "acordo",
-            "type": "guided_exercise",
-            "prompt": "Escreva o fechamento da conversa com responsável pelo envio, horário e como ambos saberão que a ação foi concluída.",
-            "required": true
-          }
-        ],
-        "final_reflection": "O que mudou ao conferir o entendimento antes de fechar o acordo?"
-      }
-    },
-    {
-      "code": "comunicacao_mesma_mensagem_publicos_diferentes",
-      "version": 1,
-      "title": "Mesma mensagem, públicos diferentes",
-      "competency": "comunicacao",
-      "level": 4,
-      "activity_type": "branching_scenario",
-      "description": "Adaptar linguagem, nível de detalhe e abordagem conforme o interlocutor.",
-      "difficulty": "Avançado",
-      "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Uma entrega será adiada em dois dias porque a conferência encontrou inconsistências. Você precisa informar três públicos: equipe técnica, pessoa que coordena os prazos e cliente que aguarda o resultado. O fato e o novo prazo precisam ser consistentes em todas as mensagens.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "contexto",
-            "type": "guided_exercise",
-            "prompt": "Escreva os três elementos que devem permanecer iguais em qualquer mensagem: fato, impacto e próximo passo.",
-            "required": true
-          },
-          {
-            "id": "decisao",
-            "type": "branching_scenario",
-            "prompt": "Por qual público você começará a preparar a mensagem?",
-            "required": true,
-            "options": [
-              {
-                "id": "tecnico",
-                "label": "Equipe técnica: detalhar a inconsistência e o que precisa ser conferido.",
-                "feedback": "Detalhes operacionais ajudam quem executará a correção; conecte-os ao impacto e ao prazo."
-              },
-              {
-                "id": "coordenacao",
-                "label": "Coordenação: resumir impacto, novo prazo e decisão necessária.",
-                "feedback": "Um resumo orientado à decisão permite reorganizar dependências sem exigir todos os detalhes técnicos."
-              },
-              {
-                "id": "cliente",
-                "label": "Cliente: explicar a consequência prática, o novo prazo e quando receberá atualização.",
-                "feedback": "Linguagem acessível facilita o entendimento, desde que a simplificação não esconda a mudança relevante."
-              }
-            ]
-          },
-          {
-            "id": "consequencia_tecnico",
-            "type": "guided_exercise",
-            "prompt": "A equipe pergunta qual verificação fazer primeiro. Redija uma mensagem com a ação técnica prioritária, o responsável a confirmar e o prazo de retorno.",
-            "required": true,
-            "feedback": "A precisão técnica serve à ação; não é necessário repetir detalhes que o grupo já conhece.",
-            "requires": [
-              {
-                "step_id": "decisao",
-                "option_id": "tecnico"
-              }
-            ]
-          },
-          {
-            "id": "consequencia_coordenacao",
-            "type": "guided_exercise",
-            "prompt": "A coordenação pergunta se outra entrega será afetada. Redija uma resposta distinguindo o impacto confirmado do que ainda precisa verificar.",
-            "required": true,
-            "feedback": "Separar fatos e incertezas permite decidir sem apresentar uma hipótese como certeza.",
-            "requires": [
-              {
-                "step_id": "decisao",
-                "option_id": "coordenacao"
-              }
-            ]
-          },
-          {
-            "id": "consequencia_cliente",
-            "type": "guided_exercise",
-            "prompt": "O cliente pergunta se precisa remarcar uma reunião. Redija uma resposta com impacto prático e alternativa de atualização parcial.",
-            "required": true,
-            "feedback": "Adaptar a linguagem inclui responder à decisão que o interlocutor precisa tomar.",
-            "requires": [
-              {
-                "step_id": "decisao",
-                "option_id": "cliente"
-              }
-            ]
-          },
-          {
-            "id": "fechamento",
-            "type": "guided_exercise",
-            "prompt": "Agora escreva uma mensagem para outro dos três públicos. Mantenha os fatos e o prazo, mas mude o detalhe e o pedido conforme a necessidade de quem recebe.",
-            "required": true,
-            "feedback": "Reveja se sua decisão explicita a próxima ação, quem precisa ser informado e quando o combinado será revisto.",
-            "requires": [
-              {
-                "step_id": "decisao"
-              }
-            ]
-          }
-        ],
-        "final_reflection": "Você mudou a linguagem mantendo a mesma informação essencial?"
-      }
-    },
-    {
-      "code": "motivacao_o_que_me_move",
-      "version": 1,
-      "title": "O que me move?",
-      "competency": "motivacao",
-      "level": 1,
-      "activity_type": "guided_exercise",
-      "description": "Identificar motivos e valores relacionados a um objetivo pessoal ou profissional.",
-      "difficulty": "Inicial",
-      "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Escolha um objetivo pequeno, como concluir uma leitura ou preparar uma apresentação. Se preferir, use o exemplo de estudar um assunto para conseguir explicá-lo a um colega.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "objetivo",
-            "type": "guided_exercise",
-            "prompt": "Descreva o que você gostaria de conseguir e uma situação concreta em que isso seria útil.",
-            "required": true,
-            "feedback": "Um objetivo ganha contexto quando você sabe onde pretende usar o que está fazendo."
-          },
-          {
-            "id": "motivo",
-            "type": "guided_exercise",
-            "prompt": "Registre dois motivos para esse objetivo. Qual deles faz sentido para você mesmo sem reconhecimento de outras pessoas?",
-            "required": true,
-            "feedback": "Motivos podem ser diferentes e coexistir. Esta reflexão não classifica seus motivos como certos ou errados."
-          },
-          {
-            "id": "primeira_acao",
-            "type": "guided_exercise",
-            "prompt": "Escolha uma ação de dez minutos que conecte o objetivo ao motivo mais relevante. Diga quando pretende começar.",
-            "required": true,
-            "feedback": "Uma ação pequena permite experimentar avanço sem depender de entusiasmo constante."
-          }
-        ],
-        "final_reflection": "Qual motivo você quer lembrar quando a tarefa parecer pouco interessante?"
-      }
-    },
-    {
-      "code": "motivacao_transforme_o_objetivo_em_metas",
-      "version": 1,
-      "title": "Transforme o objetivo em metas",
-      "competency": "motivacao",
-      "level": 2,
-      "activity_type": "planning",
-      "description": "Converter um objetivo amplo em metas menores e executáveis.",
-      "difficulty": "Em desenvolvimento",
-      "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "O objetivo é preparar uma apresentação de cinco minutos até sexta. Você terá 20 minutos por dia de terça a quinta. Precisa selecionar três ideias, montar um roteiro e ensaiar.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "meta",
-            "type": "guided_exercise",
-            "prompt": "Reescreva o objetivo com um resultado observável e um critério de conclusão. Exemplo de critério: explicar as três ideias em até cinco minutos.",
-            "required": true
-          },
-          {
-            "id": "metas",
-            "type": "planning",
-            "prompt": "Distribua as três metas nos blocos disponíveis, respeitando a dependência entre elas.",
-            "required": true,
-            "options": [
-              {
-                "id": "terca",
-                "label": "Terça: 20 minutos"
-              },
-              {
-                "id": "quarta",
-                "label": "Quarta: 20 minutos"
-              },
-              {
-                "id": "quinta",
-                "label": "Quinta: 20 minutos"
-              }
-            ],
-            "feedback": "Uma sequência viável é selecionar as ideias na terça, montar o roteiro na quarta e ensaiar na quinta. Compare seu plano com a necessidade de ter um roteiro antes de ensaiar.",
-            "items": [
-              {
-                "id": "ideias",
-                "label": "Selecionar três ideias e um exemplo"
-              },
-              {
-                "id": "roteiro",
-                "label": "Escrever um roteiro curto com início, meio e fim"
-              },
-              {
-                "id": "ensaio",
-                "label": "Ensaiar e conferir a duração de cinco minutos"
-              }
-            ]
-          },
-          {
-            "id": "acompanhar",
-            "type": "guided_exercise",
-            "prompt": "Defina como marcará cada meta concluída e uma versão menor da ação se um dos blocos cair para dez minutos.",
-            "required": true,
-            "feedback": "Acompanhar uma entrega pequena mostra o avanço; uma alternativa menor ajuda a retomar sem abandonar todo o objetivo."
-          }
-        ],
-        "final_reflection": "Qual meta ficou pequena o suficiente para você saber como começar?"
-      }
-    },
-    {
-      "code": "motivacao_quando_a_motivacao_diminui",
-      "version": 1,
-      "title": "Quando a motivação diminui",
-      "competency": "motivacao",
-      "level": 3,
-      "activity_type": "multiple_choice",
-      "description": "Escolher estratégias para continuar uma tarefa quando o entusiasmo inicial diminui.",
-      "difficulty": "Intermediário",
-      "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Você iniciou um curso curto para aplicar uma ferramenta no trabalho. Depois de duas semanas, as aulas ficaram repetitivas e você deixou de reservar o tempo de prática. Ainda precisa da ferramenta para um projeto do mês seguinte.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "retomar",
-            "type": "multiple_choice",
-            "prompt": "Qual estratégia conecta melhor a retomada ao objetivo atual?",
-            "required": true,
-            "options": [
-              {
-                "id": "aplicar",
-                "label": "Escolher uma pequena tarefa do projeto e usar uma aula para resolvê-la em 20 minutos.",
-                "feedback": "Aplicar o conteúdo a uma necessidade concreta torna o avanço observável e reduz a barreira de retomar."
-              },
-              {
-                "id": "maratona",
-                "label": "Reservar várias horas no fim de semana para recuperar todo o atraso.",
-                "feedback": "Um bloco longo pode funcionar, mas depende de disponibilidade e energia. Uma ação menor oferece um ponto de retomada mais previsível."
-              },
-              {
-                "id": "aguardar",
-                "label": "Esperar uma aula mais interessante antes de reorganizar a prática.",
-                "feedback": "Interesse pode variar; ligar a prática a uma necessidade atual evita depender apenas da próxima aula."
-              }
-            ]
-          },
-          {
-            "id": "obstaculo",
-            "type": "multiple_choice",
-            "prompt": "Você tentou a tarefa prática, mas travou em uma etapa. Como continuar?",
-            "required": true,
-            "options": [
-              {
-                "id": "delimitar",
-                "label": "Registrar a dúvida específica, consultar um exemplo e testar novamente uma parte pequena.",
-                "feedback": "Delimitar a dificuldade transforma um bloqueio geral em uma pergunta que pode ser respondida."
-              },
-              {
-                "id": "trocar",
-                "label": "Trocar de curso imediatamente para buscar uma explicação diferente.",
-                "feedback": "Outra fonte pode ajudar, mas identificar primeiro o ponto de dúvida facilita saber o que procurar."
-              },
-              {
-                "id": "repetir",
-                "label": "Rever todas as aulas desde o início antes de tentar de novo.",
-                "feedback": "Revisar pode ser útil; uma dúvida localizada nem sempre exige repetir todo o percurso."
-              }
-            ]
-          },
-          {
-            "id": "plano_retomada",
-            "type": "guided_exercise",
-            "prompt": "Escreva um plano de retomada com ação de até 20 minutos, horário e critério visível de avanço.",
-            "required": true
-          }
-        ],
-        "final_reflection": "Como perceber avanço mesmo quando o entusiasmo não acompanha?"
-      }
-    },
-    {
-      "code": "motivacao_do_plano_a_persistencia",
-      "version": 1,
-      "title": "Do plano à persistência",
-      "competency": "motivacao",
-      "level": 4,
-      "activity_type": "branching_scenario",
-      "description": "Tomar decisões diante de obstáculos sucessivos sem perder o objetivo principal.",
-      "difficulty": "Avançado",
-      "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Você quer concluir um pequeno portfólio em quatro semanas. Na primeira, separou exemplos. Na segunda, seu horário mudou e você perdeu dois blocos de trabalho. O objetivo ainda é importante, mas o plano original não cabe mais.",
-        "completion_mode": "required_steps",
-        "steps": [
-          {
-            "id": "contexto",
-            "type": "guided_exercise",
-            "prompt": "Defina a entrega mínima do portfólio que ainda representaria seu objetivo e o tempo real disponível nesta semana.",
-            "required": true
-          },
-          {
-            "id": "decisao",
-            "type": "branching_scenario",
-            "prompt": "Como você ajusta o plano?",
-            "required": true,
-            "options": [
-              {
-                "id": "reduzir",
-                "label": "Finalizar dois exemplos bem descritos antes de ampliar a quantidade.",
-                "feedback": "Reduzir o escopo pode tornar a entrega viável, desde que os exemplos ainda representem o objetivo."
-              },
-              {
-                "id": "redistribuir",
-                "label": "Trocar os blocos longos por três blocos curtos em horários confirmados.",
-                "feedback": "Mudar a distribuição pode ajudar quando cada bloco possui uma tarefa que cabe no tempo disponível."
-              },
-              {
-                "id": "apoio",
-                "label": "Combinar com uma pessoa uma revisão de uma primeira versão curta.",
-                "feedback": "Uma revisão pode apoiar o avanço se houver uma versão para mostrar e um acordo de disponibilidade."
-              }
-            ]
-          },
-          {
-            "id": "consequencia_reduzir",
-            "type": "guided_exercise",
-            "prompt": "Na terceira semana, você percebe que um exemplo precisa de dados que não possui. Defina outro exemplo viável ou uma parte que pode ser descrita sem inventar informação.",
-            "required": true,
-            "feedback": "Persistir pode envolver mudar o caminho preservando a honestidade e a utilidade da entrega.",
-            "requires": [
-              {
-                "step_id": "decisao",
-                "option_id": "reduzir"
-              }
-            ]
-          },
-          {
-            "id": "consequencia_redistribuir",
-            "type": "guided_exercise",
-            "prompt": "Um dos três blocos curtos também foi perdido. Escolha qual pequena entrega preservar nos dois restantes e o que ficará para depois.",
-            "required": true,
-            "feedback": "Um plano ajustável distingue a ação essencial da quantidade ideal de trabalho.",
-            "requires": [
-              {
-                "step_id": "decisao",
-                "option_id": "redistribuir"
-              }
-            ]
-          },
-          {
-            "id": "consequencia_apoio",
-            "type": "guided_exercise",
-            "prompt": "A pessoa só poderá revisar na semana seguinte. Escreva o que você pode conferir sozinho e que pergunta objetiva deixará para a revisão.",
-            "required": true,
-            "feedback": "O apoio externo não precisa paralisar as ações que estão ao seu alcance.",
-            "requires": [
-              {
-                "step_id": "decisao",
-                "option_id": "apoio"
-              }
-            ]
-          },
-          {
-            "id": "fechamento",
-            "type": "guided_exercise",
-            "prompt": "Chegou a quarta semana. Registre a versão que você consegue entregar, como avaliará o que já avançou e qual será o próximo passo após essa entrega.",
-            "required": true,
-            "feedback": "Reveja se sua decisão explicita a próxima ação, quem precisa ser informado e quando o combinado será revisto.",
-            "requires": [
-              {
-                "step_id": "decisao"
-              }
-            ]
-          }
-        ],
-        "final_reflection": "Que ajuste protegeu seu objetivo sem exigir que o plano original fosse cumprido exatamente?"
-      }
-    },
-    {
-      "code": "assertividade_passivo_agressivo_ou_assertivo",
-      "version": 1,
-      "title": "Passivo, agressivo ou assertivo?",
-      "competency": "assertividade",
-      "level": 1,
-      "activity_type": "classification",
-      "description": "Reconhecer diferenças entre respostas passivas, agressivas e assertivas.",
-      "difficulty": "Inicial",
-      "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
-      "is_active": true,
-      "weight": "1.0000",
-      "content": {
-        "schema_version": 1,
-        "status": "ready",
-        "introduction": "Uma colega pede que você assuma uma tarefa extra para hoje. Você já tem uma entrega combinada para o mesmo horário. Classifique o comportamento expresso nas falas, sem rotular a pessoa.",
+        "introduction": "Uma equipe troca mensagens sobre documentos e reuniões. Algumas deixam informações essenciais implícitas.",
         "completion_mode": "required_steps",
         "steps": [
           {
             "id": "classificar",
             "type": "classification",
-            "prompt": "Associe cada fala ao estilo predominante: passivo (omite o próprio limite), agressivo (desqualifica o outro) ou assertivo (explicita o limite com respeito).",
+            "prompt": "Classifique as mensagens considerando se oferecem informação suficiente para compreender a ação esperada.",
             "required": true,
             "options": [
               {
-                "id": "passivo",
-                "label": "Passivo"
+                "id": "clara",
+                "label": "Mensagem clara"
               },
               {
-                "id": "agressivo",
-                "label": "Agressivo"
-              },
-              {
-                "id": "assertivo",
-                "label": "Assertivo"
+                "id": "ambigua",
+                "label": "Mensagem ambígua ou incompleta"
               }
             ],
-            "feedback": "Referência: aceitar apesar de não ter tempo omite seu limite; chamar a colega de desorganizada desqualifica a pessoa; explicar a entrega em curso e oferecer outro horário expressa um limite sem ataque. Compare com sua classificação.",
+            "feedback": "Referência: a solicitação do relatório e a confirmação da reunião explicitam ação e prazo; as demais dependem de suposições sobre documento, urgência, problema ou alterações. Mesmo mensagens claras podem exigir contexto compartilhado: confirme qual relatório ou reunião se houver mais de um.",
             "items": [
               {
-                "id": "aceitar",
-                "label": "“Tudo bem, eu assumo.” Você sabe que não terá tempo e não comunica isso."
+                "id": "documento",
+                "label": "Preciso daquele documento logo."
               },
               {
-                "id": "atacar",
-                "label": "“Você é desorganizada e sempre deixa trabalho para mim.”"
+                "id": "relatorio",
+                "label": "Envie a versão revisada do relatório em PDF até as 15h."
               },
               {
-                "id": "limite",
-                "label": "“Hoje não consigo assumir sem atrasar minha entrega. Posso ajudar amanhã às 10h.”"
+                "id": "problema",
+                "label": "Resolva esse problema para mim."
+              },
+              {
+                "id": "reuniao",
+                "label": "Confirme até amanhã se você poderá participar da reunião de sexta-feira, às 10h."
+              },
+              {
+                "id": "alteracoes",
+                "label": "Faça as alterações que conversamos."
               }
             ]
           },
           {
-            "id": "observar",
+            "id": "lacunas",
             "type": "guided_exercise",
-            "prompt": "Quais palavras da terceira fala tornam o limite claro e preservam o respeito? Cite dois elementos.",
+            "prompt": "Identifique as informações ausentes nas três mensagens ambíguas. Indique o que você perguntaria antes de executar cada pedido.",
             "required": true,
-            "feedback": "Assertividade não exige concordar com o pedido: exige comunicar sua posição de forma compreensível e respeitosa."
+            "feedback": "“Daquele documento logo”: qual arquivo e até quando? “Esse problema”: qual situação, resultado e prazo? “As alterações”: quais mudanças e em qual versão? Explicitar essas lacunas evita retrabalho.",
+            "requires": [
+              {
+                "step_id": "classificar"
+              }
+            ]
           },
           {
             "id": "reescrever",
             "type": "guided_exercise",
-            "prompt": "Reescreva a primeira fala para expressar seu limite e uma alternativa que você realmente poderia cumprir.",
-            "required": true
+            "prompt": "Escolha uma mensagem ambígua e reescreva incluindo contexto, ação esperada e prazo. Você pode criar detalhes hipotéticos.",
+            "required": true,
+            "feedback": "Exemplo: “Para a reunião de planejamento, envie a planilha de custos de março, revisada, até amanhã às 12h.” Uma mensagem clara reduz suposições e facilita a execução; confira se a outra pessoa consegue identificar o resultado esperado.",
+            "requires": [
+              {
+                "step_id": "lacunas"
+              }
+            ]
           }
         ],
-        "final_reflection": "Sua resposta expressa o que você consegue assumir?"
+        "final_reflection": "Suas mensagens costumam deixar claro o resultado esperado?"
       }
     },
     {
-      "code": "assertividade_monte_sua_resposta",
-      "version": 1,
-      "title": "Monte sua resposta",
-      "competency": "assertividade",
+      "code": "comunicacao_reescreva_a_mensagem",
+      "version": 2,
+      "title": "Aprenda a ouvir antes de responder",
+      "competency": "comunicacao",
       "level": 2,
-      "activity_type": "ordering",
-      "description": "Organizar os elementos básicos de uma resposta assertiva.",
+      "activity_type": "multiple_choice",
+      "description": "Praticar escuta ativa, perguntas abertas e confirmação de entendimento antes de sugerir soluções.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Uma pessoa costuma pedir alterações no relatório poucos minutos antes do envio. Você precisa de 30 minutos para conferir mudanças e quer combinar uma antecedência mínima.",
+        "introduction": "Um colega afirma que recebeu informações contraditórias e está tendo dificuldades para executar uma tarefa.",
         "completion_mode": "required_steps",
         "steps": [
           {
-            "id": "montar",
-            "type": "ordering",
-            "prompt": "Ordene os blocos para construir uma resposta com situação observável, impacto, limite/pedido e abertura para acordo.",
+            "id": "decidir",
+            "type": "multiple_choice",
+            "prompt": "Como você inicia a conversa?",
             "required": true,
             "options": [
               {
-                "id": "pedido",
-                "label": "Preciso receber alterações até 30 minutos antes do envio."
+                "id": "a",
+                "label": "Explicar imediatamente como você costuma executar aquela tarefa.",
+                "feedback": "Pode oferecer uma solução, mas sem identificar a origem da dificuldade."
               },
               {
-                "id": "fato",
-                "label": "Nas duas últimas entregas, recebi alterações cinco minutos antes do prazo."
+                "id": "b",
+                "label": "Assumir a tarefa para evitar atrasos.",
+                "feedback": "Pode resolver uma urgência, porém não necessariamente esclarece o problema nem permite que o colega compreenda as orientações."
               },
               {
-                "id": "acordo",
-                "label": "Podemos combinar esse horário ou rever o prazo de envio quando houver uma mudança maior?"
-              },
-              {
-                "id": "impacto",
-                "label": "Com esse intervalo, não consigo conferir os dados antes de enviar."
+                "id": "c",
+                "label": "Solicitar que o colega explique quais informações estão diferentes e como isso afeta sua execução.",
+                "feedback": "Favorece a escuta ativa e a compreensão da situação antes da busca por uma solução."
               }
             ],
-            "feedback": "Uma sequência possível é fato → impacto → pedido → acordo. Ela explica o limite com base no trabalho e convida a combinar uma solução, sem atribuir intenção à outra pessoa."
+            "feedback": "Ouvir primeiro ajuda a distinguir falta de informação, contradição nas orientações e dificuldade de execução."
           },
           {
-            "id": "adaptar",
+            "id": "perguntas",
             "type": "guided_exercise",
-            "prompt": "Escreva uma versão mais curta da resposta, mantendo o fato, o limite de 30 minutos e o pedido de acordo.",
-            "required": true
-          },
-          {
-            "id": "sustentar",
-            "type": "guided_exercise",
-            "prompt": "A pessoa responde “é só uma alteração rápida”. Escreva como manteria seu limite e esclareceria o tempo necessário para conferir.",
+            "prompt": "Elabore duas perguntas abertas para compreender a dificuldade e os pontos contraditórios, sem antecipar uma resposta.",
             "required": true,
-            "feedback": "Reconhecer a urgência não exige abandonar o limite. Você pode explicar o que é viável e pedir uma escolha entre alternativas."
+            "feedback": "Exemplos: “Quais orientações você recebeu e em que elas diferem?” e “Como essa diferença afeta a próxima etapa da tarefa?” Perguntas abertas convidam a explicar, em vez de apenas concordar com sua hipótese.",
+            "requires": [
+              {
+                "step_id": "decidir"
+              }
+            ]
+          },
+          {
+            "id": "confirmar",
+            "type": "guided_exercise",
+            "prompt": "Escreva uma mensagem resumindo o que você entendeu e peça ao colega que confirme ou corrija seu entendimento. Use detalhes hipotéticos se necessário.",
+            "required": true,
+            "feedback": "Exemplo: “Entendi que uma orientação pede o relatório completo e outra apenas o resumo, e isso impede definir o escopo. É isso ou falta algum ponto?” Resumir e pedir confirmação permite corrigir sua interpretação antes de propor uma solução.",
+            "requires": [
+              {
+                "step_id": "perguntas"
+              }
+            ]
           }
         ],
-        "final_reflection": "O limite que você expressou é específico o suficiente para orientar a próxima interação?"
+        "final_reflection": "Você costuma compreender o problema antes de sugerir soluções?"
       }
     },
     {
-      "code": "assertividade_dizer_o_que_penso_sem_ferir_o_outro",
-      "version": 1,
-      "title": "Dizer o que penso sem ferir o outro",
-      "competency": "assertividade",
+      "code": "comunicacao_falar_ouvir_e_confirmar",
+      "version": 2,
+      "title": "Feche o ciclo da comunicação",
+      "competency": "comunicacao",
       "level": 3,
-      "activity_type": "multiple_choice",
-      "description": "Escolher respostas claras, firmes e respeitosas diante de desacordo.",
+      "activity_type": "ordering",
+      "description": "Transferir responsabilidades e confirmar o entendimento para reduzir falhas e retrabalho.",
       "difficulty": "Intermediário",
       "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Em uma reunião, o grupo propõe entregar uma análise amanhã. Você percebe que falta uma verificação indispensável e estima dois dias de trabalho. Quer discordar sem desqualificar a proposta.",
+        "introduction": "Você precisa transferir uma tarefa importante para outro integrante da equipe: revisar o relatório de custos e devolver a versão final até quinta-feira, às 15h.",
         "completion_mode": "required_steps",
         "steps": [
           {
-            "id": "discordar",
-            "type": "multiple_choice",
-            "prompt": "Como você apresenta sua posição?",
+            "id": "ordenar",
+            "type": "ordering",
+            "prompt": "Organize as ações para transferir a tarefa e conferir se a mensagem foi compreendida.",
             "required": true,
             "options": [
               {
-                "id": "explicar",
-                "label": "“Vejo a importância do prazo. Falta verificar os dados, o que exige dois dias. Podemos reduzir o escopo ou rever a data?”",
-                "feedback": "Você reconhece o objetivo e apresenta fato, limite e alternativas para uma decisão compartilhada."
+                "id": "acao_3",
+                "label": "Verificar se as informações foram compreendidas corretamente"
               },
               {
-                "id": "perguntar",
-                "label": "“Será que não seria melhor esperar um pouco?”",
-                "feedback": "A pergunta abre espaço, mas deixa indefinidos o motivo, o tempo necessário e sua posição."
+                "id": "acao_4",
+                "label": "Corrigir divergências, caso existam"
               },
               {
-                "id": "comparar",
-                "label": "“Quem conhece essa análise sabe que amanhã é impossível.”",
-                "feedback": "A frase expressa discordância, mas pode desqualificar participantes. Explicar a verificação necessária torna o argumento mais útil."
+                "id": "acao_1",
+                "label": "Apresentar a tarefa, contexto e prazo"
+              },
+              {
+                "id": "acao_2",
+                "label": "Solicitar que o destinatário confirme o entendimento"
               }
-            ]
+            ],
+            "feedback": "Referência: apresente tarefa, contexto e prazo; peça confirmação; compare o entendimento com o combinado; corrija divergências. Transmitir uma informação não garante compreensão. Após uma correção, confirme novamente o acordo."
           },
           {
-            "id": "insistencia",
-            "type": "multiple_choice",
-            "prompt": "O grupo insiste no prazo e pergunta se você pode “dar um jeito”. Qual resposta mantém a clareza?",
-            "required": true,
-            "options": [
-              {
-                "id": "delimitar",
-                "label": "“Até amanhã consigo entregar a parte já conferida. Para a análise completa, preciso dos dois dias de verificação.”",
-                "feedback": "Você distingue uma entrega possível daquilo que não pode garantir."
-              },
-              {
-                "id": "ceder",
-                "label": "“Vou tentar entregar tudo, mas não prometo que estará certo.”",
-                "feedback": "A ressalva informa risco, mas pode deixar o grupo esperando uma entrega que você considera inviável."
-              },
-              {
-                "id": "encerrar",
-                "label": "“Já expliquei meu ponto; a decisão é de vocês.”",
-                "feedback": "Encerrar pode evitar discussão, mas deixa sua responsabilidade e o que fará a seguir sem definição."
-              }
-            ]
-          },
-          {
-            "id": "posicao",
+            "id": "transferir",
             "type": "guided_exercise",
-            "prompt": "Escreva a mensagem final registrando o que você assume, o que precisa ser decidido e qual confirmação espera.",
-            "required": true
+            "prompt": "Escreva uma mensagem transferindo a responsabilidade pela revisão do relatório. Inclua resultado, prazo, contexto e um pedido de confirmação de entendimento.",
+            "required": true,
+            "feedback": "Exemplo: “Precisamos da versão final para fechar o orçamento. Você pode revisar os custos e devolver o relatório até quinta, às 15h? Confirme o que será entregue e se o prazo é viável.” Esclarecer responsabilidade não dispensa confirmar capacidade e acesso ao material.",
+            "requires": [
+              {
+                "step_id": "ordenar"
+              }
+            ]
+          },
+          {
+            "id": "corrigir",
+            "type": "guided_exercise",
+            "prompt": "O colega responde: “Certo, envio o relatório na sexta-feira pela manhã.” Escreva uma resposta esclarecendo o prazo sem constrangê-lo e confirme se o acordo é viável.",
+            "required": true,
+            "feedback": "Referência: “Obrigado por confirmar. Precisamos da versão revisada na quinta, às 15h, para fechar o orçamento. Esse horário é viável? Se houver impedimento, vamos alinhar agora.” Corrija o dado e explique o impacto sem atribuir falta de atenção ao colega.",
+            "requires": [
+              {
+                "step_id": "transferir"
+              }
+            ]
           }
         ],
-        "final_reflection": "Como sua resposta combina respeito com uma posição explícita?"
+        "final_reflection": "Em quais situações profissionais você deveria confirmar explicitamente o entendimento?"
       }
     },
     {
-      "code": "assertividade_uma_semana_varios_desafios",
-      "version": 1,
-      "title": "Uma semana, vários desafios",
-      "competency": "assertividade",
+      "code": "comunicacao_mesma_mensagem_publicos_diferentes",
+      "version": 2,
+      "title": "Comunique uma situação crítica",
+      "competency": "comunicacao",
       "level": 4,
       "activity_type": "branching_scenario",
-      "description": "Praticar assertividade em diferentes situações interpessoais de um cenário progressivo.",
+      "description": "Comunicar impacto e incertezas de forma compreensível a públicos diferentes.",
       "difficulty": "Avançado",
       "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Use respostas breves; nas escolhas, compare o feedback com seu raciocínio.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
         "schema_version": 1,
         "status": "ready",
-        "introduction": "Na segunda-feira, você combina duas entregas para sexta. Na terça, um colega pede que você assuma também a parte dele. Você consegue oferecer 20 minutos de orientação, mas não executar a tarefa inteira.",
+        "introduction": "Um erro técnico atrasará a entrega de um produto. Você precisa informar a equipe, o gestor e o cliente.",
         "completion_mode": "required_steps",
         "steps": [
           {
             "id": "contexto",
             "type": "guided_exercise",
-            "prompt": "Registre seu limite de disponibilidade e uma forma de ajuda que não comprometa as duas entregas.",
-            "required": true
+            "prompt": "Liste o que você sabe sobre o erro e quais informações ainda precisa confirmar antes de comunicar a situação.",
+            "required": true,
+            "feedback": "Separe fatos confirmados, impacto previsto e estimativas ainda em análise. Equipe, gestor e cliente podem precisar de detalhes diferentes, mas devem receber fatos consistentes."
           },
           {
             "id": "decisao",
             "type": "branching_scenario",
-            "prompt": "Como você responde ao pedido?",
+            "prompt": "Como você decide agir inicialmente? Escolha uma alternativa e acompanhe sua consequência.",
             "required": true,
             "options": [
               {
-                "id": "limite",
-                "label": "Explicar que não pode assumir a execução e oferecer 20 minutos para orientar.",
-                "feedback": "Um limite acompanhado de uma oferta viável deixa claro o que você pode e não pode assumir."
+                "id": "a",
+                "label": "Enviar uma comunicação técnica detalhada e idêntica para todos.",
+                "feedback": "Preserva os detalhes em uma única mensagem, mas pode dificultar a compreensão de quem precisa entender o impacto sem conhecer a implementação."
               },
               {
-                "id": "esclarecer",
-                "label": "Perguntar qual trecho está bloqueado antes de decidir como ajudar.",
-                "feedback": "Esclarecer a necessidade pode revelar uma ajuda menor, desde que você também informe sua disponibilidade."
+                "id": "b",
+                "label": "Enviar apenas um aviso resumido sobre o atraso.",
+                "feedback": "Dá visibilidade rapidamente, mas um aviso sem impacto, dependências e próximos passos pode ser insuficiente para decidir."
               },
               {
-                "id": "negociar",
-                "label": "Propor consultar a coordenação sobre qual entrega pode ser repriorizada.",
-                "feedback": "Quando a ajuda exige mudar compromissos, envolver quem define prioridades pode tornar a troca explícita."
+                "id": "c",
+                "label": "Adaptar o nível de detalhe ao público, mantendo os mesmos fatos.",
+                "feedback": "Facilita a compreensão e as decisões de cada público, desde que fatos e incertezas permaneçam consistentes."
+              }
+            ],
+            "feedback": "A escolha define a próxima situação. Observe o impacto e adapte sua ação diante das novas informações.",
+            "requires": [
+              {
+                "step_id": "contexto"
               }
             ]
           },
           {
-            "id": "consequencia_limite",
+            "id": "consequencia_a",
             "type": "guided_exercise",
-            "prompt": "Na quarta, o colega insiste que você execute “só a primeira metade”. Escreva como reafirmará o limite e manterá a oferta de orientação.",
+            "prompt": "O cliente não compreende a explicação técnica e solicita esclarecimentos sobre o impacto. Reformule a mensagem em linguagem acessível.",
             "required": true,
-            "feedback": "Repetir um limite com calma pode ser necessário; não é preciso acrescentar acusações para torná-lo firme.",
+            "feedback": "Explique o efeito para o cliente, o que a equipe está fazendo e quando haverá atualização. Exemplo: “Identificamos uma falha que impede concluir a entrega com segurança. Estamos corrigindo e informaremos o andamento hoje às 16h.” Evite substituir explicação por jargões.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "limite"
+                "option_id": "a"
               }
             ]
           },
           {
-            "id": "consequencia_esclarecer",
+            "id": "consequencia_b",
             "type": "guided_exercise",
-            "prompt": "O colega mostra que precisa apenas entender uma etapa, mas depois pede revisão completa. Diga até onde vai sua ajuda e como encerrar o atendimento combinado.",
+            "prompt": "O gestor recebe informações insuficientes para tomar uma decisão. Escreva uma atualização incluindo impacto, dependências e próximos passos.",
             "required": true,
-            "feedback": "Delimitar o encerramento impede que uma ajuda pequena vire um compromisso diferente sem acordo.",
+            "feedback": "Informe quais entregas foram afetadas, de quem depende a correção e qual decisão ou recurso é necessário. Separe a ação já em curso da decisão que precisa de apoio da gestão.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "esclarecer"
+                "option_id": "b"
               }
             ]
           },
           {
-            "id": "consequencia_negociar",
+            "id": "consequencia_c",
             "type": "guided_exercise",
-            "prompt": "A coordenação mantém as duas entregas prioritárias. Comunique ao colega a decisão e uma ajuda compatível com os 20 minutos disponíveis.",
+            "prompt": "O cliente solicita uma nova previsão de entrega, mas o prazo ainda é desconhecido. Responda com transparência sobre o que é conhecido e quando haverá uma atualização.",
             "required": true,
-            "feedback": "Comunicar a prioridade definida evita usar a autoridade como ataque pessoal e esclarece a alternativa possível.",
+            "feedback": "Exemplo: “A falha foi identificada e estamos avaliando o tempo de correção. Ainda não temos uma data confiável; enviaremos uma atualização amanhã às 10h, mesmo se a estimativa continuar em análise.” Comprometa-se com uma atualização viável, sem inventar uma data de entrega.",
             "requires": [
               {
                 "step_id": "decisao",
-                "option_id": "negociar"
+                "option_id": "c"
               }
             ]
           },
           {
             "id": "fechamento",
             "type": "guided_exercise",
-            "prompt": "Na sexta, outra pessoa interrompe seu bloco final pedindo um favor imediato. Escreva uma resposta breve com disponibilidade, limite e um próximo horário possível.",
+            "prompt": "Escreva uma atualização para os envolvidos diferenciando fatos confirmados, incertezas e próximos passos. Indique quando e por qual canal haverá nova informação.",
             "required": true,
-            "feedback": "Reveja se sua decisão explicita a próxima ação, quem precisa ser informado e quando o combinado será revisto.",
+            "feedback": "Adaptar a comunicação não significa alterar os fatos, mas apresentar informações relevantes de maneira compreensível. Confira se estimativas estão identificadas como estimativas e se existe um compromisso de atualização.",
             "requires": [
               {
                 "step_id": "decisao"
@@ -1834,7 +1423,662 @@
             ]
           }
         ],
-        "final_reflection": "O que você manteve consistente nas diferentes situações da semana?"
+        "final_reflection": "Como comunicar incertezas sem criar expectativas falsas?"
+      }
+    },
+    {
+      "code": "motivacao_o_que_me_move",
+      "version": 2,
+      "title": "Encontre um motivo significativo",
+      "competency": "motivacao",
+      "level": 1,
+      "activity_type": "guided_exercise",
+      "description": "Reconhecer razões pessoais e benefícios concretos que dão sentido ao desenvolvimento.",
+      "difficulty": "Inicial",
+      "estimated_minutes": 6,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Você deseja desenvolver uma habilidade profissional e quer compreender por que esse objetivo importa para você. Pode usar um exemplo hipotético.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "objetivo",
+            "type": "guided_exercise",
+            "prompt": "Escolha uma habilidade profissional que gostaria de desenvolver e descreva em qual situação deseja utilizá-la.",
+            "required": true,
+            "feedback": "Uma habilidade específica em um contexto concreto torna o objetivo mais claro. Exemplo: apresentar os resultados de um projeto com clareza nas reuniões da equipe."
+          },
+          {
+            "id": "razoes",
+            "type": "guided_exercise",
+            "prompt": "Identifique por que deseja desenvolver essa habilidade. Considere interesse pessoal, crescimento profissional, reconhecimento, necessidade profissional, contribuição para a equipe ou outros motivos.",
+            "required": true,
+            "feedback": "Motivos podem coexistir. Explique quais fazem sentido para você, sem buscar uma resposta considerada ideal; perceber razões próprias ajuda a sustentar a escolha do objetivo.",
+            "requires": [
+              {
+                "step_id": "objetivo"
+              }
+            ]
+          },
+          {
+            "id": "beneficio",
+            "type": "guided_exercise",
+            "prompt": "Descreva um benefício concreto que desenvolver essa habilidade pode trazer à sua rotina ou ao trabalho da equipe.",
+            "required": true,
+            "feedback": "Exemplo: apresentar resultados com clareza pode facilitar decisões e reduzir dúvidas sobre o projeto. Relacione o benefício à situação escolhida, em vez de apenas afirmar que a habilidade é importante.",
+            "requires": [
+              {
+                "step_id": "razoes"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "Por que esse objetivo é importante para você?"
+      }
+    },
+    {
+      "code": "motivacao_transforme_o_objetivo_em_metas",
+      "version": 2,
+      "title": "Comece pequeno",
+      "competency": "motivacao",
+      "level": 2,
+      "activity_type": "planning",
+      "description": "Transformar um objetivo amplo em pequenas ações que caibam na rotina.",
+      "difficulty": "Em desenvolvimento",
+      "estimated_minutes": 9,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Você deseja desenvolver uma habilidade, mas o objetivo parece grande demais e acaba sendo adiado.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "dividir",
+            "type": "guided_exercise",
+            "prompt": "Escolha um objetivo de desenvolvimento e divida-o em três ações pequenas e observáveis. Você pode usar melhorar apresentações como exemplo.",
+            "required": true,
+            "feedback": "Referência: escolher uma ideia central, escrever três tópicos e ensaiar por cinco minutos. Cada ação deve ter um começo claro e ser pequena o suficiente para realizar sem esperar condições ideais."
+          },
+          {
+            "id": "planejar",
+            "type": "planning",
+            "prompt": "No exemplo de melhorar apresentações, distribua as quatro ações na semana. Os blocos disponíveis são segunda (15 min), terça (5 min), quarta (10 min) e sexta (15 min). Considere a sequência de preparo, prática, feedback e revisão.",
+            "required": true,
+            "options": [
+              {
+                "id": "segunda",
+                "label": "Segunda-feira — 15 minutos"
+              },
+              {
+                "id": "terca",
+                "label": "Terça-feira — 5 minutos"
+              },
+              {
+                "id": "quarta",
+                "label": "Quarta-feira — 10 minutos"
+              },
+              {
+                "id": "sexta",
+                "label": "Sexta-feira — 15 minutos"
+              }
+            ],
+            "feedback": "Referência: preparar o roteiro na segunda, praticar na terça, pedir feedback na quarta e revisar na sexta. O intervalo permite incorporar o retorno antes de revisar. Os blocos são uma referência de viabilidade; o sistema registra seu plano sem medir capacidade ou julgar semanticamente a distribuição.",
+            "items": [
+              {
+                "id": "roteiro",
+                "label": "Preparar um pequeno roteiro"
+              },
+              {
+                "id": "praticar",
+                "label": "Praticar por cinco minutos"
+              },
+              {
+                "id": "feedback",
+                "label": "Pedir feedback a um colega"
+              },
+              {
+                "id": "revisar",
+                "label": "Revisar a apresentação"
+              }
+            ],
+            "requires": [
+              {
+                "step_id": "dividir"
+              }
+            ]
+          },
+          {
+            "id": "iniciar",
+            "type": "guided_exercise",
+            "prompt": "Retome seu próprio objetivo e defina quando, onde e como realizará a primeira ação. Indique o material necessário.",
+            "required": true,
+            "feedback": "Exemplo: “Amanhã, às 9h, na minha mesa, vou abrir o arquivo e escrever três tópicos durante cinco minutos.” Uma ação pequena, concreta e viável reduz a dificuldade para começar.",
+            "requires": [
+              {
+                "step_id": "planejar"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "Qual é a menor ação que você pode realizar para começar?"
+      }
+    },
+    {
+      "code": "motivacao_quando_a_motivacao_diminui",
+      "version": 2,
+      "title": "Quando a vontade desaparece",
+      "competency": "motivacao",
+      "level": 3,
+      "activity_type": "multiple_choice",
+      "description": "Revisar expectativas, reconhecer progresso e ajustar a continuidade de uma prática.",
+      "difficulty": "Intermediário",
+      "estimated_minutes": 11,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Após duas semanas praticando uma habilidade, seu entusiasmo diminui e você ainda não percebe resultados.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "decidir",
+            "type": "multiple_choice",
+            "prompt": "Como você ajustaria sua prática?",
+            "required": true,
+            "options": [
+              {
+                "id": "a",
+                "label": "Aumentar muito o esforço para tentar alcançar resultados rapidamente.",
+                "feedback": "Pode acelerar parte do aprendizado, mas aumentar demais a carga pode gerar sobrecarga e prejudicar a continuidade."
+              },
+              {
+                "id": "b",
+                "label": "Interromper a prática até sentir motivação novamente.",
+                "feedback": "Uma pausa pode ser necessária, mas depender apenas do retorno da vontade deixa a retomada sem uma decisão concreta."
+              },
+              {
+                "id": "c",
+                "label": "Revisar o objetivo, observar pequenos avanços e ajustar a prática para mantê-la sustentável.",
+                "feedback": "Permite calibrar expectativas e esforço com base em evidências, sem exigir entusiasmo constante ou ignorar a necessidade de descanso."
+              }
+            ],
+            "feedback": "Considere resultados observáveis e condições reais para praticar, além da vontade do dia."
+          },
+          {
+            "id": "indicador",
+            "type": "guided_exercise",
+            "prompt": "Defina um indicador observável de progresso na habilidade escolhida e como pretende acompanhá-lo.",
+            "required": true,
+            "feedback": "Exemplo: conseguir apresentar uma ideia em dois minutos com menos interrupções ou registrar quantas práticas foram realizadas na semana. Diferencie frequência de prática de melhora da habilidade; ambos podem informar a revisão do plano.",
+            "requires": [
+              {
+                "step_id": "decidir"
+              }
+            ]
+          },
+          {
+            "id": "versao_reduzida",
+            "type": "guided_exercise",
+            "prompt": "Descreva uma versão reduzida da prática para dias de pouca disposição. Indique também quando seria mais adequado descansar e retomar depois.",
+            "required": true,
+            "feedback": "Exemplo: revisar um único tópico por cinco minutos em vez de ensaiar a apresentação inteira. Ajustar o tamanho favorece continuidade, mas não exige praticar a qualquer custo; uma pausa pode ter data ou condição de revisão.",
+            "requires": [
+              {
+                "step_id": "indicador"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "O que pode ajudá-lo a manter a continuidade mesmo quando o entusiasmo diminui?"
+      }
+    },
+    {
+      "code": "motivacao_do_plano_a_persistencia",
+      "version": 2,
+      "title": "Persistir ou mudar de direção?",
+      "competency": "motivacao",
+      "level": 4,
+      "activity_type": "branching_scenario",
+      "description": "Analisar evidências e decidir com autonomia entre persistir, adaptar, pausar ou encerrar um objetivo.",
+      "difficulty": "Avançado",
+      "estimated_minutes": 14,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Você trabalha há um mês em um projeto, mas os resultados estão abaixo do esperado.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "contexto",
+            "type": "guided_exercise",
+            "prompt": "Descreva o resultado esperado, o que foi observado até agora e quais obstáculos precisam ser compreendidos. Use um projeto hipotético se preferir.",
+            "required": true,
+            "feedback": "Compare expectativa e evidência antes de atribuir o resultado à falta de esforço. Considere estratégia, recursos, tempo de observação e relevância atual do objetivo."
+          },
+          {
+            "id": "decisao",
+            "type": "branching_scenario",
+            "prompt": "Como você decide agir inicialmente? Escolha uma alternativa e acompanhe sua consequência.",
+            "required": true,
+            "options": [
+              {
+                "id": "a",
+                "label": "Continuar com a mesma estratégia por mais tempo.",
+                "feedback": "Pode dar tempo para resultados aparecerem, mas exige observar se há evidências de que a estratégia funciona."
+              },
+              {
+                "id": "b",
+                "label": "Encerrar a iniciativa e direcionar o esforço a outro objetivo.",
+                "feedback": "Pode liberar recursos para algo mais relevante, mas vale conferir se a decisão considera custos, benefícios e alternativas viáveis."
+              },
+              {
+                "id": "c",
+                "label": "Analisar os obstáculos e decidir se é melhor adaptar, pausar ou encerrar.",
+                "feedback": "Permite escolher com base na situação atual. A análise deve produzir uma decisão e um prazo de revisão, sem adiar indefinidamente."
+              }
+            ],
+            "feedback": "A escolha define a próxima situação. Observe o impacto e adapte sua ação diante das novas informações.",
+            "requires": [
+              {
+                "step_id": "contexto"
+              }
+            ]
+          },
+          {
+            "id": "consequencia_a",
+            "type": "guided_exercise",
+            "prompt": "Após mais uma semana, o esforço aumentou, mas os resultados continuam iguais. Identifique o que precisa ser revisto antes de investir mais tempo.",
+            "required": true,
+            "feedback": "Reveja a hipótese da estratégia, os indicadores e os obstáculos. Mais esforço na mesma ação não garante resultado diferente; proponha uma mudança observável e um limite para avaliá-la.",
+            "requires": [
+              {
+                "step_id": "decisao",
+                "option_id": "a"
+              }
+            ]
+          },
+          {
+            "id": "consequencia_b",
+            "type": "guided_exercise",
+            "prompt": "Um colega apresenta uma solução de baixo custo que pode superar um obstáculo importante. Reavalie sua decisão com essa nova informação.",
+            "required": true,
+            "feedback": "Compare o custo de experimentar a alternativa, a chance de atender ao objetivo e o que você deixa de fazer ao retomá-lo. É possível testar com limite de tempo ou manter o encerramento se o objetivo perdeu relevância.",
+            "requires": [
+              {
+                "step_id": "decisao",
+                "option_id": "b"
+              }
+            ]
+          },
+          {
+            "id": "consequencia_c",
+            "type": "guided_exercise",
+            "prompt": "A análise mostra que parte da estratégia funciona, mas outra consome recursos excessivos. Defina o que manter, substituir ou interromper.",
+            "required": true,
+            "feedback": "Use os resultados de cada parte para justificar a escolha. Preserve o que contribui, substitua ou interrompa o que tem custo desproporcional e confira se o conjunto continua alinhado ao objetivo.",
+            "requires": [
+              {
+                "step_id": "decisao",
+                "option_id": "c"
+              }
+            ]
+          },
+          {
+            "id": "fechamento",
+            "type": "guided_exercise",
+            "prompt": "Elabore um plano de decisão contendo objetivo, ação escolhida, indicador de acompanhamento e momento de revisão. Se decidir pausar ou encerrar, explique a condição de revisão ou a destinação do esforço.",
+            "required": true,
+            "feedback": "Motivação envolve autonomia para ajustar o caminho; não exige persistir a qualquer custo. Confira se sua decisão usa evidências e se há um momento definido para reavaliar resultados e recursos.",
+            "requires": [
+              {
+                "step_id": "decisao"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "Como distinguir uma dificuldade temporária de um objetivo que precisa ser revisto?"
+      }
+    },
+    {
+      "code": "assertividade_passivo_agressivo_ou_assertivo",
+      "version": 2,
+      "title": "Reconheça a comunicação assertiva",
+      "competency": "assertividade",
+      "level": 1,
+      "activity_type": "classification",
+      "description": "Reconhecer comunicação passiva, agressiva e assertiva e expressar limites com respeito.",
+      "difficulty": "Inicial",
+      "estimated_minutes": 6,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Você recebe uma tarefa extra quando já possui compromissos que ocupam seu tempo disponível.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "classificar",
+            "type": "classification",
+            "prompt": "Classifique as respostas ao pedido. Considere como cada mensagem expressa interesses próprios e respeita a outra pessoa.",
+            "required": true,
+            "options": [
+              {
+                "id": "passiva",
+                "label": "Passiva"
+              },
+              {
+                "id": "agressiva",
+                "label": "Agressiva"
+              },
+              {
+                "id": "assertiva",
+                "label": "Assertiva"
+              }
+            ],
+            "feedback": "Referência: aceitar sem tempo e prometer reorganizar depois são respostas passivas neste cenário; acusar com “você sempre” e repelir com “resolva sozinho” são agressivas; explicitar a indisponibilidade ou oferecer ajuda amanhã comunica limites com respeito. Classificamos as mensagens, não a personalidade de quem as usa.",
+            "items": [
+              {
+                "id": "sem_tempo",
+                "label": "Tudo bem, eu faço, mesmo sem ter tempo."
+              },
+              {
+                "id": "acusacao",
+                "label": "Você sempre joga seu trabalho para mim!"
+              },
+              {
+                "id": "alternativa",
+                "label": "Neste momento não consigo assumir outra tarefa. Podemos verificar uma alternativa?"
+              },
+              {
+                "id": "depois",
+                "label": "Pode deixar, depois tento reorganizar tudo."
+              },
+              {
+                "id": "rejeicao",
+                "label": "Não me peça mais nada, resolva sozinho."
+              },
+              {
+                "id": "amanha",
+                "label": "Consigo ajudar amanhã, mas hoje preciso concluir minhas entregas."
+              }
+            ]
+          },
+          {
+            "id": "consequencias",
+            "type": "guided_exercise",
+            "prompt": "Descreva uma possível consequência de cada forma de responder para seus compromissos e para a relação profissional.",
+            "required": true,
+            "feedback": "Aceitar sem capacidade pode gerar atraso e ressentimento; atacar pode intensificar conflito; comunicar limites com respeito permite negociar expectativas. Uma resposta assertiva não garante que o outro concordará.",
+            "requires": [
+              {
+                "step_id": "classificar"
+              }
+            ]
+          },
+          {
+            "id": "reescrever",
+            "type": "guided_exercise",
+            "prompt": "Escolha uma das respostas agressivas e reescreva de forma assertiva, indicando seu limite sem acusar ou desqualificar o colega.",
+            "required": true,
+            "feedback": "Exemplo: “Hoje não consigo assumir essa tarefa porque preciso concluir as entregas combinadas. Podemos verificar com a equipe outra possibilidade?” Defender interesses não exige atacar; uma alternativa só deve ser oferecida se for viável.",
+            "requires": [
+              {
+                "step_id": "consequencias"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "Qual dessas formas de comunicação aparece com mais frequência na sua rotina e o que você gostaria de ajustar?"
+      }
+    },
+    {
+      "code": "assertividade_monte_sua_resposta",
+      "version": 2,
+      "title": "Aprenda a dizer não",
+      "competency": "assertividade",
+      "level": 2,
+      "activity_type": "guided_exercise",
+      "description": "Comunicar limites de forma direta e respeitosa, sem exigir justificativas pessoais.",
+      "difficulty": "Em desenvolvimento",
+      "estimated_minutes": 9,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Uma pessoa solicita que você realize uma tarefa não urgente durante seu intervalo de descanso.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "limite",
+            "type": "guided_exercise",
+            "prompt": "Identifique qual limite deseja comunicar e qual é sua disponibilidade real. Não é necessário explicar motivos pessoais.",
+            "required": true,
+            "feedback": "No cenário, o limite é preservar o intervalo de descanso. Diferencie o que você não pode assumir agora do que poderia avaliar depois, sem prometer disponibilidade inexistente."
+          },
+          {
+            "id": "resposta",
+            "type": "guided_exercise",
+            "prompt": "Escreva uma resposta clara, direta e respeitosa para recusar a tarefa nesse momento. Você não precisa apresentar uma justificativa privada.",
+            "required": true,
+            "feedback": "Referência: “Agora preciso fazer meu intervalo.” Comunicar uma indisponibilidade de forma breve já estabelece o limite; não é necessário acumular desculpas ou pedir permissão para expressá-lo.",
+            "requires": [
+              {
+                "step_id": "limite"
+              }
+            ]
+          },
+          {
+            "id": "alternativa",
+            "type": "guided_exercise",
+            "prompt": "Se for viável e desejável, acrescente uma alternativa. Caso não seja, registre que manterá a recusa sem oferecer outra opção.",
+            "required": true,
+            "feedback": "Referência com alternativa: “Agora preciso fazer meu intervalo. Posso verificar essa demanda quando retornar.” Uma recusa respeitosa comunica disponibilidade real; oferecer uma alternativa pode ser útil, mas não é uma obrigação.",
+            "requires": [
+              {
+                "step_id": "resposta"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "Por que estabelecer limites não significa deixar de colaborar?"
+      }
+    },
+    {
+      "code": "assertividade_dizer_o_que_penso_sem_ferir_o_outro",
+      "version": 2,
+      "title": "Expresse uma discordância",
+      "competency": "assertividade",
+      "level": 3,
+      "activity_type": "ordering",
+      "description": "Apresentar uma discordância com argumentos concretos e sustentar o diálogo diante de resistência.",
+      "difficulty": "Intermediário",
+      "estimated_minutes": 11,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Durante uma reunião, a equipe aprova uma solução que você considera inadequada.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "ordenar",
+            "type": "ordering",
+            "prompt": "Organize as partes de uma discordância respeitosa.",
+            "required": true,
+            "options": [
+              {
+                "id": "acao_3",
+                "label": "Sugerir uma alternativa"
+              },
+              {
+                "id": "acao_4",
+                "label": "Explicar seus possíveis benefícios ou consequências"
+              },
+              {
+                "id": "acao_1",
+                "label": "Descrever a situação objetivamente"
+              },
+              {
+                "id": "acao_2",
+                "label": "Expressar sua preocupação"
+              }
+            ],
+            "feedback": "Referência: descreva a situação, expresse a preocupação, sugira alternativa e explique os possíveis efeitos. Essa sequência conecta fatos, risco e proposta, evitando críticas à pessoa que apresentou a ideia."
+          },
+          {
+            "id": "argumentar",
+            "type": "guided_exercise",
+            "prompt": "Escreva como apresentaria sua discordância usando uma situação hipotética. Inclua um fato observável, sua preocupação e uma alternativa com possíveis benefícios ou consequências.",
+            "required": true,
+            "feedback": "Exemplo: “A solução depende de uma revisão que ainda não foi feita. Receio que isso atrase a entrega. Podemos testar primeiro uma parte menor para identificar falhas antes de aplicar ao restante?” Argumentos concretos favorecem a discussão da ideia.",
+            "requires": [
+              {
+                "step_id": "ordenar"
+              }
+            ]
+          },
+          {
+            "id": "resistencia",
+            "type": "guided_exercise",
+            "prompt": "Um colega responde: “Acho que você está complicando uma decisão que já foi tomada.” Escreva uma resposta que mantenha o respeito, esclareça sua preocupação e permita continuar a discussão.",
+            "required": true,
+            "feedback": "Exemplo: “Entendo que precisamos avançar. Minha preocupação é o risco de retrabalho sem a revisão. Podemos dedicar cinco minutos a avaliar esse ponto?” Discordar de uma ideia não exige atacar quem a apresentou; proponha um encaminhamento possível.",
+            "requires": [
+              {
+                "step_id": "argumentar"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "O que pode ajudá-lo a expressar uma opinião diferente com segurança?"
+      }
+    },
+    {
+      "code": "assertividade_uma_semana_varios_desafios",
+      "version": 2,
+      "title": "Resolva um conflito profissional",
+      "competency": "assertividade",
+      "level": 4,
+      "activity_type": "branching_scenario",
+      "description": "Comunicar limites e negociar acordos diante de conflito e resistência.",
+      "difficulty": "Avançado",
+      "estimated_minutes": 14,
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "is_active": true,
+      "weight": "1.0000",
+      "content": {
+        "schema_version": 1,
+        "status": "ready",
+        "introduction": "Um colega interrompe frequentemente suas apresentações e assume decisões que deveriam ser compartilhadas.",
+        "completion_mode": "required_steps",
+        "steps": [
+          {
+            "id": "contexto",
+            "type": "guided_exercise",
+            "prompt": "Descreva um exemplo observável de interrupção ou decisão não compartilhada e seu impacto no trabalho, sem identificar pessoas reais.",
+            "required": true,
+            "feedback": "Referência: “Na última apresentação, fui interrompido antes de explicar os dados e a decisão foi anunciada sem ouvir a equipe.” Descreva acontecimentos e efeitos, evitando presumir a intenção do colega."
+          },
+          {
+            "id": "decisao",
+            "type": "branching_scenario",
+            "prompt": "Como você decide agir inicialmente? Escolha uma alternativa e acompanhe sua consequência.",
+            "required": true,
+            "options": [
+              {
+                "id": "a",
+                "label": "Confrontar o colega durante a próxima reunião.",
+                "feedback": "Pode tornar o limite visível no momento, mas uma abordagem de confronto diante do grupo pode aumentar a defensividade."
+              },
+              {
+                "id": "b",
+                "label": "Evitar o confronto e tentar adaptar suas apresentações.",
+                "feedback": "Pode reduzir tensão no curto prazo, mas adaptar-se sem explicitar o problema pode manter as interrupções e decisões unilaterais."
+              },
+              {
+                "id": "c",
+                "label": "Solicitar uma conversa, apresentar exemplos concretos e negociar uma mudança.",
+                "feedback": "Cria espaço para discutir fatos e acordos com respeito, embora a outra pessoa possa resistir ou perceber a situação de forma diferente."
+              }
+            ],
+            "feedback": "A escolha define a próxima situação. Observe o impacto e adapte sua ação diante das novas informações.",
+            "requires": [
+              {
+                "step_id": "contexto"
+              }
+            ]
+          },
+          {
+            "id": "consequencia_a",
+            "type": "guided_exercise",
+            "prompt": "O colega reage defensivamente diante da equipe. Formule uma resposta para reduzir a tensão e encaminhar a discussão.",
+            "required": true,
+            "feedback": "Reconheça a tensão sem abandonar o limite. Exemplo: “Quero que possamos discutir os dados sem interrupções. Vamos concluir esta parte e conversar sobre nossa organização após a reunião?” Evite ampliar acusações públicas.",
+            "requires": [
+              {
+                "step_id": "decisao",
+                "option_id": "a"
+              }
+            ]
+          },
+          {
+            "id": "consequencia_b",
+            "type": "guided_exercise",
+            "prompt": "As interrupções continuam e prejudicam uma nova apresentação. Estabeleça uma forma clara de comunicar seu limite.",
+            "required": true,
+            "feedback": "Exemplo: “Preciso concluir a explicação para que a equipe tenha todos os dados. Vou terminar em dois minutos e depois ouvimos suas observações.” Declare o comportamento esperado e um espaço para participação, sem apenas esperar que o colega perceba o desconforto.",
+            "requires": [
+              {
+                "step_id": "decisao",
+                "option_id": "b"
+              }
+            ]
+          },
+          {
+            "id": "consequencia_c",
+            "type": "guided_exercise",
+            "prompt": "O colega afirma que não percebe nenhum problema no próprio comportamento. Responda descrevendo acontecimentos específicos, impactos e uma proposta de acordo.",
+            "required": true,
+            "feedback": "Retome um exemplo concreto, explique o efeito e convide a combinar uma regra observável. Exemplo: concluir cada exposição antes das perguntas e registrar decisões após ouvir os responsáveis. Não é necessário obter concordância sobre intenções para propor mudanças de comportamento.",
+            "requires": [
+              {
+                "step_id": "decisao",
+                "option_id": "c"
+              }
+            ]
+          },
+          {
+            "id": "fechamento",
+            "type": "guided_exercise",
+            "prompt": "Elabore um acordo de convivência profissional para as próximas reuniões, com espaço de fala, decisões compartilhadas e forma de revisar o cumprimento.",
+            "required": true,
+            "feedback": "Uma conversa assertiva não garante concordância, mas permite comunicar necessidades e buscar soluções respeitosas. Confira se o acordo define comportamentos observáveis. Se o problema persistir, pode ser necessário procurar os canais apropriados da organização.",
+            "requires": [
+              {
+                "step_id": "decisao"
+              }
+            ]
+          }
+        ],
+        "final_reflection": "Como manter seus limites diante da resistência de outra pessoa?"
       }
     }
   ]

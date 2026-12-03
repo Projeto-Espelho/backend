@@ -33,7 +33,7 @@ O seed completo cria/confere a avaliação e o catálogo oficial em uma transaç
 | Atividades ativas / prontas | 24 / 24 |
 | Cobertura | 4 atividades por competência; 6 por nível |
 
-A base fica sem usuários, sessões, respostas, resultados, recomendações ou tentativas de teste. Repetir o seed não duplica nem modifica uma definição idêntica. Divergências são recusadas, sem conversão ou remoção automática de dados. `python -m app.seed_assessment` publica apenas a avaliação; `python -m app.seed_activities` importa/confere o catálogo quando as seis competências já existem. O seed exige exatamente uma atividade por competência/nível, version=1, active/ready e peso 1. Falta, duplicidade ou conteúdo inválido no JSON causam falha; dados persistidos conflitantes são recusados sem sobrescrita ou exclusão.
+A base fica sem usuários, sessões, respostas, resultados, recomendações ou tentativas de teste. Repetir o seed não duplica nem modifica uma definição idêntica. Divergências na mesma versão são recusadas, sem sobrescrita ou remoção de dados. `python -m app.seed_assessment` publica apenas a avaliação; `python -m app.seed_activities` importa/confere o catálogo quando as seis competências já existem. O seed exige exatamente uma atividade corrente por competência/nível, versão inteira positiva, active/ready e peso 1. Versões anteriores dos mesmos códigos são preservadas inativas; seus conteúdos e referências não são sobrescritos. Falta, duplicidade ou conteúdo inválido no JSON causam falha; dados persistidos conflitantes são recusados sem sobrescrita ou exclusão.
 
 ## Arquitetura e cálculo
 
@@ -99,16 +99,18 @@ Runs são imutáveis por `(assessment_result_id, algorithm_version)`. POST repet
 
 ## Catálogo e execução
 
-O catálogo oficial contém exclusivamente Comprometimento, Gestão de Tempo, Gestão de Estresse, Comunicação, Motivação e Assertividade, nessa ordem. Cada competência tem uma atividade nos níveis 1–4. As 24 usam version=1, is_active=true, content.status=ready e weight=1.0. A [tabela completa](docs/implementation/SoftSkills_Lab_Implementacao.md#9-catálogo-completo) inclui códigos, títulos, níveis, tipos e duração.
+O catálogo oficial contém exclusivamente Comprometimento, Gestão de Tempo, Gestão de Estresse, Comunicação, Motivação e Assertividade, nessa ordem. Cada competência tem uma atividade nos níveis 1–4. As quatro de Gestão do Tempo mantêm version=1 e conteúdo integralmente preservado; as 20 demais usam version=2. As 24 correntes usam is_active=true, content.status=ready e weight=1.0. A [tabela completa](docs/implementation/SoftSkills_Lab_Implementacao.md#9-catálogo-completo) inclui códigos, títulos, níveis, tipos e duração.
 
 | Tipo principal | Atividades |
 |---|---:|
-| guided_exercise | 4 |
+| guided_exercise | 3 |
 | planning | 4 |
 | multiple_choice | 4 |
-| classification | 3 |
+| classification | 4 |
 | ordering | 3 |
 | branching_scenario | 6 |
+
+Em uma base vazia, são criadas 24 atividades. Ao atualizar a base oficial anterior, ficam 24 disponíveis e 20 versões históricas inativas, preservando IDs, conteúdo, hashes de tentativas e vínculos. Recomendações antigas continuam imutáveis: iniciar uma versão arquivada retorna 409; tentativas já iniciadas podem continuar pelo histórico. Novas avaliações recomendam as versões correntes.
 
 ActivityContent mantém schema_version=1, introduction, steps, final_reflection e completion_mode=required_steps. Níveis 1–3 têm três etapas obrigatórias; nível 4 tem seis definições, das quais quatro são percorridas em cada ramo. As dependências `requires` referenciam etapas anteriores e opções válidas; todos os caminhos têm fechamento.
 
@@ -116,12 +118,10 @@ ActivityAttempt preserva execution_state, content_hash, completed_steps, answers
 
 Respostas seguem o tipo da etapa: text, option_id, option_ids, assignments ou allocations. Feedback é predefinido; texto livre não recebe julgamento semântico. Classificação/ordenação/planejamento recebem referências para comparação; o backend valida itens, opções e formato, sem corrigir semanticamente o plano ou impor capacidade aos slots. As atividades de Gestão de Estresse tratam de organização cotidiana de pressão. Não incluem diagnóstico ou tratamento.
 
-## Validações e pendências
+## Validações e limites
 
-Em 26/11/2026 passaram migrations até b7e2f9016a43, dois seeds com dados/IDs/timestamps idênticos, alembic check, import/compilação, startup real do Uvicorn, /health e OpenAPI (37 caminhos).
+Em 03/12/2026, a API real com PostgreSQL local concluiu as 24 atividades correntes em 36 percursos, cobrindo os 18 caminhos ramificados e 126 etapas. Foram verificados respostas inválidas, ordem/dependências, feedback, reflexão, persistência, retomada, histórico e conclusão a 100%. Os scores de traits e competências permaneceram idênticos. A atualização preservou tentativas antigas e foi idempotente. A validação usou 22 avaliações completas com respostas reais, sem inserir scores sintéticos.
 
-A validação manual com scripts em /tmp usou PostgreSQL local, registro/login e JWT reais: 50 respostas → cinco traits/seis skills → três recomendações → start → etapas → 100%/completed → histórico. Foram concluídas as 24 atividades, cobrindo os seis tipos e os 18 caminhos dos cenários ramificados. Somando a primeira execução end-to-end, foram 37 tentativas concluídas. Passaram os quatro perfis de recomendação (variado, todos 50, todos 100 e 10/20/30), repetição, hash consistente e recusa de conteúdo divergente, ausência de fallback e preservação das duas tabelas de scores. O banco voltou exatamente ao snapshot sem dados manuais por rollback.
+A interface existente concluiu mais seis atividades, cobrindo os seis tipos principais, com recarregamento, feedback e reflexão. A transação de validação foi revertida e conferida por hash das 20 tabelas. Depois, o catálogo foi publicado no banco local configurado (`softskills_ipip_complete_dev`): 24 disponíveis, 20 versões históricas inativas, usuários e seus dados preservados. Gestão do Tempo foi comparada por hash dos quatro registros completos e por igualdade das linhas do banco.
 
-Nenhum teste foi criado ou alterado; a suíte automatizada existente não foi executada nesta tarefa. Assessment JSON, scoring, níveis, recomendador, models, migrations e .env foram preservados por comparação SHA-256. O frontend não foi alterado.
-
-Não há pendência para o fluxo de backend solicitado. Integração da interface, validação pedagógica com usuários e atualização da suíte histórica ficam fora deste escopo. `IMPLEMENTACAO.md` e `RECOMENDACOES_E_PROGRESSO.md` são registros históricos, não contratos atuais. Sem merge, commit ou push.
+Três testes existentes passaram. Um teste histórico de injeção de falha no commit falhou também na cópia do código anterior, confirmando problema preexistente; a suíte histórica completa não foi executada. Não foram criados testes permanentes nem alterados frontend, dependências, avaliação, motor ou recomendador. O [relatório completo](docs/implementation/SoftSkills_Lab_Implementacao.md) registra comandos, catálogo, objetivos, hashes, erros e limites. Sem commit, push ou merge.
