@@ -1,3 +1,4 @@
+from app.api.dependencies.catalog import require_catalog_operator
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, status
@@ -12,7 +13,7 @@ router = APIRouter(prefix="/question-competencies", tags=["Question Competencies
                    dependencies=[Depends(get_current_user)])
 
 
-@router.post("", response_model=QuestionCompetencyResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", dependencies=[Depends(require_catalog_operator)], response_model=QuestionCompetencyResponse, status_code=status.HTTP_201_CREATED)
 def create_question_competency_route(data: QuestionCompetencyCreate, db: Session = Depends(get_db)):
     return service.create_new_question_competency(db, data)
 

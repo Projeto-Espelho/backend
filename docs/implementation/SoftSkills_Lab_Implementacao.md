@@ -1,5 +1,7 @@
 # SoftSkills Lab — catálogo e execução das atividades
 
+> Registro da etapa do catálogo. O estado atual das trilhas, incentivos e pesquisa está em [Backend_Completo.md](Backend_Completo.md).
+
 Atualização do conteúdo e validação local concluídas em 03/12/2026. Avaliação, cálculo e recomendador preservados; sem alterações no frontend, commit, push ou merge.
 
 ## 1. Diagnóstico inicial, decisões e escopo

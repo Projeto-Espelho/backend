@@ -39,6 +39,14 @@ app.include_router(assessment_versions_router)
 app.include_router(questions_router)
 app.include_router(question_options_router)
 app.include_router(question_competencies_router)
+from app.api.routes.assessment_recovery import router as assessment_recovery_router
+from app.api.routes.learning_paths import router as learning_paths_router
+app.include_router(assessment_recovery_router)
+from app.api.routes.practical import router as practical_router
+from app.api.routes.learning_support import router as learning_support_router
+app.include_router(learning_paths_router)
+app.include_router(practical_router)
+app.include_router(learning_support_router)
 app.include_router(assessments_router)
 app.include_router(activities_router)
 app.include_router(recommendations_router)

@@ -1,0 +1,1132 @@
+{
+  "forms": [
+    {
+      "competency": "comprometimento",
+      "phase": "initial",
+      "title": "Avaliação prática inicial — comprometimento",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Definição de responsabilidades",
+            "scenario": "Você oferece apoio a um colega na preparação de uma proposta comercial. Ele entende que você fará o documento inteiro, mas você reservou tempo apenas para revisar os custos. Qual ação estabelece um compromisso executável?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Confirmar com os envolvidos a entrega específica, quem assume cada parte e o prazo viável."
+              },
+              {
+                "id": "b",
+                "text": "Começar pela parte que você considera mais importante e esclarecer a divisão quando houver uma primeira versão."
+              },
+              {
+                "id": "c",
+                "text": "Comprometer-se a apoiar até a data do evento, deixando os detalhes para quem coordena."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Confirmar entrega, responsabilidade e prazo reduz interpretações divergentes e permite conferir a viabilidade antes de assumir o compromisso."
+          },
+          {
+            "id": "q2",
+            "skill": "Antecipação de impedimentos",
+            "scenario": "Um relatório deve sair na sexta. Na terça, uma fonte avisa que os dados podem chegar apenas na sexta à tarde. Há partes independentes que você consegue adiantar. Como responder ao risco?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Aguardar a confirmação definitiva do impedimento para não preocupar a equipe com uma possibilidade."
+              },
+              {
+                "id": "b",
+                "text": "Entregar a parte disponível no prazo original, decidindo sozinho que ela será suficiente."
+              },
+              {
+                "id": "c",
+                "text": "Adiantar o que é independente, comunicar o risco agora e negociar uma alternativa com prazo de decisão."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Antecipar o risco preserva tempo para negociação; avançar no que é independente ajuda sem transformar uma decisão de escopo compartilhada em escolha unilateral."
+          },
+          {
+            "id": "q3",
+            "skill": "Cumprimento de acordos",
+            "scenario": "Você combinou revisar um orçamento até as 16h. Às 14h surge um pedido de ajuda que parece importante, mas a duração não foi esclarecida. Como colaborar com responsabilidade?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Recusar qualquer nova solicitação até cumprir o acordo, sem investigar se o apoio necessário seria breve."
+              },
+              {
+                "id": "b",
+                "text": "Esclarecer urgência e esforço, verificar a capacidade restante e combinar uma ajuda viável ou outra alternativa."
+              },
+              {
+                "id": "c",
+                "text": "Aceitar o novo pedido e compensar o tempo depois, preservando inicialmente as duas promessas."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Investigar demanda e capacidade permite colaborar sem prometer duas entregas incompatíveis; recusar ou aceitar pode ser apropriado após essa análise."
+          },
+          {
+            "id": "q4",
+            "skill": "Transparência diante de falhas",
+            "scenario": "Você percebe que enviou uma planilha com uma fórmula incorreta. Outras pessoas podem usá-la antes de você terminar a correção. O que fazer primeiro?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Comunicar o erro e seu impacto conhecido, orientar uma contenção possível e propor os próximos passos de correção."
+              },
+              {
+                "id": "b",
+                "text": "Concluir a correção antes de informar, para levar uma solução definitiva à equipe."
+              },
+              {
+                "id": "c",
+                "text": "Informar apenas que houve um problema e aguardar que o responsável distribua todas as ações."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Transparência precoce permite conter efeitos e organizar a recuperação. Informar limites de certeza e propor ações evita tanto ocultação quanto transferência integral da responsabilidade."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "comprometimento",
+      "phase": "final",
+      "title": "Avaliação prática final — comprometimento",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Definição de responsabilidades",
+            "scenario": "Na organização de um treinamento, você aceita ajudar com os materiais. A coordenação espera que você também faça as inscrições, tarefa que não foi discutida. Como definir sua contribuição?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Começar pela parte que você considera mais importante e esclarecer a divisão quando houver uma primeira versão."
+              },
+              {
+                "id": "b",
+                "text": "Comprometer-se a apoiar até a data do evento, deixando os detalhes para quem coordena."
+              },
+              {
+                "id": "c",
+                "text": "Confirmar com os envolvidos a entrega específica, quem assume cada parte e o prazo viável."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Confirmar entrega, responsabilidade e prazo reduz interpretações divergentes e permite conferir a viabilidade antes de assumir o compromisso."
+          },
+          {
+            "id": "q2",
+            "skill": "Antecipação de impedimentos",
+            "scenario": "Você prepara uma demonstração para quinta-feira. Na segunda, descobre que uma licença necessária pode não ser liberada a tempo, mas existe uma demonstração reduzida possível. Qual encaminhamento é mais adequado?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Entregar a parte disponível no prazo original, decidindo sozinho que ela será suficiente."
+              },
+              {
+                "id": "b",
+                "text": "Adiantar o que é independente, comunicar o risco agora e negociar uma alternativa com prazo de decisão."
+              },
+              {
+                "id": "c",
+                "text": "Aguardar a confirmação definitiva do impedimento para não preocupar a equipe com uma possibilidade."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Antecipar o risco preserva tempo para negociação; avançar no que é independente ajuda sem transformar uma decisão de escopo compartilhada em escolha unilateral."
+          },
+          {
+            "id": "q3",
+            "skill": "Cumprimento de acordos",
+            "scenario": "Uma análise sob sua responsabilidade precisa ser entregue hoje. Um colega pede apoio em uma reunião extra cujo objetivo não está claro. Qual resposta preserva seus acordos?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Esclarecer urgência e esforço, verificar a capacidade restante e combinar uma ajuda viável ou outra alternativa."
+              },
+              {
+                "id": "b",
+                "text": "Aceitar o novo pedido e compensar o tempo depois, preservando inicialmente as duas promessas."
+              },
+              {
+                "id": "c",
+                "text": "Recusar qualquer nova solicitação até cumprir o acordo, sem investigar se o apoio necessário seria breve."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Investigar demanda e capacidade permite colaborar sem prometer duas entregas incompatíveis; recusar ou aceitar pode ser apropriado após essa análise."
+          },
+          {
+            "id": "q4",
+            "skill": "Transparência diante de falhas",
+            "scenario": "Uma configuração feita por você afetou a preparação de uma entrega coletiva. A equipe ainda não percebeu e sua estimativa de correção é incerta. Qual resposta favorece a recuperação?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Concluir a correção antes de informar, para levar uma solução definitiva à equipe."
+              },
+              {
+                "id": "b",
+                "text": "Informar apenas que houve um problema e aguardar que o responsável distribua todas as ações."
+              },
+              {
+                "id": "c",
+                "text": "Comunicar o erro e seu impacto conhecido, orientar uma contenção possível e propor os próximos passos de correção."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Transparência precoce permite conter efeitos e organizar a recuperação. Informar limites de certeza e propor ações evita tanto ocultação quanto transferência integral da responsabilidade."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "gestao_tempo",
+      "phase": "initial",
+      "title": "Avaliação prática inicial — gestao tempo",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Planejamento realista",
+            "scenario": "Seu dia tem três horas livres. As tarefas previstas exigem aproximadamente cinco horas e uma delas depende de confirmação externa. Como planejar?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Estimar esforço e dependências, reservar margem e negociar quais entregas cabem no tempo disponível."
+              },
+              {
+                "id": "b",
+                "text": "Distribuir todas as tarefas nos horários livres, reduzindo igualmente o tempo estimado de cada uma."
+              },
+              {
+                "id": "c",
+                "text": "Iniciar pela tarefa mais rápida e manter os demais prazos até verificar o rendimento do dia."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Um plano realista confronta esforço, dependências e capacidade; não transforma falta de tempo em estimativas menores sem evidência."
+          },
+          {
+            "id": "q2",
+            "skill": "Priorização",
+            "scenario": "Uma tarefa de dez minutos tem prazo flexível. Outra bloqueia o trabalho de três colegas e vence hoje. Há ainda uma melhoria importante para o próximo mês. Qual critério usar primeiro?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Resolver primeiro todas as tarefas curtas para reduzir a quantidade de itens pendentes."
+              },
+              {
+                "id": "b",
+                "text": "Seguir a ordem em que os pedidos chegaram, mantendo um critério fácil de explicar."
+              },
+              {
+                "id": "c",
+                "text": "Comparar prazo, impacto e dependências, priorizando o bloqueio atual e alinhando as demais entregas."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Prazo, impacto e dependências justificam a prioridade do bloqueio; duração e ordem de chegada ajudam a organizar, mas não substituem esses critérios."
+          },
+          {
+            "id": "q3",
+            "skill": "Organização de demandas",
+            "scenario": "Uma entrega precisa de coleta de dados, análise e revisão. A revisão depende da análise, mas pode ser agendada com antecedência. Como organizar o trabalho?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Concluir o trabalho individual antes de procurar quem fará a revisão, para apresentar algo completo."
+              },
+              {
+                "id": "b",
+                "text": "Mapear a sequência de dependências e reservar antecipadamente o momento de revisão ou aprovação."
+              },
+              {
+                "id": "c",
+                "text": "Executar cada etapa conforme surgir tempo, buscando manter todas simultaneamente em andamento."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Conhecer dependências permite ordenar o trabalho e reservar recursos escassos antes que a espera comprometa a entrega."
+          },
+          {
+            "id": "q4",
+            "skill": "Adaptação a imprevistos",
+            "scenario": "No meio do dia, um incidente consome metade do período reservado a uma entrega. O prazo original continua anunciado. Como replanejar?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Recalcular a capacidade restante e negociar prioridade, escopo ou prazo, comunicando o novo plano."
+              },
+              {
+                "id": "b",
+                "text": "Manter o plano original e tentar executar as partes restantes mais rapidamente."
+              },
+              {
+                "id": "c",
+                "text": "Remover a revisão ou outra etapa por decisão própria para preservar a data anunciada."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Replanejar exige explicitar a capacidade que mudou e negociar consequências. Reduzir qualidade ou manter promessas inviáveis sem alinhamento transfere o risco aos envolvidos."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "gestao_tempo",
+      "phase": "final",
+      "title": "Avaliação prática final — gestao tempo",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Planejamento realista",
+            "scenario": "Você dispõe de dois blocos de trabalho esta semana, mas estimou três blocos para preparar uma apresentação e revisar um contrato. Uma reunião ainda pode ocupar parte desse tempo. Qual plano é mais realista?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Distribuir todas as tarefas nos horários livres, reduzindo igualmente o tempo estimado de cada uma."
+              },
+              {
+                "id": "b",
+                "text": "Iniciar pela tarefa mais rápida e manter os demais prazos até verificar o rendimento do dia."
+              },
+              {
+                "id": "c",
+                "text": "Estimar esforço e dependências, reservar margem e negociar quais entregas cabem no tempo disponível."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Um plano realista confronta esforço, dependências e capacidade; não transforma falta de tempo em estimativas menores sem evidência."
+          },
+          {
+            "id": "q2",
+            "skill": "Priorização",
+            "scenario": "Você recebe um ajuste visual sem prazo imediato, uma correção que impede o atendimento de clientes hoje e um estudo para o próximo trimestre. Como definir a ordem inicial?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Seguir a ordem em que os pedidos chegaram, mantendo um critério fácil de explicar."
+              },
+              {
+                "id": "b",
+                "text": "Comparar prazo, impacto e dependências, priorizando o bloqueio atual e alinhando as demais entregas."
+              },
+              {
+                "id": "c",
+                "text": "Resolver primeiro todas as tarefas curtas para reduzir a quantidade de itens pendentes."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Prazo, impacto e dependências justificam a prioridade do bloqueio; duração e ordem de chegada ajudam a organizar, mas não substituem esses critérios."
+          },
+          {
+            "id": "q3",
+            "skill": "Organização de demandas",
+            "scenario": "Para publicar um guia, a equipe precisa reunir informações, redigir e obter aprovação. O aprovador tem agenda limitada. Qual organização reduz o risco de retrabalho e espera?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mapear a sequência de dependências e reservar antecipadamente o momento de revisão ou aprovação."
+              },
+              {
+                "id": "b",
+                "text": "Executar cada etapa conforme surgir tempo, buscando manter todas simultaneamente em andamento."
+              },
+              {
+                "id": "c",
+                "text": "Concluir o trabalho individual antes de procurar quem fará a revisão, para apresentar algo completo."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Conhecer dependências permite ordenar o trabalho e reservar recursos escassos antes que a espera comprometa a entrega."
+          },
+          {
+            "id": "q4",
+            "skill": "Adaptação a imprevistos",
+            "scenario": "Uma reunião necessária se prolonga e elimina o bloco destinado à revisão de um material que será usado amanhã. Há uma versão mínima possível. Qual encaminhamento é mais adequado?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Manter o plano original e tentar executar as partes restantes mais rapidamente."
+              },
+              {
+                "id": "b",
+                "text": "Remover a revisão ou outra etapa por decisão própria para preservar a data anunciada."
+              },
+              {
+                "id": "c",
+                "text": "Recalcular a capacidade restante e negociar prioridade, escopo ou prazo, comunicando o novo plano."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Replanejar exige explicitar a capacidade que mudou e negociar consequências. Reduzir qualidade ou manter promessas inviáveis sem alinhamento transfere o risco aos envolvidos."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "gestao_estresse",
+      "phase": "initial",
+      "title": "Avaliação prática inicial — gestao estresse",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Reconhecimento de pressão",
+            "scenario": "Uma profissional recebe pedidos simultâneos, percebe dificuldade de concentração e começa a responder de forma irritada. Qual leitura ajuda a decidir uma ação?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Distinguir condições de pressão e sinais percebidos, verificando prioridades e necessidade de apoio."
+              },
+              {
+                "id": "b",
+                "text": "Considerar que os sinais serão resolvidos assim que a pessoa se habituar ao ritmo de demandas."
+              },
+              {
+                "id": "c",
+                "text": "Focar somente em técnicas individuais de atenção, mantendo as demandas sem revisão."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Distinguir condições e sinais permite agir sobre a organização do trabalho sem fazer diagnósticos ou atribuir a sobrecarga apenas à pessoa."
+          },
+          {
+            "id": "q2",
+            "skill": "Respostas ponderadas",
+            "scenario": "Durante uma reunião, uma crítica inesperada ao seu trabalho provoca uma reação intensa. Você ainda não compreendeu qual parte está sendo questionada. Como responder?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Apresentar imediatamente todas as razões da sua decisão para evitar que se consolide uma impressão incorreta."
+              },
+              {
+                "id": "b",
+                "text": "Encerrar a conversa e não retomá-la, evitando uma resposta impulsiva."
+              },
+              {
+                "id": "c",
+                "text": "Fazer uma breve pausa, pedir fatos específicos e escolher um encaminhamento respeitoso para a conversa."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Pausa e esclarecimento permitem compreender a crítica e responder com intenção. Defender-se pode ser legítimo, mas antes de conhecer o ponto questionado há maior risco de ampliar o conflito."
+          },
+          {
+            "id": "q3",
+            "skill": "Controle e influência",
+            "scenario": "Uma falha de fornecedor já ocorreu. Você pode reorganizar suas tarefas, mas o novo prazo depende de aprovação da gestão. Como distribuir suas ações?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Assumir sozinho as mudanças de prazo ou recursos para reduzir rapidamente a incerteza."
+              },
+              {
+                "id": "b",
+                "text": "Executar o que está sob sua autonomia, solicitar as decisões necessárias e adaptar o plano aos efeitos externos."
+              },
+              {
+                "id": "c",
+                "text": "Esperar que todas as decisões externas estejam resolvidas antes de reorganizar o próprio trabalho."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Agir no que se controla, negociar o que depende de terceiros e adaptar-se ao ocorrido evita tanto paralisia quanto decisões fora da própria autonomia."
+          },
+          {
+            "id": "q4",
+            "skill": "Negociação de recursos e apoio",
+            "scenario": "Dois colegas estão ausentes e você recebe mais entregas do que consegue realizar no expediente. Todas são chamadas de urgentes. Qual resposta oferece uma base responsável para decidir?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Apresentar capacidade, esforço e impactos e negociar ordem, apoio ou ajuste de escopo e prazo."
+              },
+              {
+                "id": "b",
+                "text": "Aceitar as demandas e informar no fim do dia quais não puderam ser concluídas."
+              },
+              {
+                "id": "c",
+                "text": "Escolher sozinho as entregas de maior interesse e pedir apoio apenas se houver reclamação."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Explicitar capacidade e impactos permite decisões compartilhadas sobre trabalho viável. Gerenciar pressão não exige aceitar qualquer volume nem ocultar os riscos."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "gestao_estresse",
+      "phase": "final",
+      "title": "Avaliação prática final — gestao estresse",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Reconhecimento de pressão",
+            "scenario": "Após vários prazos incompatíveis, um integrante da equipe relata retrabalho e dificuldade para manter atenção. Como interpretar a situação para organizar apoio?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Considerar que os sinais serão resolvidos assim que a pessoa se habituar ao ritmo de demandas."
+              },
+              {
+                "id": "b",
+                "text": "Focar somente em técnicas individuais de atenção, mantendo as demandas sem revisão."
+              },
+              {
+                "id": "c",
+                "text": "Distinguir condições de pressão e sinais percebidos, verificando prioridades e necessidade de apoio."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Distinguir condições e sinais permite agir sobre a organização do trabalho sem fazer diagnósticos ou atribuir a sobrecarga apenas à pessoa."
+          },
+          {
+            "id": "q2",
+            "skill": "Respostas ponderadas",
+            "scenario": "Um cliente questiona uma entrega em tom incisivo diante da equipe. Você percebe vontade de se defender antes de ouvir os detalhes. Qual primeira resposta tende a esclarecer a situação?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Encerrar a conversa e não retomá-la, evitando uma resposta impulsiva."
+              },
+              {
+                "id": "b",
+                "text": "Fazer uma breve pausa, pedir fatos específicos e escolher um encaminhamento respeitoso para a conversa."
+              },
+              {
+                "id": "c",
+                "text": "Apresentar imediatamente todas as razões da sua decisão para evitar que se consolide uma impressão incorreta."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Pausa e esclarecimento permitem compreender a crítica e responder com intenção. Defender-se pode ser legítimo, mas antes de conhecer o ponto questionado há maior risco de ampliar o conflito."
+          },
+          {
+            "id": "q3",
+            "skill": "Controle e influência",
+            "scenario": "Um sistema externo ficou indisponível. Você pode comunicar o bloqueio e adiantar uma parte do trabalho; contratar uma alternativa depende da coordenação. Qual estratégia combina controle e influência?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Executar o que está sob sua autonomia, solicitar as decisões necessárias e adaptar o plano aos efeitos externos."
+              },
+              {
+                "id": "b",
+                "text": "Esperar que todas as decisões externas estejam resolvidas antes de reorganizar o próprio trabalho."
+              },
+              {
+                "id": "c",
+                "text": "Assumir sozinho as mudanças de prazo ou recursos para reduzir rapidamente a incerteza."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Agir no que se controla, negociar o que depende de terceiros e adaptar-se ao ocorrido evita tanto paralisia quanto decisões fora da própria autonomia."
+          },
+          {
+            "id": "q4",
+            "skill": "Negociação de recursos e apoio",
+            "scenario": "Uma demanda adicional chega quando sua capacidade já está comprometida com entregas combinadas. A gestão ainda não conhece o esforço necessário. Como tratar a situação?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Aceitar as demandas e informar no fim do dia quais não puderam ser concluídas."
+              },
+              {
+                "id": "b",
+                "text": "Escolher sozinho as entregas de maior interesse e pedir apoio apenas se houver reclamação."
+              },
+              {
+                "id": "c",
+                "text": "Apresentar capacidade, esforço e impactos e negociar ordem, apoio ou ajuste de escopo e prazo."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Explicitar capacidade e impactos permite decisões compartilhadas sobre trabalho viável. Gerenciar pressão não exige aceitar qualquer volume nem ocultar os riscos."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "comunicacao",
+      "phase": "initial",
+      "title": "Avaliação prática inicial — comunicacao",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Clareza",
+            "scenario": "Você precisa solicitar um arquivo revisado para uma reunião amanhã às 10h. Há várias versões e formatos possíveis. Qual mensagem oferece informação suficiente?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Informar o contexto, identificar exatamente o material e o formato esperado e estabelecer um prazo compatível com o uso."
+              },
+              {
+                "id": "b",
+                "text": "Pedir o material com urgência e deixar o destinatário decidir qual versão parece mais recente."
+              },
+              {
+                "id": "c",
+                "text": "Explicar detalhadamente a importância da reunião ou relatório, presumindo que a entrega já esteja clara."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Contexto, objeto, formato e prazo reduzem suposições; explicar importância sem definir a ação ainda pode gerar uma entrega inadequada."
+          },
+          {
+            "id": "q2",
+            "skill": "Escuta ativa",
+            "scenario": "Um colega diz que recebeu orientações contraditórias e não sabe como continuar uma tarefa. Qual primeira ação favorece compreender a dificuldade?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Explicar como você costuma resolver a tarefa, oferecendo rapidamente um caminho conhecido."
+              },
+              {
+                "id": "b",
+                "text": "Assumir a parte em dúvida para manter a entrega em andamento sem prolongar a conversa."
+              },
+              {
+                "id": "c",
+                "text": "Pedir que descreva as orientações recebidas, as diferenças e o impacto na execução."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Investigar as orientações e seus efeitos identifica a origem do problema antes de propor solução; assumir ou aconselhar imediatamente pode deixar a contradição intacta."
+          },
+          {
+            "id": "q3",
+            "skill": "Confirmação de entendimento",
+            "scenario": "Você transfere uma tarefa com prazo na quinta. O destinatário responde que entregará na sexta. Como fechar o acordo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Aceitar a interpretação recebida para evitar constrangimento e ajustar as consequências depois."
+              },
+              {
+                "id": "b",
+                "text": "Retomar o ponto divergente de forma objetiva, esclarecer o combinado e pedir nova confirmação de entendimento e viabilidade."
+              },
+              {
+                "id": "c",
+                "text": "Repetir a mensagem original integralmente, presumindo que uma segunda leitura resolverá a diferença."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Explicitar a divergência e confirmar o acordo fecha o ciclo da comunicação; repetir ou aceitar sem esclarecer não garante compreensão compartilhada."
+          },
+          {
+            "id": "q4",
+            "skill": "Adaptação da mensagem",
+            "scenario": "Uma falha técnica afetará uma entrega. A equipe precisa dos detalhes para corrigir, e o cliente precisa saber o impacto. Ainda não há prazo confiável. Como comunicar?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Manter os mesmos fatos, adaptar os detalhes às decisões de cada público e explicitar incertezas e próxima atualização."
+              },
+              {
+                "id": "b",
+                "text": "Enviar o mesmo relatório técnico completo a todos para evitar diferenças entre mensagens."
+              },
+              {
+                "id": "c",
+                "text": "Resumir a situação para todos e informar uma previsão otimista para reduzir a preocupação."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Adaptar o detalhe facilita a compreensão sem alterar fatos. Separar incertezas e combinar atualização evita expectativas que ainda não podem ser sustentadas."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "comunicacao",
+      "phase": "final",
+      "title": "Avaliação prática final — comunicacao",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Clareza",
+            "scenario": "Um colega precisa enviar dados para consolidar um relatório na sexta às 14h. Existem períodos de referência diferentes e formatos incompatíveis. Qual estrutura torna o pedido executável?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Pedir o material com urgência e deixar o destinatário decidir qual versão parece mais recente."
+              },
+              {
+                "id": "b",
+                "text": "Explicar detalhadamente a importância da reunião ou relatório, presumindo que a entrega já esteja clara."
+              },
+              {
+                "id": "c",
+                "text": "Informar o contexto, identificar exatamente o material e o formato esperado e estabelecer um prazo compatível com o uso."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Contexto, objeto, formato e prazo reduzem suposições; explicar importância sem definir a ação ainda pode gerar uma entrega inadequada."
+          },
+          {
+            "id": "q2",
+            "skill": "Escuta ativa",
+            "scenario": "Uma integrante da equipe relata que as expectativas sobre uma entrega mudaram, mas não consegue identificar qual orientação seguir. Como iniciar a conversa?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Assumir a parte em dúvida para manter a entrega em andamento sem prolongar a conversa."
+              },
+              {
+                "id": "b",
+                "text": "Pedir que descreva as orientações recebidas, as diferenças e o impacto na execução."
+              },
+              {
+                "id": "c",
+                "text": "Explicar como você costuma resolver a tarefa, oferecendo rapidamente um caminho conhecido."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Investigar as orientações e seus efeitos identifica a origem do problema antes de propor solução; assumir ou aconselhar imediatamente pode deixar a contradição intacta."
+          },
+          {
+            "id": "q3",
+            "skill": "Confirmação de entendimento",
+            "scenario": "Após explicar que uma revisão deve incluir três seções, você ouve que o colega revisará apenas a primeira. Qual resposta reduz a chance de novo desencontro?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Retomar o ponto divergente de forma objetiva, esclarecer o combinado e pedir nova confirmação de entendimento e viabilidade."
+              },
+              {
+                "id": "b",
+                "text": "Repetir a mensagem original integralmente, presumindo que uma segunda leitura resolverá a diferença."
+              },
+              {
+                "id": "c",
+                "text": "Aceitar a interpretação recebida para evitar constrangimento e ajustar as consequências depois."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Explicitar a divergência e confirmar o acordo fecha o ciclo da comunicação; repetir ou aceitar sem esclarecer não garante compreensão compartilhada."
+          },
+          {
+            "id": "q4",
+            "skill": "Adaptação da mensagem",
+            "scenario": "Uma mudança operacional afeta um serviço. A gestão precisa decidir recursos, enquanto os usuários precisam saber o que podem fazer agora. Como preparar as atualizações?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Enviar o mesmo relatório técnico completo a todos para evitar diferenças entre mensagens."
+              },
+              {
+                "id": "b",
+                "text": "Resumir a situação para todos e informar uma previsão otimista para reduzir a preocupação."
+              },
+              {
+                "id": "c",
+                "text": "Manter os mesmos fatos, adaptar os detalhes às decisões de cada público e explicitar incertezas e próxima atualização."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Adaptar o detalhe facilita a compreensão sem alterar fatos. Separar incertezas e combinar atualização evita expectativas que ainda não podem ser sustentadas."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "motivacao",
+      "phase": "initial",
+      "title": "Avaliação prática inicial — motivacao",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Objetivos significativos",
+            "scenario": "Você decide desenvolver uma habilidade porque ela aparece em muitas recomendações, mas ainda não sabe onde a utilizará. Qual reflexão ajuda a escolher o objetivo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Identificar uma situação em que a habilidade será útil e relacionar o benefício às suas próprias razões e necessidades."
+              },
+              {
+                "id": "b",
+                "text": "Priorizar a habilidade com maior reconhecimento externo, deixando os usos concretos para depois."
+              },
+              {
+                "id": "c",
+                "text": "Escolher a habilidade mais simples de praticar, mesmo sem relação com um objetivo que você considera importante."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Relacionar uso concreto e razões próprias dá sentido à escolha, sem pressupor que prestígio ou facilidade sejam motivos suficientes para todas as pessoas."
+          },
+          {
+            "id": "q2",
+            "skill": "Iniciativa",
+            "scenario": "Melhorar apresentações parece um objetivo amplo e você adia o começo há semanas. Hoje há dez minutos disponíveis. Qual decisão facilita iniciar?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Aguardar um período livre maior para desenvolver um plano completo antes da primeira prática."
+              },
+              {
+                "id": "b",
+                "text": "Anunciar um objetivo ambicioso à equipe para aumentar o compromisso, sem definir ainda o primeiro passo."
+              },
+              {
+                "id": "c",
+                "text": "Definir uma pequena ação observável, com horário e material necessários, que caiba no tempo disponível."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Uma ação pequena com ocasião definida reduz a distância entre intenção e execução; o plano pode evoluir com evidências da prática."
+          },
+          {
+            "id": "q3",
+            "skill": "Continuidade sustentável",
+            "scenario": "Depois de duas semanas praticando, seu entusiasmo diminui e os resultados parecem pequenos. Qual ajuste favorece continuidade com condições realistas?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Interromper até sentir a mesma vontade do início, sem estabelecer quando rever a decisão."
+              },
+              {
+                "id": "b",
+                "text": "Rever expectativas, observar pequenos avanços e definir uma versão reduzida da prática ou uma pausa com revisão planejada."
+              },
+              {
+                "id": "c",
+                "text": "Aumentar bastante a duração das práticas para compensar a redução de entusiasmo."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Ajustar esforço e expectativas permite continuidade sustentável ou pausa deliberada; entusiasmo constante não é requisito, e aumentar carga nem sempre é viável."
+          },
+          {
+            "id": "q4",
+            "skill": "Adaptação de estratégias",
+            "scenario": "Um mês de esforço não produziu o resultado esperado. Há indícios de que uma etapa funciona e outra consome muito tempo sem contribuir. O que fazer?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Analisar evidências e recursos, decidir o que manter ou mudar e definir um indicador e momento de revisão."
+              },
+              {
+                "id": "b",
+                "text": "Persistir com a mesma estratégia por mais tempo para garantir que o esforço anterior não seja desperdiçado."
+              },
+              {
+                "id": "c",
+                "text": "Abandonar o objetivo ao constatar resultados menores que o esperado, sem examinar alternativas ou relevância atual."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Analisar evidências permite adaptar, pausar ou encerrar com autonomia. A decisão deve considerar o valor atual do objetivo e os custos, não apenas o esforço já investido."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "motivacao",
+      "phase": "final",
+      "title": "Avaliação prática final — motivacao",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Objetivos significativos",
+            "scenario": "Você considera aprender uma nova ferramenta porque colegas começaram a usá-la. Seu tempo de prática é limitado. Como decidir se esse desenvolvimento faz sentido agora?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Priorizar a habilidade com maior reconhecimento externo, deixando os usos concretos para depois."
+              },
+              {
+                "id": "b",
+                "text": "Escolher a habilidade mais simples de praticar, mesmo sem relação com um objetivo que você considera importante."
+              },
+              {
+                "id": "c",
+                "text": "Identificar uma situação em que a habilidade será útil e relacionar o benefício às suas próprias razões e necessidades."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Relacionar uso concreto e razões próprias dá sentido à escolha, sem pressupor que prestígio ou facilidade sejam motivos suficientes para todas as pessoas."
+          },
+          {
+            "id": "q2",
+            "skill": "Iniciativa",
+            "scenario": "Você quer escrever relatórios mais claros, mas ainda não organizou um plano completo. Tem um intervalo curto de trabalho reservado amanhã. Qual primeira ação é mais executável?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Anunciar um objetivo ambicioso à equipe para aumentar o compromisso, sem definir ainda o primeiro passo."
+              },
+              {
+                "id": "b",
+                "text": "Definir uma pequena ação observável, com horário e material necessários, que caiba no tempo disponível."
+              },
+              {
+                "id": "c",
+                "text": "Aguardar um período livre maior para desenvolver um plano completo antes da primeira prática."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Uma ação pequena com ocasião definida reduz a distância entre intenção e execução; o plano pode evoluir com evidências da prática."
+          },
+          {
+            "id": "q3",
+            "skill": "Continuidade sustentável",
+            "scenario": "Você mantém uma prática de desenvolvimento, mas uma semana mais exigente reduziu sua disposição. Ainda considera o objetivo relevante. Como adaptar o esforço?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Rever expectativas, observar pequenos avanços e definir uma versão reduzida da prática ou uma pausa com revisão planejada."
+              },
+              {
+                "id": "b",
+                "text": "Aumentar bastante a duração das práticas para compensar a redução de entusiasmo."
+              },
+              {
+                "id": "c",
+                "text": "Interromper até sentir a mesma vontade do início, sem estabelecer quando rever a decisão."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Ajustar esforço e expectativas permite continuidade sustentável ou pausa deliberada; entusiasmo constante não é requisito, e aumentar carga nem sempre é viável."
+          },
+          {
+            "id": "q4",
+            "skill": "Adaptação de estratégias",
+            "scenario": "Um projeto de desenvolvimento tem avanços parciais, mas um obstáculo persiste. Surgiu uma alternativa de baixo custo que ainda não foi testada. Como escolher o próximo passo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Persistir com a mesma estratégia por mais tempo para garantir que o esforço anterior não seja desperdiçado."
+              },
+              {
+                "id": "b",
+                "text": "Abandonar o objetivo ao constatar resultados menores que o esperado, sem examinar alternativas ou relevância atual."
+              },
+              {
+                "id": "c",
+                "text": "Analisar evidências e recursos, decidir o que manter ou mudar e definir um indicador e momento de revisão."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Analisar evidências permite adaptar, pausar ou encerrar com autonomia. A decisão deve considerar o valor atual do objetivo e os custos, não apenas o esforço já investido."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "assertividade",
+      "phase": "initial",
+      "title": "Avaliação prática inicial — assertividade",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Expressão de opiniões",
+            "scenario": "Você tem uma sugestão diferente da maioria e identifica um risco concreto no plano discutido. Como apresentar sua opinião?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Descrever a observação, explicar a preocupação e propor que o grupo avalie uma alternativa concreta."
+              },
+              {
+                "id": "b",
+                "text": "Guardar a opinião até que alguém apresente a mesma preocupação, evitando interromper o consenso."
+              },
+              {
+                "id": "c",
+                "text": "Apontar que a decisão está mal pensada e pedir que as pessoas reconsiderem antes de explicar o risco."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Expressar observações e uma proposta permite participar com respeito; a discordância pode ser direta sem desqualificar as pessoas."
+          },
+          {
+            "id": "q2",
+            "skill": "Estabelecimento de limites",
+            "scenario": "Um pedido não urgente chega durante seu intervalo de descanso. Você não deseja interrompê-lo. Como responder?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Aceitar o pedido para preservar a colaboração e tentar recuperar o tempo mais tarde."
+              },
+              {
+                "id": "b",
+                "text": "Apresentar uma longa justificativa pessoal para que a outra pessoa decida se seu limite é aceitável."
+              },
+              {
+                "id": "c",
+                "text": "Informar de forma clara e respeitosa que não pode atender naquele momento, oferecendo alternativa somente se ela for viável."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Uma indisponibilidade pode ser comunicada diretamente, sem exposição privada. Alternativas são úteis quando reais, mas não constituem uma obrigação para que a recusa seja legítima."
+          },
+          {
+            "id": "q3",
+            "skill": "Discordância respeitosa",
+            "scenario": "Ao questionar uma solução, você ouve: “Estamos perdendo tempo com uma decisão já tomada.” Como sustentar o diálogo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Retirar a preocupação sem esclarecê-la, para evitar prolongar uma conversa desconfortável."
+              },
+              {
+                "id": "b",
+                "text": "Reconhecer a necessidade de avançar, retomar o fato específico que preocupa e propor um encaminhamento breve para avaliá-lo."
+              },
+              {
+                "id": "c",
+                "text": "Defender a qualidade das suas contribuições anteriores para demonstrar que a crítica ao seu comportamento é injusta."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Retomar fatos e propor um encaminhamento mantém o foco na ideia e preserva o limite, sem transformar a discussão em julgamento pessoal."
+          },
+          {
+            "id": "q4",
+            "skill": "Negociação de conflitos",
+            "scenario": "Um colega interrompe suas apresentações repetidamente e diz que não percebe nenhum problema. Qual resposta favorece um acordo verificável?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Apresentar um exemplo observável, explicar o impacto e combinar uma regra de participação e um momento de revisão."
+              },
+              {
+                "id": "b",
+                "text": "Discutir primeiro se a intenção da pessoa foi dominar a conversa, para depois decidir uma regra."
+              },
+              {
+                "id": "c",
+                "text": "Adaptar sua participação sem explicitar o limite, esperando que as interrupções ou decisões antecipadas diminuam."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Fatos, impactos e comportamentos esperados permitem negociar mesmo sem consenso sobre intenções. Se o comportamento persistir, podem ser necessários canais apropriados da organização."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    },
+    {
+      "competency": "assertividade",
+      "phase": "final",
+      "title": "Avaliação prática final — assertividade",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "skill": "Expressão de opiniões",
+            "scenario": "Durante uma decisão de equipe, você percebe uma restrição que ainda não foi considerada. O grupo parece pronto para encerrar a conversa. Como contribuir?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Guardar a opinião até que alguém apresente a mesma preocupação, evitando interromper o consenso."
+              },
+              {
+                "id": "b",
+                "text": "Apontar que a decisão está mal pensada e pedir que as pessoas reconsiderem antes de explicar o risco."
+              },
+              {
+                "id": "c",
+                "text": "Descrever a observação, explicar a preocupação e propor que o grupo avalie uma alternativa concreta."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Expressar observações e uma proposta permite participar com respeito; a discordância pode ser direta sem desqualificar as pessoas."
+          },
+          {
+            "id": "q2",
+            "skill": "Estabelecimento de limites",
+            "scenario": "Uma tarefa adicional é solicitada quando você precisa concluir uma entrega já acordada. Não há capacidade para assumir ambas agora. Qual mensagem comunica seu limite?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Apresentar uma longa justificativa pessoal para que a outra pessoa decida se seu limite é aceitável."
+              },
+              {
+                "id": "b",
+                "text": "Informar de forma clara e respeitosa que não pode atender naquele momento, oferecendo alternativa somente se ela for viável."
+              },
+              {
+                "id": "c",
+                "text": "Aceitar o pedido para preservar a colaboração e tentar recuperar o tempo mais tarde."
+              }
+            ],
+            "reference_option_id": "b",
+            "rationale": "Uma indisponibilidade pode ser comunicada diretamente, sem exposição privada. Alternativas são úteis quando reais, mas não constituem uma obrigação para que a recusa seja legítima."
+          },
+          {
+            "id": "q3",
+            "skill": "Discordância respeitosa",
+            "scenario": "Você sugere rever um procedimento e um colega responde: “Você sempre encontra mais um problema.” Qual resposta mantém o foco na questão?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reconhecer a necessidade de avançar, retomar o fato específico que preocupa e propor um encaminhamento breve para avaliá-lo."
+              },
+              {
+                "id": "b",
+                "text": "Defender a qualidade das suas contribuições anteriores para demonstrar que a crítica ao seu comportamento é injusta."
+              },
+              {
+                "id": "c",
+                "text": "Retirar a preocupação sem esclarecê-la, para evitar prolongar uma conversa desconfortável."
+              }
+            ],
+            "reference_option_id": "a",
+            "rationale": "Retomar fatos e propor um encaminhamento mantém o foco na ideia e preserva o limite, sem transformar a discussão em julgamento pessoal."
+          },
+          {
+            "id": "q4",
+            "skill": "Negociação de conflitos",
+            "scenario": "Decisões que deveriam ser compartilhadas estão sendo anunciadas por uma pessoa antes de ouvir a equipe. Quando você aborda o assunto, ela afirma que só está ajudando. Como negociar?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Discutir primeiro se a intenção da pessoa foi dominar a conversa, para depois decidir uma regra."
+              },
+              {
+                "id": "b",
+                "text": "Adaptar sua participação sem explicitar o limite, esperando que as interrupções ou decisões antecipadas diminuam."
+              },
+              {
+                "id": "c",
+                "text": "Apresentar um exemplo observável, explicar o impacto e combinar uma regra de participação e um momento de revisão."
+              }
+            ],
+            "reference_option_id": "c",
+            "rationale": "Fatos, impactos e comportamentos esperados permitem negociar mesmo sem consenso sobre intenções. Se o comportamento persistir, podem ser necessários canais apropriados da organização."
+          }
+        ],
+        "interpretation": "Medida operacional de desempenho em quatro cenários educativos. A equivalência das formas e a validade pedagógica requerem investigação; o resultado não comprova domínio, personalidade ou desempenho profissional."
+      }
+    }
+  ]
+}

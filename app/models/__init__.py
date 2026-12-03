@@ -26,3 +26,7 @@ from app.models.recommendation import (
 )
 
 from app.models.progress import ActivityAttempt
+
+from app.models.learning import LearningPath, LearningPathItem, LearningJourney, PracticalForm, PracticalSession
+from app.models.engagement import (LearningPreference, LearningGoal, LearningReminder, AchievementDefinition, UserAchievement, LearningChallenge, ChallengeParticipation, EngagementEvent, InteractionSession, ExperienceRating)
+from app.models.research import PersuasionPolicy, PersuasiveProfile, ResearchStudy, ResearchParticipation

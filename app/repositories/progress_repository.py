@@ -37,6 +37,9 @@ def get_owned_attempt(
 def save_attempt(db: Session, attempt: ActivityAttempt) -> ActivityAttempt:
     try:
         db.add(attempt)
+        db.flush()
+        from app.services.learning_effects import synchronize_attempt
+        synchronize_attempt(db, attempt)
         db.commit()
         db.refresh(attempt)
         return attempt

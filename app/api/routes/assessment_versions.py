@@ -1,3 +1,4 @@
+from app.api.dependencies.catalog import require_catalog_operator
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -21,7 +22,7 @@ router = APIRouter(
 
 
 @router.post(
-    "",
+    "", dependencies=[Depends(require_catalog_operator)],
     response_model=AssessmentVersionResponse,
     status_code=status.HTTP_201_CREATED,
 )

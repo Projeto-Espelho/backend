@@ -1,6 +1,8 @@
 # SoftSkills Lab — Backend
 
-A primeira versão oficial do produto é **Assessment Version 1**, com **50 perguntas IPIP → cinco traços Big Five → transformação matricial → seis soft skills → até três recomendações**. O scoring e o recomendador usam `v1`.
+A primeira versão oficial do produto é **Assessment Version 1**, com **50 perguntas IPIP → cinco traços Big Five → transformação matricial → seis soft skills → até três recomendações**. O scoring e o recomendador inicial usam `v1`. O backend também oferece seis trilhas, progressão, recomendações contínuas `learning-v1`, avaliações práticas, personalização persuasiva, incentivos, indicadores e participação científica voluntária.
+
+O [relatório completo do backend](docs/implementation/Backend_Completo.md) documenta as novas APIs, regras, entidades, exemplos e validações. O frontend permanece sem alterações.
 
 FastAPI, SQLAlchemy 2, PostgreSQL/Psycopg, Alembic, Pydantic e JWT. O [relatório técnico](docs/implementation/SoftSkills_Lab_Implementacao.md) contém arquitetura, fórmulas, matriz, contratos e resultados da validação. Os instrumentos anteriores eram protótipos de desenvolvimento e não integram o fluxo oficial; não há dispatch entre implementações antigas e atuais.
 
@@ -18,9 +20,9 @@ alembic check
 uvicorn app.main:app --reload
 ```
 
-O banco **softskills_ipip_complete_dev** foi criado limpo em **localhost:5432**, em 26/11/2026. Toda a cadeia de migrations e dois seeds foram executados. `.env` não foi alterado; a variável acima seleciona o banco no terminal atual. Nenhum banco remoto, Railway ou produção foi acessado. Não foi necessário executar DROP nem importar dados dos protótipos.
+O banco local configurado é `softskills_ipip_complete_dev`, em `localhost:5432`. Em 03/12/2026, recebeu a migration `d043d0ce8f7f` e os novos seeds com preservação integral dos dados existentes. `.env` não foi alterado nesta entrega e nenhum banco remoto foi acessado.
 
-O seed completo cria/confere a avaliação e o catálogo oficial em uma transação. Em banco limpo:
+O seed completo cria/confere avaliação, atividades e definições de aprendizagem em uma transação. Em banco limpo:
 
 | Estrutura | Contagem |
 |---|---:|
@@ -32,6 +34,10 @@ O seed completo cria/confere a avaliação e o catálogo oficial em uma transaç
 | Atividades / ActivityCompetencies | 24 / 24 |
 | Atividades ativas / prontas | 24 / 24 |
 | Cobertura | 4 atividades por competência; 6 por nível |
+| Trilhas / posições | 6 / 24 |
+| Formas práticas / questões situacionais | 12 / 48 |
+| Políticas / conquistas / desafios | 1 / 6 / 1 |
+| Estudos / inscrições criados pelo seed | 0 / 0 |
 
 A base fica sem usuários, sessões, respostas, resultados, recomendações ou tentativas de teste. Repetir o seed não duplica nem modifica uma definição idêntica. Divergências na mesma versão são recusadas, sem sobrescrita ou remoção de dados. `python -m app.seed_assessment` publica apenas a avaliação; `python -m app.seed_activities` importa/confere o catálogo quando as seis competências já existem. O seed exige exatamente uma atividade corrente por competência/nível, versão inteira positiva, active/ready e peso 1. Versões anteriores dos mesmos códigos são preservadas inativas; seus conteúdos e referências não são sobrescritos. Falta, duplicidade ou conteúdo inválido no JSON causam falha; dados persistidos conflitantes são recusados sem sobrescrita ou exclusão.
 
@@ -40,7 +46,9 @@ A base fica sem usuários, sessões, respostas, resultados, recomendações ou t
 - `assessment_definition.py`: único validador IPIP, com 50 questões obrigatórias/ativas, cinco alternativas por questão, um trait por questão e dez questões por trait.
 - `assessment_scoring.py`: único scorer, com `SCORING_VERSION="v1"` e cálculos em Decimal.
 - `assessment_levels.py`: regra compartilhada dos níveis.
-- `recommendation_algorithm.py`: único recomendador, com `ALGORITHM_VERSION="v1"` e seis competências.
+- `recommendation_algorithm.py`: recomendador inicial preservado, com `ALGORITHM_VERSION="v1"` e seis competências.
+- `learning_service.py`: jornadas, acesso por posição, progresso derivado e recomendação contínua `learning-v1`.
+- Serviços próprios separam avaliações práticas, personalização, metas, lembretes, conquistas, apoio social, engajamento e pesquisa.
 
 PersonalityTrait, QuestionTrait e AssessmentTraitScore continuam separados de Competency e AssessmentResultScore. A migration `b7e2f9016a43_ipip_personality_traits.py`, seus IDs e toda a cadeia anterior foram preservados. QuestionCompetency permanece no schema, sem participar do fluxo oficial.
 
@@ -118,10 +126,20 @@ ActivityAttempt preserva execution_state, content_hash, completed_steps, answers
 
 Respostas seguem o tipo da etapa: text, option_id, option_ids, assignments ou allocations. Feedback é predefinido; texto livre não recebe julgamento semântico. Classificação/ordenação/planejamento recebem referências para comparação; o backend valida itens, opções e formato, sem corrigir semanticamente o plano ou impor capacidade aos slots. As atividades de Gestão de Estresse tratam de organização cotidiana de pressão. Não incluem diagnóstico ou tratamento.
 
+## Aprendizagem e APIs complementares
+
+`GET /learning-paths` apresenta seis trilhas, entrada recomendada, bloqueios, atividades realizadas e dois percentuais: jornada obrigatória e cobertura do catálogo. O início é idempotente e congela a avaliação de referência. Níveis inferiores são revisão voluntária. A próxima posição é liberada pela conclusão técnica real, sem alterar scores. O início pelo endpoint antigo de recomendações também verifica essas regras; tentativas anteriores legítimas continuam retomáveis.
+
+`GET /learning-recommendations` fornece até três próximas atividades disponíveis. As runs iniciais continuam imutáveis. As avaliações práticas iniciais/finais têm quatro questões por forma; a evolução é a diferença entre scores práticos, separada do Big Five. Sem pré-teste anterior ao treinamento, a evolução não é mensurada.
+
+Há APIs autenticadas de preferências/perfil persuasivo, metas, lembretes internos, conquistas, desafios voluntários, sinais de interação, satisfação e participação científica. Estudos não são ativados nem usuários inscritos pelo seed. Operação e exportação científica ficam em `python -m app.research_admin`, restrito ao PostgreSQL local. POSTs administrativos antigos de catálogo retornam 403; publicação ocorre pelos seeds/ferramentas locais.
+
+`GET /assessments/current`, `/assessments/latest-result` e `/assessments/history` permitem retomada sem depender dos IDs salvos no navegador. Históricos IPIP são paginados. Contratos completos, matriz persuasiva, exemplos e instruções estão no [relatório do backend](docs/implementation/Backend_Completo.md) e na OpenAPI (`/docs`).
+
 ## Validações e limites
 
-Em 03/12/2026, a API real com PostgreSQL local concluiu as 24 atividades correntes em 36 percursos, cobrindo os 18 caminhos ramificados e 126 etapas. Foram verificados respostas inválidas, ordem/dependências, feedback, reflexão, persistência, retomada, histórico e conclusão a 100%. Os scores de traits e competências permaneceram idênticos. A atualização preservou tentativas antigas e foi idempotente. A validação usou 22 avaliações completas com respostas reais, sem inserir scores sintéticos.
+A validação principal usou PostgreSQL local isolado e serviços reais. Os lotes integrados concluíram 50 tentativas/175 etapas, incluindo as 24 atividades, os 18 caminhos ramificados e todas as 12 formas práticas. Foram validados os quatro níveis de entrada, progressão, revisão, abandono, repetição, evolução positiva/nula/negativa, preferências, incentivos, privacidade e pesquisa. Oito chamadas simultâneas por operação não produziram duplicatas; um erro real de trigger confirmou rollback conjunto da tentativa e dos efeitos.
 
-A interface existente concluiu mais seis atividades, cobrindo os seis tipos principais, com recarregamento, feedback e reflexão. A transação de validação foi revertida e conferida por hash das 20 tabelas. Depois, o catálogo foi publicado no banco local configurado (`softskills_ipip_complete_dev`): 24 disponíveis, 20 versões históricas inativas, usuários e seus dados preservados. Gestão do Tempo foi comparada por hash dos quatro registros completos e por igualdade das linhas do banco.
+Passaram publicação em banco vazio, upgrade com dados anteriores, retomada de tentativa antiga, idempotência dos seeds, Alembic check, hashes de preservação e três testes automatizados existentes compatíveis. Os dados de validação foram revertidos ou removidos exclusivamente dos bancos isolados, com conferência do snapshot. A publicação no banco de uso preservou todas as linhas anteriores.
 
-Três testes existentes passaram. Um teste histórico de injeção de falha no commit falhou também na cópia do código anterior, confirmando problema preexistente; a suíte histórica completa não foi executada. Não foram criados testes permanentes nem alterados frontend, dependências, avaliação, motor ou recomendador. O [relatório completo](docs/implementation/SoftSkills_Lab_Implementacao.md) registra comandos, catálogo, objetivos, hashes, erros e limites. Sem commit, push ou merge.
+Não houve alteração do frontend, questionário, cálculos, matriz, níveis, catálogo de atividades, motor ou recomendador inicial. As novas telas e sinais do frontend ainda precisam de integração. A validade pedagógica, equivalência empírica dos instrumentos e realização do estudo científico são etapas distintas da validação técnica. Sem commit, push ou merge.

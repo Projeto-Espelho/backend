@@ -7,3 +7,4 @@ docs/*
 !docs/implementation/
 docs/implementation/*
 !docs/implementation/SoftSkills_Lab_Implementacao.md
+!docs/implementation/Backend_Completo.md

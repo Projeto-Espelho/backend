@@ -1,0 +1,226 @@
+{
+  "lower_boundary": 40,
+  "upper_boundary": 60,
+  "strategies": {
+    "private_reflection": {
+      "category": "primary_task",
+      "family": "participation",
+      "message": "Reserve um momento individual para refletir sobre uma situação profissional.",
+      "priority": 80,
+      "social": false
+    },
+    "balanced_participation": {
+      "category": "social",
+      "family": "participation",
+      "message": "Escolha entre uma prática individual e uma experiência compartilhada, conforme sua preferência.",
+      "priority": 50,
+      "social": true
+    },
+    "collaboration": {
+      "category": "social",
+      "family": "participation",
+      "message": "Se desejar, participe de uma prática colaborativa e acompanhe o progresso coletivo.",
+      "priority": 60,
+      "social": true
+    },
+    "cooperation": {
+      "category": "social",
+      "family": "participation",
+      "message": "Contribua voluntariamente para um objetivo compartilhado de aprendizagem.",
+      "priority": 70,
+      "social": true
+    },
+    "individual_goals": {
+      "category": "primary_task",
+      "family": "goals",
+      "message": "Defina uma meta pessoal alinhada ao que você deseja desenvolver.",
+      "priority": 50,
+      "social": false
+    },
+    "direct_feedback": {
+      "category": "dialogue",
+      "family": "feedback",
+      "message": "Compare sua decisão com os critérios apresentados e escolha o próximo ajuste.",
+      "priority": 60,
+      "social": false
+    },
+    "balanced_feedback": {
+      "category": "dialogue",
+      "family": "feedback",
+      "message": "Observe o que a prática esclareceu e o que você gostaria de experimentar depois.",
+      "priority": 50,
+      "social": false
+    },
+    "supportive_feedback": {
+      "category": "dialogue",
+      "family": "feedback",
+      "message": "Você pode avançar no seu ritmo e retomar quando houver condições. Use o feedback como referência.",
+      "priority": 100,
+      "social": false
+    },
+    "small_steps": {
+      "category": "primary_task",
+      "family": "pacing",
+      "message": "Escolha uma pequena ação possível para iniciar a próxima prática.",
+      "priority": 80,
+      "social": false
+    },
+    "structured_guidance": {
+      "category": "primary_task",
+      "family": "structure",
+      "message": "Siga uma etapa de cada vez, com objetivo, ação e reflexão claros.",
+      "priority": 70,
+      "social": false
+    },
+    "moderate_goals": {
+      "category": "primary_task",
+      "family": "goals",
+      "message": "Escolha uma meta pequena para o período e ajuste conforme sua disponibilidade.",
+      "priority": 60,
+      "social": false
+    },
+    "detailed_planning": {
+      "category": "primary_task",
+      "family": "planning",
+      "message": "Reserve momentos de prática e acompanhe as entregas previstas.",
+      "priority": 60,
+      "social": false
+    },
+    "self_monitoring": {
+      "category": "primary_task",
+      "family": "monitoring",
+      "message": "Acompanhe o progresso da jornada e as atividades efetivamente realizadas.",
+      "priority": 70,
+      "social": false
+    },
+    "gradual_challenge": {
+      "category": "dialogue",
+      "family": "challenge",
+      "message": "Experimente o próximo passo disponível sem transformar dificuldades em obrigação de desempenho.",
+      "priority": 100,
+      "social": false
+    },
+    "challenge_incentives": {
+      "category": "dialogue",
+      "family": "challenge",
+      "message": "Experimente o próximo cenário disponível e observe como adapta sua estratégia.",
+      "priority": 50,
+      "social": false
+    },
+    "clear_routine": {
+      "category": "primary_task",
+      "family": "variety",
+      "message": "Organize uma rotina clara para praticar em situações contextualizadas.",
+      "priority": 70,
+      "social": false
+    },
+    "moderate_variety": {
+      "category": "primary_task",
+      "family": "variety",
+      "message": "Alterne momentos de prática e reflexão mantendo uma rotina viável.",
+      "priority": 50,
+      "social": false
+    },
+    "scenario_variety": {
+      "category": "primary_task",
+      "family": "variety",
+      "message": "Explore perspectivas diferentes nos cenários disponíveis e compare suas escolhas.",
+      "priority": 60,
+      "social": false
+    },
+    "transparent_recommendations": {
+      "category": "credibility",
+      "family": "transparency",
+      "message": "As sugestões usam sua avaliação de referência e as atividades realmente disponíveis.",
+      "priority": 100,
+      "social": false
+    },
+    "recognition": {
+      "category": "dialogue",
+      "family": "recognition",
+      "message": "Reconheça as práticas concluídas sem confundir progresso com domínio comprovado.",
+      "priority": 50,
+      "social": false
+    },
+    "optional_goals": {
+      "category": "primary_task",
+      "family": "goals",
+      "message": "Você pode aceitar, ajustar ou desativar uma meta de aprendizagem.",
+      "priority": 40,
+      "social": false
+    }
+  },
+  "traits": {
+    "extroversao": {
+      "lower": [
+        "private_reflection"
+      ],
+      "intermediate": [
+        "balanced_participation"
+      ],
+      "upper": [
+        "collaboration"
+      ]
+    },
+    "agradabilidade": {
+      "lower": [
+        "individual_goals",
+        "direct_feedback"
+      ],
+      "intermediate": [
+        "balanced_feedback"
+      ],
+      "upper": [
+        "cooperation"
+      ]
+    },
+    "conscienciosidade": {
+      "lower": [
+        "small_steps",
+        "structured_guidance"
+      ],
+      "intermediate": [
+        "moderate_goals"
+      ],
+      "upper": [
+        "detailed_planning",
+        "self_monitoring"
+      ]
+    },
+    "estabilidade_emocional": {
+      "lower": [
+        "supportive_feedback",
+        "gradual_challenge"
+      ],
+      "intermediate": [
+        "balanced_feedback"
+      ],
+      "upper": [
+        "challenge_incentives"
+      ]
+    },
+    "imaginacao": {
+      "lower": [
+        "clear_routine"
+      ],
+      "intermediate": [
+        "moderate_variety"
+      ],
+      "upper": [
+        "scenario_variety"
+      ]
+    }
+  },
+  "generic": [
+    "structured_guidance",
+    "self_monitoring",
+    "balanced_feedback",
+    "transparent_recommendations",
+    "optional_goals"
+  ],
+  "always": [
+    "transparent_recommendations",
+    "recognition"
+  ],
+  "interpretation": "Hipóteses operacionais de personalização para investigação. Faixas não são percentis, categorias clínicas ou preferências absolutas."
+}

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from uuid import UUID
 
@@ -9,6 +9,8 @@ from app.core.errors import DevelopmentError
 from app.models.progress import ActivityAttempt
 from app.schemas.activity_content import StepSubmission
 from app.services import activity_execution as execution
+from app.services import learning_service
+from app.services.learning_support import lock_user
 from app.repositories import activity_repository, competency_repository, recommendation_repository
 from app.repositories import progress_repository as repository
 from app.schemas.activity import ActivityCompetencySummary
@@ -59,13 +61,30 @@ def start_activity(db: Session, item_id: UUID, user_id: UUID) -> ActivityAttempt
         raise DevelopmentError("Recommended activity competency is no longer available", 409)
     if recommendation_repository.get_item_algorithm_version(db, item) != ALGORITHM_VERSION:
         raise DevelopmentError("Unsupported recommendation algorithm", 409)
+    return start_available_activity(db, user_id, activity, item.id)
+
+
+def start_path_activity(db: Session, user_id: UUID, path_id: UUID, activity_id: UUID) -> ActivityAttemptResponse:
+    path = learning_service.require_path(db, path_id)
+    activity = activity_repository.get_activity_by_id(db, activity_id)
+    if activity is None or learning_service.repo.path_for_activity(db, activity) is None:
+        raise DevelopmentError("Activity not found in learning path", 404)
+    if learning_service.repo.path_for_activity(db, activity).id != path.id:
+        raise DevelopmentError("Activity not found in learning path", 404)
+    return start_available_activity(db, user_id, activity)
+
+
+def start_available_activity(db: Session, user_id: UUID, activity, item_id: UUID | None = None) -> ActivityAttemptResponse:
     repository.lock_user_for_start(db, user_id)
-    attempt = repository.get_active_attempt(db, user_id, item.activity_id)
+    attempt = repository.get_active_attempt(db, user_id, activity.id)
+    # Existing legitimate attempts retain access; only new starts require a current unlock.
+    if attempt is None:
+        learning_service.guard_start(db, user_id, activity)
     now = datetime.now(timezone.utc)
     if attempt is None:
         state = execution.initial_state(activity)
         attempt = ActivityAttempt(
-            user_id=user_id, activity_id=item.activity_id, recommendation_item_id=item.id,
+            user_id=user_id, activity_id=activity.id, recommendation_item_id=item_id,
             status="in_progress", progress_percent=0, started_at=now, execution_state=state,
         )
     else:
@@ -73,6 +92,10 @@ def start_activity(db: Session, item_id: UUID, user_id: UUID) -> ActivityAttempt
     if attempt.status == "not_started":
         attempt.status = "in_progress"
         attempt.started_at = now
+    # Count a resumption only after an actual30-minute gap, not repeated identical starts.
+    if attempt.last_accessed_at and now - attempt.last_accessed_at >= timedelta(minutes=30):
+        from app.services.engagement_service import record_event
+        record_event(db, user_id, "activity_resumed", f"resume:{attempt.id}:{now.isoformat()}", {"attempt_id": str(attempt.id)})
     # Keep the original attribution when another item references the same active activity.
     attempt.last_accessed_at = now
     repository.save_attempt(db, attempt)
@@ -80,6 +103,7 @@ def start_activity(db: Session, item_id: UUID, user_id: UUID) -> ActivityAttempt
 
 
 def require_owned_attempt(db: Session, attempt_id: UUID, user_id: UUID) -> ActivityAttempt:
+    lock_user(db, user_id)
     attempt = repository.get_owned_attempt(db, attempt_id, user_id, lock=True)
     if attempt is None:
         raise DevelopmentError("Activity attempt not found", 404)
