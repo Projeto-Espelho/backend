@@ -8,7 +8,7 @@ FastAPI, SQLAlchemy 2, PostgreSQL/Psycopg, Alembic, Pydantic e JWT. O [relatóri
 
 ## Ambiente local
 
-Na pasta `backend/`, utilize o ambiente virtual e configure as variáveis de PostgreSQL/JWT conforme `.env.example`. Preserve `.env` existente e não o versione.
+Na pasta `backend/`, use Python 3.10–3.13 (CrewAI 1.15.50 não suporta Python 3.14), utilize o ambiente virtual e configure as variáveis de PostgreSQL/JWT conforme `.env.example`. Para avaliar respostas abertas, configure `GOOGLE_API_KEY` ou `GEMINI_API_KEY`; `CREWAI_MODEL` é opcional e usa `gemini/gemini-2.5-flash` por padrão. Preserve `.env` existente e não o versione.
 
 ```bash
 source .venv/bin/activate
@@ -91,7 +91,7 @@ Os traços vêm do instrumento IPIP utilizado no projeto; as soft skills são í
 | GET | /activities e /activities/{activity_id} | Catálogo ativo |
 | POST | /recommendation-items/{item_id}/start | Inicia/retoma prática |
 | GET | /activity-attempts e /activity-attempts/{attempt_id} | Histórico e retomada |
-| POST | /activity-attempts/{attempt_id}/steps/{step_id} | Resposta tipada e progresso calculado pelo backend |
+| POST | /activity-attempts/{attempt_id}/steps/{step_id} | Resposta tipada, feedback e `passed` para respostas abertas; progresso calculado pelo backend |
 
 As rotas de avaliação, resultados e prática exigem JWT. O questionário não expõe score, value, trait ou reverse_keyed. O retorno das perguntas mantém id/code/text/sort_order/is_required e options id/text/sort_order. A submissão continua:
 
@@ -107,7 +107,7 @@ Runs são imutáveis por `(assessment_result_id, algorithm_version)`. POST repet
 
 ## Catálogo e execução
 
-O catálogo oficial contém exclusivamente Comprometimento, Gestão de Tempo, Gestão de Estresse, Comunicação, Motivação e Assertividade, nessa ordem. Cada competência tem uma atividade nos níveis 1–4. As quatro de Gestão do Tempo mantêm version=1 e conteúdo integralmente preservado; as 20 demais usam version=2. As 24 correntes usam is_active=true, content.status=ready e weight=1.0. A [tabela completa](docs/implementation/SoftSkills_Lab_Implementacao.md#9-catálogo-completo) inclui códigos, títulos, níveis, tipos e duração.
+O catálogo oficial contém exclusivamente Comprometimento, Gestão de Tempo, Gestão de Estresse, Comunicação, Motivação e Assertividade, nessa ordem. Cada competência tem uma atividade nos níveis 1–4. As quatro de Gestão do Tempo mantêm version=1 e conteúdo integralmente preservado; as 20 demais usam version=3 para publicar as instruções de avaliação semântica. As 24 correntes usam is_active=true, content.status=ready e weight=1.0. A [tabela completa](docs/implementation/SoftSkills_Lab_Implementacao.md#9-catálogo-completo) inclui códigos, títulos, níveis, tipos e duração.
 
 | Tipo principal | Atividades |
 |---|---:|
@@ -118,13 +118,13 @@ O catálogo oficial contém exclusivamente Comprometimento, Gestão de Tempo, Ge
 | ordering | 3 |
 | branching_scenario | 6 |
 
-Em uma base vazia, são criadas 24 atividades. Ao atualizar a base oficial anterior, ficam 24 disponíveis e 20 versões históricas inativas, preservando IDs, conteúdo, hashes de tentativas e vínculos. Recomendações antigas continuam imutáveis: iniciar uma versão arquivada retorna 409; tentativas já iniciadas podem continuar pelo histórico. Novas avaliações recomendam as versões correntes.
+Em uma base vazia, são criadas 24 atividades. Ao atualizar uma base com as versões anteriores, ficam 24 disponíveis e até 40 versões históricas inativas (20 versões 1 e 20 versões 2), preservando IDs, conteúdo, hashes de tentativas e vínculos. Recomendações antigas continuam imutáveis: iniciar uma versão arquivada retorna 409; tentativas já iniciadas podem continuar pelo histórico. Novas avaliações recomendam as versões correntes.
 
 ActivityContent mantém schema_version=1, introduction, steps, final_reflection e completion_mode=required_steps. Níveis 1–3 têm três etapas obrigatórias; nível 4 tem seis definições, das quais quatro são percorridas em cada ramo. As dependências `requires` referenciam etapas anteriores e opções válidas; todos os caminhos têm fechamento.
 
 ActivityAttempt preserva execution_state, content_hash, completed_steps, answers e reflections. O backend calcula o progresso e conclui automaticamente após as etapas obrigatórias alcançáveis: 0→33→67→100 nas sequências de três etapas e 0→17→50→75→100 nos cenários ramificados. Não é possível definir o percentual manualmente. GET /activity-attempts retorna not_started, in_progress, completed, abandoned, resumo e atividades distintas concluídas por competência.
 
-Respostas seguem o tipo da etapa: text, option_id, option_ids, assignments ou allocations. Feedback é predefinido; texto livre não recebe julgamento semântico. Classificação/ordenação/planejamento recebem referências para comparação; o backend valida itens, opções e formato, sem corrigir semanticamente o plano ou impor capacidade aos slots. As atividades de Gestão de Estresse tratam de organização cotidiana de pressão. Não incluem diagnóstico ou tratamento.
+Respostas seguem o tipo da etapa: text, option_id, option_ids, assignments ou allocations. Respostas abertas (`guided_exercise`) são avaliadas por um agente CrewAI selecionado pela competência; o retorno inclui feedback e `passed`. Quando `passed=false`, a etapa não é persistida e o usuário pode tentar novamente. Configure `GOOGLE_API_KEY` ou `GEMINI_API_KEY`; falhas de configuração ou avaliação são reportadas, sem aceitar a resposta como aprovada. Respostas estruturadas mantêm feedback predefinido. Classificação/ordenação/planejamento recebem referências para comparação; o backend valida itens, opções e formato, sem corrigir semanticamente o plano ou impor capacidade aos slots. As atividades de Gestão de Estresse tratam de organização cotidiana de pressão. Não incluem diagnóstico ou tratamento.
 
 ## Aprendizagem e APIs complementares
 
