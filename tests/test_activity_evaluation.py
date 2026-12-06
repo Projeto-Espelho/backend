@@ -54,7 +54,13 @@ def test_activity_context_includes_task_and_previous_answer():
     assert context["user_answer"] == "Vou pedir os dados na segunda e revisar na quarta."
 
 
-def test_evaluate_answer_uses_competency_agent_and_structured_result(monkeypatch):
+@pytest.mark.parametrize(
+    ("tracing_setting", "expected_tracing"),
+    [(None, None), ("false", False), ("true", True)],
+)
+def test_evaluate_answer_uses_competency_agent_and_structured_result(
+    monkeypatch, tracing_setting, expected_tracing
+):
     calls = {}
 
     class FakeAgent:
@@ -84,6 +90,10 @@ def test_evaluate_answer_uses_competency_agent_and_structured_result(monkeypatch
     fake_crewai.Task = FakeTask
     monkeypatch.setitem(sys.modules, "crewai", fake_crewai)
     monkeypatch.setenv("GOOGLE_API_KEY", "test-api-key")
+    if tracing_setting is None:
+        monkeypatch.delenv("CREWAI_TRACING_ENABLED", raising=False)
+    else:
+        monkeypatch.setenv("CREWAI_TRACING_ENABLED", tracing_setting)
 
     result = evaluate_activity_answer("gestao_tempo", '{"user_answer":"Vou me organizar."}')
 
@@ -92,6 +102,7 @@ def test_evaluate_answer_uses_competency_agent_and_structured_result(monkeypatch
     assert calls["agent"]["role"] == COMPETENCY_AGENT_CONFIGS["gestao_tempo"]["role"]
     assert calls["task"]["output_pydantic"] is ActivityAnswerEvaluation
     assert calls["crew"]["process"] == "sequential"
+    assert calls["crew"]["tracing"] is expected_tracing
 
 
 def test_evaluate_answer_fails_explicitly_without_api_key(monkeypatch):

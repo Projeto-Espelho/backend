@@ -80,11 +80,18 @@ def evaluate_activity_answer(competency_code: str, activity_context: str) -> Act
         agent=agent,
         output_pydantic=ActivityAnswerEvaluation,
     )
+    tracing_setting = os.getenv("CREWAI_TRACING_ENABLED")
+    tracing = (
+        None
+        if tracing_setting is None
+        else tracing_setting.strip().lower() in {"true", "1"}
+    )
     result = Crew(
         agents=[agent],
         tasks=[task],
         process=Process.sequential,
         verbose=False,
+        tracing=tracing,
     ).kickoff()
     evaluation = result.pydantic
     if not isinstance(evaluation, ActivityAnswerEvaluation):
