@@ -22,6 +22,8 @@ uvicorn app.main:app --reload
 
 O banco local configurado é `softskills_ipip_complete_dev`, em `localhost:5432`. Em 03/12/2026, recebeu a migration `d043d0ce8f7f` e os novos seeds com preservação integral dos dados existentes. `.env` não foi alterado nesta entrega e nenhum banco remoto foi acessado.
 
+Para preparar uma conta local de demonstração depois do seed principal, defina `DEMO_USER_PASSWORD` no `.env` local e execute `python -m app.seed_demo_user`. O comando aceita somente uma conexão PostgreSQL local, cria `Teste` (`teste@example.com`) se ainda não existir e conclui uma avaliação de 50 perguntas com respostas sintéticas determinísticas. Reexecutá-lo preserva uma avaliação completa existente; conflitos não são sobrescritos. Essa conta não é criada pelo seed principal.
+
 O seed completo cria/confere avaliação, atividades e definições de aprendizagem em uma transação. Em banco limpo:
 
 | Estrutura | Contagem |
