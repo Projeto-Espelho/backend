@@ -53,3 +53,4 @@ class StepSubmissionResponse(BaseModel):
     attempt: ActivityAttemptResponse
     step_id: str
     feedback: list[str]
+    passed: bool | None = None

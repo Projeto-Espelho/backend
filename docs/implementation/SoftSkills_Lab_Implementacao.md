@@ -10,9 +10,9 @@ A arquitetura encontrada usa FastAPI, SQLAlchemy e PostgreSQL: rotas chamam serv
 
 A auditoria anterior às edições conferiu `seed_data/activities.json`, `seed_activities.py`, `seed.py`, `core/development.py`, os schemas de ActivityContent, o motor `activity_execution.py`, modelos, repositórios e serviços de execução, progresso e recomendação. Feedback vem do conteúdo da etapa e da opção selecionada; reflexão é persistida em `execution_state.reflections`, vinculada à etapa final. Dependências usam IDs de etapas anteriores e, nos ramos, IDs de opções.
 
-O seed anterior recusava qualquer versão diferente de 1 e qualquer registro fora da lista corrente. O motor já protege tentativas com código, versão e SHA-256 do conteúdo validado. Alterar conteúdo em uma mesma versão quebraria essa integridade. A solução mantém os códigos e publica as 20 atividades solicitadas como versão 2, arquivando suas versões 1 somente por `is_active=false`. Nenhum conteúdo histórico, ID, associação, recomendação ou tentativa é removido ou reescrito. Gestão do Tempo mantém integralmente suas quatro definições versão 1.
+O seed anterior recusava qualquer versão diferente de 1 e qualquer registro fora da lista corrente. O motor já protege tentativas com código, versão e SHA-256 do conteúdo validado. Alterar conteúdo em uma mesma versão quebraria essa integridade. A implementação inicial publicou 20 atividades como versão 2, arquivando suas versões 1. Para habilitar a avaliação semântica e atualizar as instruções, essas 20 atividades são publicadas como versão 3; as versões 1 e 2 permanecem históricas e inativas. Nenhum conteúdo histórico, ID, associação, recomendação ou tentativa é removido ou reescrito. Gestão do Tempo mantém integralmente suas quatro definições versão 1.
 
-A única adaptação de código está em `seed_activities.py`. O restante é conteúdo e documentação. O catálogo corrente contém exatamente 24 atividades disponíveis, uma por competência/nível; registros históricos adicionais ficam inativos. Não foram criados mecanismos de trilhas, progressão, desbloqueio, alteração de scores ou avaliação semântica.
+A implementação original adaptou `seed_activities.py` e publicou conteúdo/documentação. A avaliação aberta agora também integra o fluxo `progress_service.py` com seis avaliadores CrewAI selecionados pelo código da competência. O catálogo corrente continua com exatamente 24 atividades disponíveis, uma por competência/nível; registros históricos adicionais ficam inativos. A avaliação de respostas abertas não modifica scores das avaliações nem o recomendador.
 
 ## 2. Módulos e constantes finais
 
@@ -296,14 +296,14 @@ IDs de etapas são únicos dentro do conteúdo; IDs de opções/itens são únic
 
 | Tipo de etapa | Resposta existente | Validação e feedback |
 |---|---|---|
-| guided_exercise | `{type, text}` | Texto não vazio; sem avaliação semântica ou certo/errado subjetivo. |
+| guided_exercise | `{type, text}` | Texto não vazio; agente da competência avalia pertinência à atividade e retorna feedback mais `passed`. |
 | multiple_choice | `{type, option_id}` | Opção válida; retorna feedback predefinido da alternativa. |
 | branching_scenario | `{type, option_id}` | Opção válida; habilita a consequência correspondente e retorna feedback. |
 | classification | `{type, assignments: {item_id: category_id}}` | Todos os itens vinculados a categorias existentes; feedback de referência para comparar. |
 | ordering | `{type, option_ids: [...]}` | Permutação de todos os IDs sem repetição; feedback com ordem justificada. |
 | planning | `{type, allocations: {item_id: slot_id}}` | Todos os itens vinculados a slots existentes; feedback com um plano possível. |
 
-Não foram adicionados gabaritos, IA ou julgamentos automáticos. Classificação/ordenação/planejamento validam formato e referências; não corrigem semanticamente a resposta nem impõem capacidade por slot. Feedbacks explicam critérios para comparação pelo usuário. Gestão de Estresse aborda organização, prioridades, recursos e comunicação diante de pressão cotidiana, sem orientação médica, diagnóstico ou tratamento.
+Somente `guided_exercise` usa CrewAI: o agente recebe competência, atividade completa, enunciado, respostas anteriores e texto submetido. Se `passed=false`, a etapa não é persistida e pode ser tentada novamente; se `passed=true`, o fluxo de progresso existente salva a resposta. Classificação/ordenação/planejamento continuam validando formato e referências sem corrigir semanticamente o plano ou impor capacidade por slot. Feedbacks de referência seguem disponíveis. Gestão de Estresse aborda organização, prioridades, recursos e comunicação diante de pressão cotidiana, sem orientação médica, diagnóstico ou tratamento.
 
 ### ActivityAttempt e content_hash
 
@@ -384,14 +384,16 @@ Na preparação dos scripts locais, foram corrigidas expectativas de validação
 
 Dos quatro testes existentes selecionados, **três passaram** (isolamento por usuário, relações/atomicidade das respostas e CORS). `test_completion_rolls_back_on_database_failure` falhou porque sua injeção de falha não produziu o RuntimeError esperado. O mesmo comando foi executado em uma cópia do código anterior obtida por `git archive HEAD`, e o teste apresentou a mesma falha. Portanto, é uma incompatibilidade preexistente do teste, não uma regressão do catálogo; o teste não foi alterado. A suíte histórica completa não foi executada porque inclui expectativas do questionário antigo de seis perguntas/quatro opções. A primeira execução no sandbox ficou sem avançar e foi interrompida; a execução local liberada terminou em 1,09 s. Houve avisos de depreciação de TestClient/httpx/AnyIO; nenhuma dependência foi alterada.
 
-Não foi feita avaliação semântica das respostas, estudo pedagógico com participantes ou comprovação científica/psicométrica. As classificações, ordenações e planos retornam critérios de referência e validam formato/identificadores, não um julgamento automático de qualidade. As quatro atividades de Gestão do Tempo, inclusive suas características de feedback, foram preservadas por exigência do escopo.
+As validações históricas desta implementação não incluíram avaliação semântica das respostas, estudo pedagógico com participantes ou comprovação científica/psicométrica. A avaliação CrewAI das respostas abertas foi adicionada posteriormente; não altera a validade científica ou pedagógica dos instrumentos. As classificações, ordenações e planos continuam retornando critérios de referência e validando formato/identificadores, não julgamento automático de qualidade. As quatro atividades de Gestão do Tempo, inclusive suas características de feedback, foram preservadas por exigência do escopo.
 
 ## 14. Arquivos e comprovação de preservação
 
 | Arquivo modificado | Motivo |
 |---|---|
-| app/seed_data/activities.json | Implementar as 20 atividades versão 2; preservar os quatro registros de Gestão do Tempo |
+| app/seed_data/activities.json | Publicar instruções compatíveis com avaliação semântica nas 20 atividades de versão 3; preservar Gestão do Tempo |
 | app/seed_activities.py | Publicar versões correntes e arquivar versões anteriores sem sobrescrever conteúdo ou referências |
+| app/agents/agents.py, app/agents/tasks.py, app/agents/crew.py | Configurar seis avaliadores CrewAI, retorno estruturado e contexto integral da atividade |
+| app/services/progress_service.py, app/schemas/progress.py | Avaliar respostas abertas, permitir nova tentativa e retornar feedback/resultado |
 | README.md | Atualizar publicação, distribuição, execução e resultados da validação |
 | docs/implementation/SoftSkills_Lab_Implementacao.md | Registrar diagnóstico, catálogo, objetivos, validações, preservação e limites |
 

@@ -18,6 +18,7 @@ from app.schemas.progress import (
     ActivityAttemptResponse, ActivityHistoryResponse, ActivityProgressUpdate,
     CompetencyProgressResponse, ProgressSummary, StepSubmissionResponse,
 )
+from app.agents.crew import build_activity_context, evaluate_activity_answer
 from app.services.activity_service import serialize_activities
 from app.services.recommendation_algorithm import ALGORITHM_VERSION
 
@@ -191,6 +192,45 @@ def submit_step(
     activity = activity_repository.get_activity_by_id(db, attempt.activity_id)
     content, state = execution.load_execution(activity, attempt.execution_state)
     state, feedback, changed = execution.submit(content, state, step_id, data)
+    evaluation = None
+    if changed:
+        require_open_attempt(attempt)
+    if changed and data.answer.type == "guided_exercise":
+        links = activity_repository.get_activity_competencies(db, [activity.id])
+        if (len(links) != 1 or links[0][1].code not in DEVELOPMENT_COMPETENCY_CODES):
+            raise DevelopmentError("Activity must have exactly one supported competency for open-answer evaluation", 409)
+        competency = links[0][1]
+        step = next(step for step in content.steps if step.id == step_id)
+        activity_context = build_activity_context(
+            activity,
+            competency,
+            content,
+            step,
+            {key: answer.model_dump(mode="json") for key, answer in state.answers.items() if key != step_id},
+            data.answer.text,
+        )
+        # Do not keep the attempt/user row locks or a database transaction open during the model call.
+        db.rollback()
+        evaluation = evaluate_activity_answer(competency.code, activity_context)
+
+        attempt = require_owned_attempt(db, attempt_id, user_id)
+        if attempt.status == "abandoned":
+            raise DevelopmentError("Abandoned attempts cannot be reopened", 409)
+        activity = activity_repository.get_activity_by_id(db, attempt.activity_id)
+        content, current_state = execution.load_execution(activity, attempt.execution_state)
+        state, feedback, changed = execution.submit(content, current_state, step_id, data)
+        if not changed:
+            evaluation = evaluation.model_copy(update={"passed": True})
+        else:
+            require_open_attempt(attempt)
+            if not evaluation.passed:
+                return StepSubmissionResponse(
+                    attempt=get_attempt(db, attempt.id, user_id),
+                    step_id=step_id,
+                    feedback=feedback + [evaluation.feedback],
+                    passed=False,
+                )
+            feedback.append(evaluation.feedback)
     if changed:
         require_open_attempt(attempt)
         percent, done = execution.progress(content, state)
@@ -205,4 +245,9 @@ def submit_step(
         if done:
             mark_completed(attempt, now)
         repository.save_attempt(db, attempt)
-    return StepSubmissionResponse(attempt=get_attempt(db, attempt.id, user_id), step_id=step_id, feedback=feedback)
+    return StepSubmissionResponse(
+        attempt=get_attempt(db, attempt.id, user_id),
+        step_id=step_id,
+        feedback=feedback,
+        passed=evaluation.passed if evaluation else (True if data.answer.type == "guided_exercise" else None),
+    )

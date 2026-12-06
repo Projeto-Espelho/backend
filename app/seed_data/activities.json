@@ -3,7 +3,7 @@
   "activities": [
     {
       "code": "comprometimento_o_que_eu_assumi",
-      "version": 2,
+      "version": 3,
       "title": "Transforme promessas em compromissos",
       "competency": "comprometimento",
       "level": 1,
@@ -11,7 +11,7 @@
       "description": "Transformar intenções genéricas em compromissos claros, viáveis e verificáveis.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -57,7 +57,7 @@
     },
     {
       "code": "comprometimento_da_intencao_ao_combinado",
-      "version": 2,
+      "version": 3,
       "title": "Antecipe os obstáculos",
       "competency": "comprometimento",
       "level": 2,
@@ -65,7 +65,7 @@
       "description": "Antecipar dependências e estabelecer planos para evitar atrasos.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -147,7 +147,7 @@
     },
     {
       "code": "comprometimento_compromissos_concorrentes",
-      "version": 2,
+      "version": 3,
       "title": "Compromissos em conflito",
       "competency": "comprometimento",
       "level": 3,
@@ -155,7 +155,7 @@
       "description": "Analisar compromissos concorrentes e negociar colaboração compatível com sua capacidade.",
       "difficulty": "Intermediário",
       "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -236,7 +236,7 @@
     },
     {
       "code": "comprometimento_sustente_o_compromisso",
-      "version": 2,
+      "version": 3,
       "title": "Responsabilidade diante de uma falha",
       "competency": "comprometimento",
       "level": 4,
@@ -244,7 +244,7 @@
       "description": "Assumir responsabilidade, comunicar impactos e adaptar um plano de recuperação.",
       "difficulty": "Avançado",
       "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -681,7 +681,7 @@
     },
     {
       "code": "gestao_estresse_o_que_esta_me_estressando",
-      "version": 2,
+      "version": 3,
       "title": "Reconheça os sinais de sobrecarga",
       "competency": "gestao_estresse",
       "level": 1,
@@ -689,7 +689,7 @@
       "description": "Distinguir causas de pressão, sinais de sobrecarga e ações possíveis, sem interpretações diagnósticas.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -775,7 +775,7 @@
     },
     {
       "code": "gestao_estresse_escolha_sua_estrategia",
-      "version": 2,
+      "version": 3,
       "title": "Pause antes de reagir",
       "competency": "gestao_estresse",
       "level": 2,
@@ -783,7 +783,7 @@
       "description": "Responder de forma ponderada a uma situação de pressão e encaminhar esclarecimentos.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -868,7 +868,7 @@
     },
     {
       "code": "gestao_estresse_o_que_voce_pode_mudar",
-      "version": 2,
+      "version": 3,
       "title": "O que está sob seu controle?",
       "competency": "gestao_estresse",
       "level": 3,
@@ -876,7 +876,7 @@
       "description": "Distinguir controle e influência para direcionar esforços e comunicar mudanças necessárias.",
       "difficulty": "Intermediário",
       "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -979,7 +979,7 @@
     },
     {
       "code": "gestao_estresse_um_imprevisto_varias_decisoes",
-      "version": 2,
+      "version": 3,
       "title": "Uma jornada sob pressão",
       "competency": "gestao_estresse",
       "level": 4,
@@ -987,7 +987,7 @@
       "description": "Reconhecer limites de capacidade e negociar prioridades, recursos e condições de trabalho.",
       "difficulty": "Avançado",
       "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1089,7 +1089,7 @@
     },
     {
       "code": "comunicacao_quem_entendeu_o_que",
-      "version": 2,
+      "version": 3,
       "title": "Elimine a ambiguidade",
       "competency": "comunicacao",
       "level": 1,
@@ -1097,7 +1097,7 @@
       "description": "Reconhecer ambiguidades e escrever solicitações com contexto, ação e prazo.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1175,7 +1175,7 @@
     },
     {
       "code": "comunicacao_reescreva_a_mensagem",
-      "version": 2,
+      "version": 3,
       "title": "Aprenda a ouvir antes de responder",
       "competency": "comunicacao",
       "level": 2,
@@ -1183,7 +1183,7 @@
       "description": "Praticar escuta ativa, perguntas abertas e confirmação de entendimento antes de sugerir soluções.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1246,7 +1246,7 @@
     },
     {
       "code": "comunicacao_falar_ouvir_e_confirmar",
-      "version": 2,
+      "version": 3,
       "title": "Feche o ciclo da comunicação",
       "competency": "comunicacao",
       "level": 3,
@@ -1254,7 +1254,7 @@
       "description": "Transferir responsabilidades e confirmar o entendimento para reduzir falhas e retrabalho.",
       "difficulty": "Intermediário",
       "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1318,7 +1318,7 @@
     },
     {
       "code": "comunicacao_mesma_mensagem_publicos_diferentes",
-      "version": 2,
+      "version": 3,
       "title": "Comunique uma situação crítica",
       "competency": "comunicacao",
       "level": 4,
@@ -1326,7 +1326,7 @@
       "description": "Comunicar impacto e incertezas de forma compreensível a públicos diferentes.",
       "difficulty": "Avançado",
       "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1428,7 +1428,7 @@
     },
     {
       "code": "motivacao_o_que_me_move",
-      "version": 2,
+      "version": 3,
       "title": "Encontre um motivo significativo",
       "competency": "motivacao",
       "level": 1,
@@ -1436,7 +1436,7 @@
       "description": "Reconhecer razões pessoais e benefícios concretos que dão sentido ao desenvolvimento.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1482,7 +1482,7 @@
     },
     {
       "code": "motivacao_transforme_o_objetivo_em_metas",
-      "version": 2,
+      "version": 3,
       "title": "Comece pequeno",
       "competency": "motivacao",
       "level": 2,
@@ -1490,7 +1490,7 @@
       "description": "Transformar um objetivo amplo em pequenas ações que caibam na rotina.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1572,7 +1572,7 @@
     },
     {
       "code": "motivacao_quando_a_motivacao_diminui",
-      "version": 2,
+      "version": 3,
       "title": "Quando a vontade desaparece",
       "competency": "motivacao",
       "level": 3,
@@ -1580,7 +1580,7 @@
       "description": "Revisar expectativas, reconhecer progresso e ajustar a continuidade de uma prática.",
       "difficulty": "Intermediário",
       "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1643,7 +1643,7 @@
     },
     {
       "code": "motivacao_do_plano_a_persistencia",
-      "version": 2,
+      "version": 3,
       "title": "Persistir ou mudar de direção?",
       "competency": "motivacao",
       "level": 4,
@@ -1651,7 +1651,7 @@
       "description": "Analisar evidências e decidir com autonomia entre persistir, adaptar, pausar ou encerrar um objetivo.",
       "difficulty": "Avançado",
       "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1753,7 +1753,7 @@
     },
     {
       "code": "assertividade_passivo_agressivo_ou_assertivo",
-      "version": 2,
+      "version": 3,
       "title": "Reconheça a comunicação assertiva",
       "competency": "assertividade",
       "level": 1,
@@ -1761,7 +1761,7 @@
       "description": "Reconhecer comunicação passiva, agressiva e assertiva e expressar limites com respeito.",
       "difficulty": "Inicial",
       "estimated_minutes": 6,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1847,7 +1847,7 @@
     },
     {
       "code": "assertividade_monte_sua_resposta",
-      "version": 2,
+      "version": 3,
       "title": "Aprenda a dizer não",
       "competency": "assertividade",
       "level": 2,
@@ -1855,7 +1855,7 @@
       "description": "Comunicar limites de forma direta e respeitosa, sem exigir justificativas pessoais.",
       "difficulty": "Em desenvolvimento",
       "estimated_minutes": 9,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1901,7 +1901,7 @@
     },
     {
       "code": "assertividade_dizer_o_que_penso_sem_ferir_o_outro",
-      "version": 2,
+      "version": 3,
       "title": "Expresse uma discordância",
       "competency": "assertividade",
       "level": 3,
@@ -1909,7 +1909,7 @@
       "description": "Apresentar uma discordância com argumentos concretos e sustentar o diálogo diante de resistência.",
       "difficulty": "Intermediário",
       "estimated_minutes": 11,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
@@ -1973,7 +1973,7 @@
     },
     {
       "code": "assertividade_uma_semana_varios_desafios",
-      "version": 2,
+      "version": 3,
       "title": "Resolva um conflito profissional",
       "competency": "assertividade",
       "level": 4,
@@ -1981,7 +1981,7 @@
       "description": "Comunicar limites e negociar acordos diante de conflito e resistência.",
       "difficulty": "Avançado",
       "estimated_minutes": 14,
-      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare sua resposta com o feedback de referência; respostas abertas não recebem avaliação semântica. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
+      "instructions": "Leia o cenário e realize as etapas na ordem apresentada. Compare as respostas estruturadas com o feedback de referência; respostas abertas serão avaliadas por um agente especializado na competência da atividade e receberão feedback para avançar ou tentar novamente. Você pode usar situações hipotéticas, sem nomes ou informações sensíveis. Ao concluir, registre sua reflexão final.",
       "is_active": true,
       "weight": "1.0000",
       "content": {
