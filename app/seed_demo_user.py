@@ -148,11 +148,13 @@ def main() -> None:
     try:
         with SessionLocal() as db:
             user, session = seed_demo_user(db, password)
+            user_email = user.email
+            assessment_status = session.status
     except ValueError as error:
         raise SystemExit(str(error)) from error
 
     print(
-        f"Demo user ready: {user.email}; assessment {session.status} "
+        f"Demo user ready: {user_email}; assessment {assessment_status} "
         "with 50 varied answers and a result"
     )
 
