@@ -55,7 +55,7 @@ def evaluate_activity_answer(competency_code: str, activity_context: str) -> Act
         raise DevelopmentError("CrewAI dependencies are not installed", 503) from error
 
     llm = LLM(
-        model=os.getenv("CREWAI_MODEL", "gemini/gemini-2.5-flash"),
+        model=os.getenv("GEMINI_MODEL", "gemini/gemini-3.5-flash-lite"),
         api_key=api_key,
         temperature=0,
     )
