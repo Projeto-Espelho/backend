@@ -1,4 +1,5 @@
 import json
+import logging
 import sys
 from types import ModuleType, SimpleNamespace
 
@@ -103,6 +104,104 @@ def test_evaluate_answer_uses_competency_agent_and_structured_result(
     assert calls["task"]["output_pydantic"] is ActivityAnswerEvaluation
     assert calls["crew"]["process"] == "sequential"
     assert calls["crew"]["tracing"] is expected_tracing
+
+
+def test_evaluate_answer_uses_fallback_model_when_primary_is_unavailable(monkeypatch, caplog):
+    logger = logging.getLogger("uvicorn.error")
+    caplog.set_level(logging.INFO, logger="uvicorn.error")
+    logger.addHandler(caplog.handler)
+    monkeypatch.setattr(logger, "propagate", False)
+    models = []
+    crew_attempts = 0
+
+    class FakeLLM:
+        def __init__(self, **kwargs):
+            models.append(kwargs["model"])
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            pass
+
+    class FakeTask:
+        def __init__(self, **kwargs):
+            pass
+
+    class UnavailableError(Exception):
+        status_code = 404
+
+    class FakeCrew:
+        def __init__(self, **kwargs):
+            pass
+
+        def kickoff(self):
+            nonlocal crew_attempts
+            crew_attempts += 1
+            if crew_attempts == 1:
+                raise UnavailableError("Model not found")
+            return SimpleNamespace(
+                pydantic=ActivityAnswerEvaluation(passed=True, feedback="Resposta adequada.")
+            )
+
+    fake_crewai = ModuleType("crewai")
+    fake_crewai.Agent = FakeAgent
+    fake_crewai.Crew = FakeCrew
+    fake_crewai.LLM = FakeLLM
+    fake_crewai.Process = SimpleNamespace(sequential="sequential")
+    fake_crewai.Task = FakeTask
+    monkeypatch.setitem(sys.modules, "crewai", fake_crewai)
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-api-key")
+
+    try:
+        result = evaluate_activity_answer("gestao_tempo", "{}")
+    finally:
+        logger.removeHandler(caplog.handler)
+
+    assert result.passed is True
+    assert models == [
+        "gemini/gemini-3.5-flash-lite",
+        "gemini/gemini-4-hydrogen",
+    ]
+    messages = [record.getMessage() for record in caplog.records]
+    assert "Model gemini/gemini-3.5-flash-lite is unavailable; switching to gemini/gemini-4-hydrogen" in messages
+    assert "Using model gemini/gemini-4-hydrogen for activity answer evaluation" in messages
+    assert "Model gemini/gemini-4-hydrogen generated the activity evaluation response" in messages
+
+
+def test_evaluate_answer_does_not_fallback_for_nonavailability_errors(monkeypatch):
+    models = []
+
+    class FakeLLM:
+        def __init__(self, **kwargs):
+            models.append(kwargs["model"])
+
+    class FakeAgent:
+        def __init__(self, **kwargs):
+            pass
+
+    class FakeTask:
+        def __init__(self, **kwargs):
+            pass
+
+    class FakeCrew:
+        def __init__(self, **kwargs):
+            pass
+
+        def kickoff(self):
+            raise RuntimeError("Invalid request")
+
+    fake_crewai = ModuleType("crewai")
+    fake_crewai.Agent = FakeAgent
+    fake_crewai.Crew = FakeCrew
+    fake_crewai.LLM = FakeLLM
+    fake_crewai.Process = SimpleNamespace(sequential="sequential")
+    fake_crewai.Task = FakeTask
+    monkeypatch.setitem(sys.modules, "crewai", fake_crewai)
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-api-key")
+
+    with pytest.raises(RuntimeError, match="Invalid request"):
+        evaluate_activity_answer("gestao_tempo", "{}")
+
+    assert models == ["gemini/gemini-3.5-flash-lite"]
 
 
 def test_evaluate_answer_fails_explicitly_without_api_key(monkeypatch):
