@@ -15,7 +15,7 @@ source .venv/bin/activate
 export POSTGRES_DB=softskills_ipip_complete_dev
 alembic upgrade head
 python -m app.seed
-python -m app.seed  # confere idempotência
+python -m app.seed_demo_user  # insere user demo
 alembic check
 uvicorn app.main:app --reload
 ```
